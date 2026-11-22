@@ -448,13 +448,45 @@ const taskFallsOnDate = (task, date) => {
 };
 const priorityClass = (priority) => String(priority || "medium").toLowerCase();
 const esc = (value) => String(value ?? "").replace(/[&<>'\"]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[char]);
-const icon = (name) => ({
-  spark: "✦", dashboard: "▦", tasks: "✓", courses: "📚", calendar: "▣",
-  schedule: "📅", pomodoro: "⏱", settings: "⚙", profile: "♙", logout: "↪",
-  moon: "☾", sun: "☀", plus: "+", edit: "✎", trash: "×", search: "⌕",
-  bell: "🔔", check: "✓", link: "↗", play: "▶", pause: "⏸", reset: "↺",
-  chart: "📊", star: "★", book: "📖", target: "🎯"
-}[name] || "•");
+const svgIcon = (path, extra = "") =>
+  `<svg class="tm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${extra ? " " + extra : ""}>${path}</svg>`;
+
+const icon = (name) => {
+  const icons = {
+    spark: svgIcon('<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/>'),
+    dashboard: svgIcon('<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>'),
+    tasks: svgIcon('<path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'),
+    courses: svgIcon('<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/>'),
+    calendar: svgIcon('<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>'),
+    schedule: svgIcon('<path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><circle cx="16" cy="16" r="6"/><path d="M16 14v2l1 1"/>'),
+    pomodoro: svgIcon('<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>'),
+    settings: svgIcon('<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>'),
+    profile: svgIcon('<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'),
+    logout: svgIcon('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>'),
+    moon: svgIcon('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'),
+    sun: svgIcon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'),
+    plus: svgIcon('<path d="M5 12h14"/><path d="M12 5v14"/>'),
+    edit: svgIcon('<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>'),
+    trash: svgIcon('<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>'),
+    search: svgIcon('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'),
+    bell: svgIcon('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'),
+    check: svgIcon('<polyline points="20 6 9 17 4 12"/>'),
+    link: svgIcon('<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'),
+    play: svgIcon('<polygon points="6 3 20 12 6 21 6 3" fill="currentColor"/>'),
+    pause: svgIcon('<rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/>'),
+    reset: svgIcon('<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'),
+    target: svgIcon('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="2"/>'),
+    globe: svgIcon('<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>'),
+    chart: svgIcon('<line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/>'),
+    star: svgIcon('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'),
+    mapPin: svgIcon('<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>'),
+    building: svgIcon('<line x1="2" x2="22" y1="22" y2="22"/><line x1="4" x2="4" y1="10" y2="10"/><line x1="20" x2="20" y1="10" y2="10"/><path d="m2 10 10-6 10 6"/><line x1="8" x2="8" y1="10" y2="18"/><line x1="12" x2="12" y1="10" y2="18"/><line x1="16" x2="16" y1="10" y2="18"/>'),
+    alert: svgIcon('<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>'),
+    arrowUp: svgIcon('<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>'),
+    arrowDown: svgIcon('<path d="m19 12-7 7-7-7"/><path d="M12 5v14"/>')
+  };
+  return icons[name] || "";
+};
 
 const formatTime = (timeStr) => {
   if (!timeStr) return "";
@@ -614,8 +646,8 @@ function authView(register = false) {
         <div class="tm-auth-card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
             <span class="tm-auth-subtitle">${t("appName")}</span>
-            <button id="toggle-lang-auth" class="tm-btn-secondary" style="padding:4px 10px; font-size:0.8rem;">
-              ${state.lang === "ar" ? "English" : "العربية"}
+            <button id="toggle-lang-auth" class="tm-btn-secondary" style="padding:4px 10px; font-size:0.8rem; display:inline-flex; align-items:center; gap:6px;">
+              ${icon("globe")} <span>${state.lang === "ar" ? "English" : "العربية"}</span>
             </button>
           </div>
           <div class="tm-auth-card-header">
@@ -884,12 +916,9 @@ function appView() {
               ${state.showRemindersMenu ? renderRemindersDropdown() : ""}
             </div>
 
-            <button class="tm-pomo-chip ${state.pomodoro.isRunning ? "running" : ""} ${state.pomodoro.mode === "work" ? "work" : "break"}" data-action="open-pomodoro" title="${t("pomodoro")}">
-              <span>${icon("pomodoro")}</span>
-              <span id="header-pomo-time">${formatPomoClock(pomoDisplaySeconds())}</span>
-            </button>
-            <button class="tm-theme-toggle" data-action="lang" title="Switch Language">
-              ${state.lang === "ar" ? "EN" : "عربي"}
+            <button class="tm-lang-toggle" data-action="lang" title="${state.lang === 'ar' ? 'Switch to English' : 'التحويل للعربية'}">
+              ${icon("globe")}
+              <span>${state.lang === "ar" ? "EN" : "عربي"}</span>
             </button>
             <button class="tm-theme-toggle" data-action="theme" title="Switch Theme">
               ${icon(state.theme === "dark" ? "sun" : "moon")}
@@ -1020,22 +1049,22 @@ function dashboardView(page) {
     <!-- Top Stats Grid -->
     <div class="tm-stats-grid">
       <div class="tm-card tm-stat-card clickable" data-stat-filter="all" title="${t("totalTasks")}">
-        <div class="tm-stat-header"><span class="tm-stat-label">${t("totalTasks")}</span><div class="tm-stat-icon-wrapper purple">●</div></div>
+        <div class="tm-stat-header"><span class="tm-stat-label">${t("totalTasks")}</span><div class="tm-stat-icon-wrapper purple">${icon("tasks")}</div></div>
         <strong class="tm-stat-value">${d.totalTasks}</strong>
         <span class="tm-stat-meta">${d.completionPercent}% ${t("overallCompletion")}</span>
       </div>
       <div class="tm-card tm-stat-card clickable" data-stat-filter="completed" title="${t("completedTasks")}">
-        <div class="tm-stat-header"><span class="tm-stat-label">${t("completedTasks")}</span><div class="tm-stat-icon-wrapper green">✓</div></div>
+        <div class="tm-stat-header"><span class="tm-stat-label">${t("completedTasks")}</span><div class="tm-stat-icon-wrapper green">${icon("check")}</div></div>
         <strong class="tm-stat-value">${d.completedTasks}</strong>
         <span class="tm-stat-meta">${t("completedTasks")}</span>
       </div>
       <div class="tm-card tm-stat-card clickable" data-stat-filter="today" title="${t("todayTasks")}">
-        <div class="tm-stat-header"><span class="tm-stat-label">${t("todayTasks")}</span><div class="tm-stat-icon-wrapper indigo">▣</div></div>
+        <div class="tm-stat-header"><span class="tm-stat-label">${t("todayTasks")}</span><div class="tm-stat-icon-wrapper indigo">${icon("calendar")}</div></div>
         <strong class="tm-stat-value">${d.todayTasks}</strong>
         <span class="tm-stat-meta">${t("today")}</span>
       </div>
       <div class="tm-card tm-stat-card clickable" data-stat-filter="overdue" title="${t("overdueTasks")}">
-        <div class="tm-stat-header"><span class="tm-stat-label">${t("overdueTasks")}</span><div class="tm-stat-icon-wrapper rose">!</div></div>
+        <div class="tm-stat-header"><span class="tm-stat-label">${t("overdueTasks")}</span><div class="tm-stat-icon-wrapper rose">${icon("alert")}</div></div>
         <strong class="tm-stat-value">${d.overdueTasks}</strong>
         <span class="tm-stat-meta">${t("overdueTasks")}</span>
       </div>
@@ -1064,19 +1093,6 @@ function dashboardView(page) {
         <strong style="font-size:0.9rem; color:var(--tm-primary);">${goal ? goal.completionPercent : 0}%</strong>
       </div>
     </div>
-
-    <button class="tm-card tm-pomo-dash-card" data-action="open-pomodoro" type="button">
-      <div>
-        <h3 style="margin:0 0 4px 0; font-size:1.05rem; display:flex; align-items:center; gap:8px;">
-          ${icon("pomodoro")} ${t("pomodoroTimer")}
-        </h3>
-        <p style="margin:0; font-size:0.85rem; color:var(--tm-text-secondary);">${t("pomodoroDesc")}</p>
-      </div>
-      <div class="tm-pomo-dash-clock">
-        <strong>${formatPomoClock(pomoDisplaySeconds())}</strong>
-        <span>${pomoStatusLabel()}</span>
-      </div>
-    </button>
 
     <!-- Analytics Grid (Chart & Priorities) -->
     <div class="tm-analytics-grid">
@@ -1278,8 +1294,8 @@ function tasksView(page) {
           <option value="status" ${state.sortBy === "status" ? "selected" : ""}>${t("sortStatus")}</option>
         </select>
 
-        <button id="toggle-sort-order" class="tm-btn-secondary" style="padding:6px 10px;" title="Toggle Asc/Desc">
-          ${state.sortOrder === "asc" ? "↑" : "↓"}
+        <button id="toggle-sort-order" class="tm-btn-secondary" style="padding:6px 10px; display:inline-flex; align-items:center;" title="Toggle Asc/Desc">
+          ${icon(state.sortOrder === "asc" ? "arrowUp" : "arrowDown")}
         </button>
       </div>
     </div>
@@ -1338,7 +1354,7 @@ function renderTaskRow(tItem) {
 
   return `
     <div class="tm-task-row">
-      <button class="tm-task-check-btn ${isDone ? "done" : ""}" data-toggle="${tItem.id}">✓</button>
+      <button class="tm-task-check-btn ${isDone ? "done" : ""}" data-toggle="${tItem.id}">${isDone ? icon("check") : ""}</button>
 
       <div class="tm-task-info">
         <div style="display:flex; align-items:center; gap:8px;">
@@ -1382,8 +1398,12 @@ function renderTaskRow(tItem) {
         ${priorityLabels[uiLang()][tItem.priority] || tItem.priority}
       </span>
 
-      <!-- Date -->
-      <span class="tm-task-date">${esc(taskDates(tItem))}</span>
+      <!-- Date with Calendar/Schedule Link -->
+      ${(tItem.dueDate || tItem.startDate) ? `
+        <button type="button" class="tm-task-date-btn" data-jump-cal="${tItem.dueDate || tItem.startDate}" title="${state.lang === 'ar' ? 'عرض هذا اليوم في التقويم والجدول' : 'View this day in Calendar & Schedule'}">
+          ${icon("calendar")} <span>${esc(taskDates(tItem))}</span>
+        </button>
+      ` : `<span class="tm-task-date">${esc(taskDates(tItem))}</span>`}
 
       <!-- Status Badge -->
       <span class="tm-badge status-${tItem.status === "InProgress" ? "in-progress" : String(tItem.status || "todo").toLowerCase()}">
@@ -1392,9 +1412,9 @@ function renderTaskRow(tItem) {
 
       <!-- Action Buttons -->
       <div class="tm-task-actions">
-        <button class="tm-task-action-btn" data-pomo="${tItem.id}" title="${t("pomodoro")}">⏱</button>
-        <button class="tm-task-action-btn" data-edit="${tItem.id}" title="${t("editTask")}">✎</button>
-        <button class="tm-task-action-btn delete" data-delete="${tItem.id}" title="Delete">×</button>
+        <button class="tm-task-action-btn" data-pomo="${tItem.id}" title="${t("pomodoro")}">${icon("pomodoro")}</button>
+        <button class="tm-task-action-btn" data-edit="${tItem.id}" title="${t("editTask")}">${icon("edit")}</button>
+        <button class="tm-task-action-btn delete" data-delete="${tItem.id}" title="Delete">${icon("trash")}</button>
       </div>
     </div>
   `;
@@ -1422,11 +1442,11 @@ function coursesView(page) {
               <div>
                 <span class="tm-course-card-code">${esc(c.code)}</span>
                 <h3 class="tm-course-card-title">${esc(c.name)}</h3>
-                ${c.instructorName ? `<span class="tm-course-card-instructor">👨‍🏫 ${esc(c.instructorName)}</span>` : ""}
+                ${c.instructorName ? `<span class="tm-course-card-instructor">${icon("profile")} ${esc(c.instructorName)}</span>` : ""}
               </div>
               <div style="display:flex; gap:4px;">
-                <button class="tm-task-action-btn" data-edit-course="${c.id}">✎</button>
-                <button class="tm-task-action-btn delete" data-delete-course="${c.id}">×</button>
+                <button class="tm-task-action-btn" data-edit-course="${c.id}" title="${t("editCourse")}">${icon("edit")}</button>
+                <button class="tm-task-action-btn delete" data-delete-course="${c.id}" title="Delete">${icon("trash")}</button>
               </div>
             </div>
 
@@ -1494,10 +1514,15 @@ function calendarView(page) {
           <h2 class="tm-cal-title">${title}</h2>
         </div>
 
-        <div class="tm-cal-views-switch">
-          <button type="button" class="tm-cal-view-btn ${mode === "month" ? "active" : ""}" data-cal-mode="month">${t("monthView")}</button>
-          <button type="button" class="tm-cal-view-btn ${mode === "week" ? "active" : ""}" data-cal-mode="week">${t("weekView")}</button>
-          <button type="button" class="tm-cal-view-btn ${mode === "day" ? "active" : ""}" data-cal-mode="day">${t("dayView")}</button>
+        <div class="tm-cal-views-switch" style="display:flex; align-items:center; gap:8px;">
+          <div style="display:flex; gap:2px;">
+            <button type="button" class="tm-cal-view-btn ${mode === "month" ? "active" : ""}" data-cal-mode="month">${t("monthView")}</button>
+            <button type="button" class="tm-cal-view-btn ${mode === "week" ? "active" : ""}" data-cal-mode="week">${t("weekView")}</button>
+            <button type="button" class="tm-cal-view-btn ${mode === "day" ? "active" : ""}" data-cal-mode="day">${t("dayView")}</button>
+          </div>
+          <button type="button" class="tm-btn-secondary" id="cal-to-sched-btn" style="padding:6px 12px; font-size:0.82rem; display:inline-flex; align-items:center; gap:6px;" title="${t("schedule")}">
+            ${icon("schedule")} <span>${t("schedule")}</span>
+          </button>
         </div>
       </div>
 
@@ -1506,6 +1531,12 @@ function calendarView(page) {
   `;
 
   // Bind Navigation
+  page.querySelector("#cal-to-sched-btn")?.addEventListener("click", () => {
+    state.scheduleDate = new Date(state.calendarDate);
+    state.view = "schedule";
+    appView();
+  });
+
   page.querySelectorAll("[data-cal]").forEach(b => {
     b.onclick = () => {
       if (b.dataset.cal === "today") state.calendarDate = new Date();
@@ -1530,9 +1561,25 @@ function calendarView(page) {
     };
   });
 
+  page.querySelectorAll("[data-jump-day]").forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      state.calendarDate = new Date(btn.dataset.jumpDay + "T12:00:00");
+      state.calendarMode = "day";
+      calendarView(page);
+    };
+  });
+
+  page.querySelectorAll("[data-add-sched-day]").forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      scheduleModal({ dayOfWeek: Number(btn.dataset.addSchedDay) });
+    };
+  });
+
   page.querySelectorAll(".tm-cal-day-cell[data-day], .tm-cal-week-day-col[data-day]").forEach(cell => {
     cell.onclick = (e) => {
-      if (!e.target.closest("[data-edit]") && !e.target.closest("[data-schedule-item]")) {
+      if (!e.target.closest("[data-edit]") && !e.target.closest("[data-schedule-item]") && !e.target.closest("[data-jump-day]")) {
         taskModal({ title: "", startDate: cell.dataset.day, dueDate: cell.dataset.day });
       }
     };
@@ -1577,20 +1624,20 @@ function renderMonthCalendar(cursor) {
           return `
             <div class="tm-cal-day-cell ${d.getMonth() !== month ? "other-month" : ""} ${date === today() ? "today" : ""}" data-day="${date}">
               <div class="tm-cal-day-header">
-                <span class="tm-cal-day-number">${d.getDate()}</span>
+                <button type="button" class="tm-cal-day-number" data-jump-day="${date}" style="cursor:pointer; background:none; border:none; font:inherit; font-weight:700; color:inherit; padding:0;" title="${state.lang === 'ar' ? 'عرض تفاصيل اليوم' : 'View day details'}">${d.getDate()}</button>
               </div>
               <div class="tm-cal-task-pills">
                 ${daySchedules.slice(0, 2).map(s => `
-                  <div class="tm-cal-schedule-pill" data-schedule-item="${s.id}" title="${esc(s.title)} (${esc(s.startTime)}-${esc(s.endTime)})">
-                    🏛 ${esc(s.title)}
+                  <div class="tm-cal-schedule-pill" data-schedule-item="${s.id}" style="${s.courseColor ? `border-inline-start: 3px solid ${esc(s.courseColor)};` : ""}" title="${esc(s.title)} (${esc(s.startTime)}-${esc(s.endTime)})">
+                    ${icon("building")} ${esc(s.title)}
                   </div>
                 `).join("")}
                 ${list.slice(0, 3).map(taskItem => `
-                  <button type="button" class="tm-cal-task-pill priority-${priorityClass(taskItem.priority)}" data-edit="${taskItem.id}">
-                    ${taskItem.dueTime ? `⏰ ${formatTime(taskItem.dueTime)} ` : ""}${esc(taskItem.title)}
+                  <button type="button" class="tm-cal-task-pill priority-${priorityClass(taskItem.priority)}" data-edit="${taskItem.id}" style="${taskItem.courseColor ? `border-inline-start: 3px solid ${esc(taskItem.courseColor)};` : ""}">
+                    ${taskItem.dueTime ? `${icon("pomodoro")} ${formatTime(taskItem.dueTime)} ` : ""}${esc(taskItem.title)}
                   </button>
                 `).join("")}
-                ${list.length > 3 ? `<span class="tm-cal-more-pill">+${list.length - 3} more</span>` : ""}
+                ${list.length > 3 ? `<button type="button" class="tm-cal-more-pill" data-jump-day="${date}" style="cursor:pointer; border:none; background:none; font:inherit; text-align:start;">+${list.length - 3} more</button>` : ""}
               </div>
             </div>
           `;
@@ -1625,18 +1672,19 @@ function renderWeekCalendar(cursor) {
 
           return `
             <div class="tm-cal-week-day-col ${date === today() ? "today" : ""}" data-day="${date}">
-              <div style="font-weight:700; border-bottom:1px solid var(--tm-border-light); padding-bottom:6px; margin-bottom:6px;">
-                ${daysOfWeekNames[uiLang()][dayOfWeekInt]} <span style="color:var(--tm-primary);">${d.getDate()}</span>
+              <div style="font-weight:700; border-bottom:1px solid var(--tm-border-light); padding-bottom:6px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
+                <span>${daysOfWeekNames[uiLang()][dayOfWeekInt]}</span>
+                <button type="button" class="tm-cal-day-number" data-jump-day="${date}" style="cursor:pointer; background:none; border:none; font:inherit; color:var(--tm-primary); font-weight:700; padding:0;" title="${state.lang === 'ar' ? 'عرض تفاصيل اليوم' : 'View day details'}">${d.getDate()}</button>
               </div>
               <div style="display:flex; flex-direction:column; gap:6px;">
                 ${daySchedules.map(s => `
-                  <div class="tm-cal-schedule-pill" data-schedule-item="${s.id}" title="${esc(s.title)}">
-                    🏛 <b>${esc(s.title)}</b><br><small>${esc(s.startTime)} - ${esc(s.endTime)}</small>
+                  <div class="tm-cal-schedule-pill" data-schedule-item="${s.id}" style="${s.courseColor ? `border-inline-start: 3px solid ${esc(s.courseColor)};` : ""}" title="${esc(s.title)}">
+                    ${icon("building")} <b>${esc(s.title)}</b><br><small>${esc(s.startTime)} - ${esc(s.endTime)}</small>
                   </div>
                 `).join("")}
                 ${list.map(taskItem => `
-                  <button type="button" class="tm-cal-task-pill priority-${priorityClass(taskItem.priority)}" data-edit="${taskItem.id}" style="width:100%; text-align:start;">
-                    ${taskItem.dueTime ? `⏰ ${formatTime(taskItem.dueTime)} ` : ""}${esc(taskItem.title)}
+                  <button type="button" class="tm-cal-task-pill priority-${priorityClass(taskItem.priority)}" data-edit="${taskItem.id}" style="width:100%; text-align:start; ${taskItem.courseColor ? `border-inline-start: 3px solid ${esc(taskItem.courseColor)};` : ""}">
+                    ${taskItem.dueTime ? `${icon("pomodoro")} ${formatTime(taskItem.dueTime)} ` : ""}${esc(taskItem.title)}
                   </button>
                 `).join("")}
               </div>
@@ -1657,9 +1705,12 @@ function renderDayCalendar(cursor) {
 
   return `
     <div class="tm-card tm-cal-day-single-view">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <h3>${daysOfWeekNames[uiLang()][dayOfWeekInt]}, ${dateLabel(key)}</h3>
-        <button type="button" class="tm-btn-primary" data-action="new-task" data-day="${key}">+ ${t("addTask")}</button>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button type="button" class="tm-btn-primary" data-action="new-task" data-day="${key}">+ ${t("addTask")}</button>
+          <button type="button" class="tm-btn-secondary" data-add-sched-day="${dayOfWeekInt}">+ ${t("addScheduleItem")}</button>
+        </div>
       </div>
 
       <!-- Schedule Classes for the day -->
@@ -1671,7 +1722,7 @@ function renderDayCalendar(cursor) {
               <div class="tm-schedule-card" data-schedule-item="${s.id}" style="cursor:pointer;" title="${t("editScheduleItem")}">
                 <span class="tm-schedule-card-time">${esc(s.startTime)} - ${esc(s.endTime)}</span>
                 <span class="tm-schedule-card-title">${esc(s.title)}</span>
-                ${s.locationOrLink ? `<span class="tm-schedule-card-loc">📍 ${esc(s.locationOrLink)}</span>` : ""}
+                ${s.locationOrLink ? `<span class="tm-schedule-card-loc">${icon("mapPin")} ${esc(s.locationOrLink)}</span>` : ""}
               </div>
             `).join("")}
           </div>
@@ -1721,13 +1772,16 @@ function scheduleView(page) {
       </div>
 
       <!-- Week Navigation Bar -->
-      <div class="tm-schedule-nav-bar">
+      <div class="tm-schedule-nav-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div style="display:flex; align-items:center; gap:8px;">
           <button class="tm-cal-nav-btn" id="sched-prev-week" title="${t("prevWeek")}">‹</button>
           <button class="tm-btn-secondary" id="sched-current-week">${t("currentWeek")}</button>
           <button class="tm-cal-nav-btn" id="sched-next-week" title="${t("nextWeek")}">›</button>
-          <strong style="margin-left:8px; font-size:1rem; color:var(--tm-text-primary);">${weekTitle}</strong>
+          <strong style="margin-inline-start:8px; font-size:1rem; color:var(--tm-text-primary);">${weekTitle}</strong>
         </div>
+        <button type="button" class="tm-btn-secondary" id="sched-to-cal-btn" style="padding:6px 14px; font-size:0.85rem; display:inline-flex; align-items:center; gap:6px;" title="${t("calendar")}">
+          ${icon("calendar")} <span>${t("calendar")}</span>
+        </button>
       </div>
 
       <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:14px; margin-top:16px;">
@@ -1736,58 +1790,110 @@ function scheduleView(page) {
           const dateKey = dateToKey(dayDate);
           const isToday = dateKey === today();
           const dayClasses = state.schedule.filter(s => dayIndex(s.dayOfWeek) === dayInt);
-          const dayTasks = state.tasks.filter(task => toDateKey(task.dueDate) === dateKey);
+          const dayTasks = state.tasks.filter(task => taskFallsOnDate(task, dateKey));
 
           return `
             <div class="tm-schedule-day-column ${isToday ? "today" : ""}">
               <div class="tm-schedule-day-title" style="display:flex; justify-content:space-between; align-items:center;">
                 <span>${daysOfWeekNames[uiLang()][dayInt]}</span>
-                <span style="font-weight:700; ${isToday ? "color:var(--tm-primary);" : "color:var(--tm-text-secondary);"}">${dateLabel(dateKey)}</span>
+                <button type="button" class="tm-btn-subtle" data-sched-jump-day="${dateKey}" title="${state.lang === 'ar' ? 'عرض هذا اليوم في التقويم' : 'View this day in Calendar'}" style="font-weight:700; ${isToday ? "color:var(--tm-primary);" : "color:var(--tm-text-secondary);"} cursor:pointer; background:none; border:none; padding:0; font:inherit;">
+                  ${dateLabel(dateKey)} ↗
+                </button>
               </div>
 
               <!-- Classes -->
               <div style="display:flex; flex-direction:column; gap:8px;">
-                ${dayClasses.map(item => `
-                  <div class="tm-schedule-card" style="border-left: 3px solid ${esc(item.courseColor || "var(--tm-primary)")}">
+                ${dayClasses.map(item => {
+                  const cTasks = item.courseId ? state.tasks.filter(t => t.courseId === item.courseId && t.status !== "Completed") : [];
+                  return `
+                  <div class="tm-schedule-card" style="border-inline-start: 3px solid ${esc(item.courseColor || "var(--tm-primary)")}">
                     <span class="tm-schedule-card-time">${esc(item.startTime)} - ${esc(item.endTime)}</span>
                     <span class="tm-schedule-card-title">${esc(item.title)}</span>
                     ${item.courseName ? `<span style="font-size:0.75rem; color:${esc(item.courseColor || "inherit")}">${esc(item.courseName)}</span>` : ""}
-                    ${item.locationOrLink ? `<span class="tm-schedule-card-loc">📍 ${esc(item.locationOrLink)}</span>` : ""}
+                    ${item.locationOrLink ? `<span class="tm-schedule-card-loc">${icon("mapPin")} ${esc(item.locationOrLink)}</span>` : ""}
+                    ${cTasks.length > 0 ? `
+                      <div style="margin-top:3px;">
+                        <button type="button" class="tm-btn-subtle" data-filter-course="${item.courseId}" style="font-size:0.7rem; color:var(--tm-primary); padding:1px 5px; border-radius:4px; background:var(--tm-primary-light); cursor:pointer;" title="${state.lang === 'ar' ? 'عرض مهام المادة' : 'View course tasks'}">
+                          ${cTasks.length} ${state.lang === 'ar' ? 'مهام مطلوبة للمادة' : 'active tasks for course'} ↗
+                        </button>
+                      </div>
+                    ` : ""}
                     <div style="display:flex; justify-content:flex-end; gap:4px; margin-top:4px;">
-                      <button class="tm-task-action-btn" data-edit-schedule="${item.id}" title="${t("editScheduleItem")}">✎</button>
-                      <button class="tm-task-action-btn delete" data-delete-schedule="${item.id}" title="Delete">×</button>
+                      <button class="tm-task-action-btn" data-edit-schedule="${item.id}" title="${t("editScheduleItem")}">${icon("edit")}</button>
+                      <button class="tm-task-action-btn delete" data-delete-schedule="${item.id}" title="Delete">${icon("trash")}</button>
                     </div>
                   </div>
-                `).join("") || `<span style="font-size:0.8rem; color:var(--tm-text-muted); padding:4px 0;">${t("noScheduleFound")}</span>`}
+                `;
+                }).join("") || `<span style="font-size:0.8rem; color:var(--tm-text-muted); padding:4px 0;">${t("noScheduleFound")}</span>`}
               </div>
 
               <!-- Tasks Due on this Day -->
               <div style="margin-top:10px; border-top:1px dashed var(--tm-border-light); padding-top:8px;">
-                <span style="font-size:0.75rem; font-weight:700; color:var(--tm-text-muted); display:block; margin-bottom:6px;">
-                  ${t("tasksDue")} (${dayTasks.length})
-                </span>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <span style="font-size:0.75rem; font-weight:700; color:var(--tm-text-muted);">
+                    ${t("tasksDue")} (${dayTasks.length})
+                  </span>
+                  <button type="button" class="tm-btn-subtle" data-add-task-day="${dateKey}" style="font-size:0.72rem; padding:2px 6px; color:var(--tm-primary); cursor:pointer;" title="${t("addTask")}">
+                    + ${t("addTask")}
+                  </button>
+                </div>
                 <div style="display:flex; flex-direction:column; gap:5px;">
-                  ${dayTasks.map(tItem => `
-                    <div class="tm-schedule-task-item ${tItem.status === "Completed" ? "completed" : ""}" data-edit="${tItem.id}" title="${esc(tItem.title)}">
+                  ${dayTasks.map(tItem => {
+                    const isDone = tItem.status === "Completed";
+                    return `
+                    <div class="tm-schedule-task-item ${isDone ? "completed" : ""}" data-edit="${tItem.id}" title="${esc(tItem.title)}" style="cursor:pointer;">
                       <div style="display:flex; align-items:center; gap:6px; min-width:0; overflow:hidden;">
-                        <button class="tm-task-check-btn ${tItem.status === "Completed" ? "done" : ""}" data-toggle="${tItem.id}" style="width:16px; height:16px; font-size:10px;" onclick="event.stopPropagation()">✓</button>
-                        <span style="font-size:0.78rem; text-overflow:ellipsis; overflow:hidden; white-space:nowrap;">${esc(tItem.title)}</span>
+                        <button class="tm-task-check-btn ${isDone ? "done" : ""}" data-toggle="${tItem.id}" style="width:16px; height:16px;" onclick="event.stopPropagation()">${isDone ? icon("check") : ""}</button>
+                        <span style="font-size:0.78rem; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; ${isDone ? "text-decoration:line-through; opacity:0.65;" : ""}">${esc(tItem.title)}</span>
                       </div>
-                      ${tItem.dueTime ? `<span style="font-size:0.7rem; color:var(--tm-primary); font-weight:600;">${formatTime(tItem.dueTime)}</span>` : ""}
+                      <div style="display:flex; align-items:center; gap:4px; margin-inline-start:auto;">
+                        ${tItem.courseName ? `<span class="tm-course-tag-mini" style="font-size:0.65rem; padding:1px 4px; border-radius:4px; background:${esc(tItem.courseColor || "var(--tm-primary)")}22; color:${esc(tItem.courseColor || "var(--tm-primary)")};">${esc(tItem.courseName)}</span>` : ""}
+                        ${tItem.dueTime ? `<span style="font-size:0.7rem; color:var(--tm-primary); font-weight:600;">${formatTime(tItem.dueTime)}</span>` : ""}
+                      </div>
                     </div>
-                  `).join("") || `<span style="font-size:0.75rem; color:var(--tm-text-muted);">-</span>`}
+                  `;
+                  }).join("") || `<span style="font-size:0.75rem; color:var(--tm-text-muted);">-</span>`}
                 </div>
               </div>
 
-              <button class="tm-btn-secondary" data-add-sched-day="${dayInt}" style="margin-top:auto; font-size:0.75rem; padding:4px 8px; width:100%;">
-                + ${t("addScheduleItem")}
-              </button>
+              <div style="display:flex; gap:6px; margin-top:auto; padding-top:10px;">
+                <button class="tm-btn-secondary" data-add-sched-day="${dayInt}" style="flex:1; font-size:0.72rem; padding:4px 6px;" title="${t("addScheduleItem")}">
+                  + ${state.lang === "ar" ? "محاضرة" : "Class"}
+                </button>
+                <button class="tm-btn-secondary" data-add-task-day="${dateKey}" style="flex:1; font-size:0.72rem; padding:4px 6px;" title="${t("addTask")}">
+                  + ${state.lang === "ar" ? "مهمة" : "Task"}
+                </button>
+              </div>
             </div>
           `;
         }).join("")}
       </div>
     </section>
   `;
+
+  page.querySelector("#sched-to-cal-btn")?.addEventListener("click", () => {
+    state.calendarDate = new Date(state.scheduleDate || new Date());
+    state.calendarMode = "week";
+    state.view = "calendar";
+    appView();
+  });
+
+  page.querySelectorAll("[data-sched-jump-day]").forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      state.calendarDate = new Date(btn.dataset.schedJumpDay + "T12:00:00");
+      state.calendarMode = "day";
+      state.view = "calendar";
+      appView();
+    };
+  });
+
+  page.querySelectorAll("[data-add-task-day]").forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      taskModal({ title: "", startDate: btn.dataset.addTaskDay, dueDate: btn.dataset.addTaskDay });
+    };
+  });
 
   page.querySelector("#sched-prev-week").onclick = () => {
     const d = new Date(state.scheduleDate || new Date());
@@ -1901,38 +2007,62 @@ function pomoFloatHtml() {
   const midSession = p.remaining < pomoPhaseSeconds() && p.remaining > 0;
   const show = state.view !== "pomodoro" && (p.isRunning || midSession);
   if (!show) return "";
+  const isBreak = p.mode !== "work";
+  const clock = formatPomoClock(pomoDisplaySeconds());
   return `
-    <div class="tm-pomo-float ${p.mode === "work" ? "work" : "break"} ${p.isRunning ? "running" : ""}">
-      <button type="button" class="tm-pomo-float-main" data-action="open-pomodoro">
-        <span class="tm-pomo-float-label">${pomoStatusLabel()}</span>
-        <strong id="float-pomo-time">${formatPomoClock(pomoDisplaySeconds())}</strong>
+    <aside class="tm-pomo-side-dock ${isBreak ? "break" : "work"} ${p.isRunning ? "running" : ""}" id="tm-pomo-side-dock" aria-label="${t("pomodoro")}">
+      <button type="button" class="tm-pomo-side-main" data-action="open-pomodoro" title="${t("pomodoroTimer")}">
+        <span class="tm-pomo-side-pulse"></span>
+        <span class="tm-pomo-side-icon">${icon("pomodoro")}</span>
+        <div class="tm-pomo-side-meta">
+          <span class="tm-pomo-side-status">${pomoStatusLabel()}</span>
+          <strong class="tm-pomo-side-time" id="float-pomo-time">${clock}</strong>
+        </div>
       </button>
-      <button type="button" class="tm-pomo-float-btn" data-action="pomo-toggle">${p.isRunning ? icon("pause") : icon("play")}</button>
-      <button type="button" class="tm-pomo-float-btn" data-action="pomo-reset">${icon("reset")}</button>
-    </div>
+      <div class="tm-pomo-side-controls">
+        <button type="button" class="tm-pomo-side-btn play-pause ${p.isRunning ? "running" : ""}" data-action="pomo-toggle" title="${p.isRunning ? t("pause") : t("start")}">
+          ${p.isRunning ? icon("pause") : icon("play")}
+        </button>
+        <button type="button" class="tm-pomo-side-btn" data-action="pomo-reset" title="${t("reset")}">
+          ${icon("reset")}
+        </button>
+      </div>
+    </aside>
   `;
 }
 
 function updatePomodoroUI() {
   const clock = formatPomoClock(pomoDisplaySeconds());
+  const statusText = pomoStatusLabel();
+  const isRunning = state.pomodoro.isRunning;
+  const isBreak = state.pomodoro.mode !== "work";
+
   const digits = document.querySelector("#pomo-digits");
   const status = document.querySelector("#pomo-status");
   const ring = document.querySelector("#pomo-ring-progress");
-  const header = document.querySelector("#header-pomo-time");
-  const floatTime = document.querySelector("#float-pomo-time");
   if (digits) digits.textContent = clock;
-  if (status) status.textContent = pomoStatusLabel();
+  if (status) status.textContent = statusText;
   if (ring) ring.setAttribute("stroke-dashoffset", String(pomoRingOffset()));
-  if (header) header.textContent = clock;
+
+  const floatTime = document.querySelector("#float-pomo-time");
+  const floatStatus = document.querySelector(".tm-pomo-side-status");
+  const floatToggle = document.querySelector(".tm-pomo-side-btn.play-pause");
+  const sideDock = document.querySelector("#tm-pomo-side-dock");
   if (floatTime) floatTime.textContent = clock;
-  const chip = document.querySelector(".tm-pomo-chip");
-  if (chip) {
-    chip.classList.toggle("running", state.pomodoro.isRunning);
-    chip.classList.toggle("work", state.pomodoro.mode === "work");
-    chip.classList.toggle("break", state.pomodoro.mode !== "work");
+  if (floatStatus) floatStatus.textContent = statusText;
+  if (floatToggle) {
+    floatToggle.innerHTML = isRunning ? icon("pause") : icon("play");
+    floatToggle.title = isRunning ? t("pause") : t("start");
+    floatToggle.classList.toggle("running", isRunning);
   }
-  if (state.pomodoro.isRunning) {
-    document.title = `${clock} · ${pomoStatusLabel()} · TaskMate`;
+  if (sideDock) {
+    sideDock.classList.toggle("running", isRunning);
+    sideDock.classList.toggle("work", !isBreak);
+    sideDock.classList.toggle("break", isBreak);
+  }
+
+  if (isRunning) {
+    document.title = `${clock} · ${statusText} · TaskMate`;
   } else if (document.title.includes("· TaskMate")) {
     document.title = "TaskMate";
   }
@@ -1967,11 +2097,11 @@ function pomodoroView(page) {
         </div>
 
         <div class="tm-pomodoro-controls">
-          <button class="tm-btn-primary" id="pomo-toggle" style="padding:10px 24px; font-size:1.05rem;">
-            ${p.isRunning ? icon("pause") + " " + t("pause") : icon("play") + " " + t("start")}
+          <button class="tm-btn-primary" id="pomo-toggle" style="padding:10px 24px; font-size:1.05rem; display:inline-flex; align-items:center; gap:8px;">
+            ${p.isRunning ? icon("pause") : icon("play")} <span>${p.isRunning ? t("pause") : t("start")}</span>
           </button>
-          <button class="tm-btn-secondary" id="pomo-reset" style="padding:10px 18px;">
-            ${icon("reset")} ${t("reset")}
+          <button class="tm-btn-secondary" id="pomo-reset" style="padding:10px 18px; display:inline-flex; align-items:center; gap:6px;">
+            ${icon("reset")} <span>${t("reset")}</span>
           </button>
           <button class="tm-btn-secondary" id="pomo-skip" style="padding:10px 18px;">
             ${t("skip")}
@@ -2296,7 +2426,7 @@ function taskModal(task = {}) {
         <!-- Course Selector -->
         <div class="tm-form-group">
           <label>${t("courses")}</label>
-          <select class="tm-modal-select" name="courseId">
+          <select class="tm-modal-select" name="courseId" id="task-course-select">
             <option value="">-- ${t("allCourses")} --</option>
             ${state.courses.map(c => `
               <option value="${c.id}" ${task.courseId === c.id ? "selected" : ""}>
@@ -2304,6 +2434,7 @@ function taskModal(task = {}) {
               </option>
             `).join("")}
           </select>
+          <div id="task-course-sched-hint" style="margin-top:6px; display:none;"></div>
         </div>
 
         <!-- Description -->
@@ -2461,6 +2592,40 @@ function taskModal(task = {}) {
 
   if (isEdit) {
     bindModalSubtasks(modal, task);
+  }
+
+  const updateCourseSchedHint = (cId) => {
+    const hint = modal.querySelector("#task-course-sched-hint");
+    if (!hint) return;
+    if (!cId) {
+      hint.style.display = "none";
+      hint.innerHTML = "";
+      return;
+    }
+    const cSchedules = state.schedule.filter(s => s.courseId === cId);
+    if (!cSchedules.length) {
+      hint.style.display = "none";
+      hint.innerHTML = "";
+      return;
+    }
+    const schedPills = cSchedules.map(s => {
+      const dName = daysOfWeekNames[uiLang()][dayIndex(s.dayOfWeek)] || s.dayOfWeek;
+      return `<span style="display:inline-flex; align-items:center; gap:4px; font-weight:600;">${dName} (${formatTime(s.startTime)} - ${formatTime(s.endTime)})</span>`;
+    }).join("<span style='color:var(--tm-border); margin:0 4px;'>•</span>");
+
+    hint.style.display = "block";
+    hint.innerHTML = `
+      <div style="font-size:0.78rem; padding:6px 10px; border-radius:6px; background:var(--tm-primary-light); color:var(--tm-primary); border:1px solid var(--tm-primary-border); display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+        <span style="font-weight:700;">${state.lang === 'ar' ? 'مواعيد المحاضرات في الجدول:' : 'Class Schedule:'}</span>
+        <span>${schedPills}</span>
+      </div>
+    `;
+  };
+
+  const courseSelect = modal.querySelector("#task-course-select");
+  if (courseSelect) {
+    courseSelect.onchange = (e) => updateCourseSchedHint(e.target.value);
+    if (task.courseId) updateCourseSchedHint(task.courseId);
   }
 
   // Form submit
@@ -2960,6 +3125,29 @@ function bindTaskActions(scope) {
       state.showRemindersMenu = false;
       const target = state.tasks.find(t => String(t.id) === b.dataset.openTask);
       if (target) taskModal(target);
+    };
+  });
+  scope.querySelectorAll("[data-jump-cal]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const dt = b.dataset.jumpCal;
+      if (dt) {
+        state.calendarDate = new Date(dt + "T12:00:00");
+        state.scheduleDate = new Date(dt + "T12:00:00");
+        state.calendarMode = "day";
+        state.view = "calendar";
+        appView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    };
+  });
+  scope.querySelectorAll("[data-filter-course]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      state.filterCourse = b.dataset.filterCourse;
+      state.view = "tasks";
+      appView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     };
   });
 }

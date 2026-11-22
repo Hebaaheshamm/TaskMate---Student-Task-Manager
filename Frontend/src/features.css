@@ -34,15 +34,19 @@
   background: var(--tm-bg-card);
   border: 1px solid var(--tm-border);
   border-radius: var(--tm-radius-md);
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.15rem;
   cursor: pointer;
   color: var(--tm-text-primary);
   transition: all 0.2s ease;
+}
+
+.tm-bell-btn .tm-icon {
+  width: 18px;
+  height: 18px;
 }
 
 .tm-bell-btn:hover {
@@ -591,108 +595,177 @@
   margin-top: 8px;
 }
 
-.tm-pomo-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid var(--tm-primary-border);
-  background: var(--tm-primary-light);
-  color: var(--tm-primary);
-  border-radius: 999px;
-  padding: 8px 12px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
-}
-
-.tm-pomo-chip.running {
-  box-shadow: 0 0 0 3px var(--tm-primary-glow);
-}
-
-.tm-pomo-chip.break {
-  background: var(--tm-success-light);
-  border-color: #b7f0d6;
-  color: var(--tm-success-text);
-}
-
-.tm-pomo-dash-card {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  text-align: start;
-  cursor: pointer;
-  margin-bottom: 18px;
-  font: inherit;
-  color: inherit;
-  background: linear-gradient(135deg, rgba(99, 85, 238, 0.1) 0%, rgba(99, 85, 238, 0.02) 100%);
-}
-
-.tm-pomo-dash-clock {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
-}
-
-.tm-pomo-dash-clock strong {
-  font-size: 1.6rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--tm-primary);
-}
-
-.tm-pomo-dash-clock span {
-  font-size: 0.78rem;
-  color: var(--tm-text-muted);
-}
-
-.tm-pomo-float {
+/* --- Floating Side Timer Dock ("على الجانب") --- */
+.tm-pomo-side-dock {
   position: fixed;
-  inset-inline-end: 22px;
-  bottom: 22px;
-  z-index: 40;
+  inset-inline-end: 24px;
+  bottom: 28px;
+  z-index: 100;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 12px;
-  border-radius: 18px;
+  gap: 12px;
+  padding: 8px 12px 8px 16px;
+  border-radius: 999px;
   background: var(--tm-bg-card);
-  border: 1px solid var(--tm-border);
-  box-shadow: var(--tm-shadow-lg);
+  border: 1.5px solid var(--tm-primary-border);
+  box-shadow: 0 12px 32px rgba(99, 85, 238, 0.16), 0 2px 8px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: tmSideDockSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.tm-pomo-float-main {
+:root[dir="rtl"] .tm-pomo-side-dock,
+[dir="rtl"] .tm-pomo-side-dock {
+  padding: 8px 16px 8px 12px;
+}
+
+@keyframes tmSideDockSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tm-pomo-side-dock.running {
+  border-color: var(--tm-primary);
+  box-shadow: 0 0 0 4px var(--tm-primary-glow), 0 14px 36px rgba(99, 85, 238, 0.22);
+}
+
+.tm-pomo-side-dock.break {
+  border-color: #a7f3d0;
+}
+
+.tm-pomo-side-dock.break.running {
+  border-color: var(--tm-success);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22), 0 14px 36px rgba(16, 185, 129, 0.18);
+}
+
+.tm-pomo-side-main {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  gap: 10px;
   background: none;
   border: none;
   cursor: pointer;
+  padding: 2px 4px;
   color: inherit;
-  padding: 0 8px 0 2px;
+  font: inherit;
+  text-align: start;
 }
 
-.tm-pomo-float-label {
-  font-size: 0.7rem;
+.tm-pomo-side-pulse {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tm-primary);
+  display: none;
+}
+
+.tm-pomo-side-dock.running .tm-pomo-side-pulse {
+  display: block;
+  animation: tmPulseDot 1.5s infinite ease-in-out;
+}
+
+.tm-pomo-side-dock.break .tm-pomo-side-pulse {
+  background: var(--tm-success);
+}
+
+@keyframes tmPulseDot {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  50% { transform: scale(1.4); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.8; }
+}
+
+.tm-pomo-side-icon {
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--tm-primary-light);
+  color: var(--tm-primary);
+}
+
+.tm-pomo-side-dock.break .tm-pomo-side-icon {
+  background: var(--tm-success-light);
+  color: var(--tm-success-text);
+}
+
+.tm-pomo-side-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.tm-pomo-side-status {
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--tm-text-muted);
 }
 
-.tm-pomo-float-main strong {
-  font-size: 1.15rem;
+.tm-pomo-side-time {
+  font-size: 1.25rem;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
+  color: var(--tm-primary);
+  line-height: 1.1;
 }
 
-.tm-pomo-float-btn {
+.tm-pomo-side-dock.break .tm-pomo-side-time {
+  color: var(--tm-success-text);
+}
+
+.tm-pomo-side-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline-start: 8px;
+  border-inline-start: 1px solid var(--tm-border);
+}
+
+.tm-pomo-side-btn {
   width: 34px;
   height: 34px;
-  border-radius: 10px;
+  border-radius: 50%;
   border: 1px solid var(--tm-border);
   background: var(--tm-bg-card-subtle);
-  cursor: pointer;
   color: var(--tm-text-primary);
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tm-pomo-side-btn:hover {
+  background: var(--tm-bg-hover);
+  border-color: var(--tm-primary-border);
+  color: var(--tm-primary);
+  transform: scale(1.05);
+}
+
+.tm-pomo-side-btn.play-pause.running {
+  background: var(--tm-primary);
+  color: #ffffff;
+  border-color: var(--tm-primary);
+}
+
+.tm-pomo-side-dock.break .tm-pomo-side-btn.play-pause.running {
+  background: var(--tm-success);
+  border-color: var(--tm-success);
 }
 
 .tm-toast {
@@ -723,15 +796,6 @@
 @media (max-width: 900px) {
   .tm-pomo-layout {
     grid-template-columns: 1fr;
-  }
-
-  .tm-pomo-dash-card {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .tm-pomo-dash-clock {
-    align-items: flex-start;
   }
 }
 

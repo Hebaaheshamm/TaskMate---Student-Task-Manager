@@ -135,23 +135,104 @@ button {
   border: none;
 }
 
+.tm-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  stroke-width: 2;
+}
+
+.tm-brand-icon .tm-icon {
+  width: 18px;
+  height: 18px;
+  color: #fff;
+}
+
+.tm-header-badge-icon .tm-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--tm-primary);
+}
+
+.tm-stat-icon-wrapper .tm-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.tm-task-action-btn .tm-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.tm-task-check-btn .tm-icon {
+  width: 12px;
+  height: 12px;
+}
+
 .tm-theme-toggle {
   width: 38px;
   height: 38px;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: var(--tm-text-secondary);
   background: var(--tm-bg-hover);
   border: 1px solid var(--tm-border);
   border-radius: var(--tm-radius-md);
-  font-size: 18px;
-  transition: transform 0.15s ease, color 0.15s ease, background 0.15s ease;
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
 }
 
 .tm-theme-toggle:hover {
   color: var(--tm-primary);
   background: var(--tm-primary-light);
+  border-color: var(--tm-primary-border);
   transform: translateY(-1px);
+}
+
+.tm-theme-toggle .tm-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.tm-lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  min-width: 72px;
+  color: var(--tm-text-secondary);
+  background: var(--tm-bg-hover);
+  border: 1px solid var(--tm-border);
+  border-radius: var(--tm-radius-md);
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1;
+  transition: transform 0.15s ease, color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.tm-lang-toggle .tm-icon {
+  width: 15px;
+  height: 15px;
+  opacity: 0.85;
+}
+
+.tm-lang-toggle:hover {
+  color: var(--tm-primary);
+  background: var(--tm-primary-light);
+  border-color: var(--tm-primary-border);
+  transform: translateY(-1px);
+}
+
+.tm-lang-toggle:hover .tm-icon {
+  opacity: 1;
 }
 
 /* ==========================================================================
@@ -991,6 +1072,14 @@ button {
   padding: 40px 26px 44px;
   text-align: center;
   color: var(--tm-text-muted);
+}
+
+.tm-empty-state .tm-icon {
+  width: 48px;
+  height: 48px;
+  opacity: 0.35;
+  stroke-width: 1.5;
+  margin-bottom: 8px;
 }
 
 .tm-empty-state p,
