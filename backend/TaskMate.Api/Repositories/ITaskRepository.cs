@@ -11,4 +11,8 @@ public interface ITaskRepository
     Task SaveChangesAsync(CancellationToken cancellationToken);
     Task DeleteAsync(TaskItem task, CancellationToken cancellationToken);
     Task<DashboardResponse> GetDashboardAsync(Guid userId, DateOnly today, CancellationToken cancellationToken);
+    Task<IReadOnlyList<ReminderResponse>> GetRemindersAsync(Guid userId, DateTime nowUtc, CancellationToken cancellationToken);
+    Task<Subtask?> FindSubtaskByIdAsync(Guid userId, Guid taskId, Guid subtaskId, CancellationToken cancellationToken);
+    Task AddSubtaskAsync(Subtask subtask, CancellationToken cancellationToken);
+    Task DeleteSubtaskAsync(Subtask subtask, CancellationToken cancellationToken);
 }

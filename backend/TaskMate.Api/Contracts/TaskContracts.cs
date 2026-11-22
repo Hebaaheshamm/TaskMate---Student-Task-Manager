@@ -8,18 +8,32 @@ public sealed record CreateTaskRequest(
     [param: StringLength(5000)] string? Description = null,
     DateOnly? StartDate = null,
     DateOnly? DueDate = null,
+    TimeOnly? DueTime = null,
     [param: EnumDataType(typeof(TaskPriority))] TaskPriority Priority = TaskPriority.Medium,
     [param: EnumDataType(typeof(TaskState))] TaskState Status = TaskState.ToDo,
-    [param: EnumDataType(typeof(TaskCategory))] TaskCategory Category = TaskCategory.Assignment);
+    [param: EnumDataType(typeof(TaskCategory))] TaskCategory Category = TaskCategory.Assignment,
+    Guid? CourseId = null,
+    [param: StringLength(1000)] string? AttachmentUrl = null,
+    int? ReminderMinutesBefore = null,
+    DateTime? ReminderDateTime = null,
+    decimal? ExpectedGrade = null,
+    decimal? ActualGrade = null);
 
 public sealed record UpdateTaskRequest(
     [param: Required, StringLength(120, MinimumLength = 1)] string Title,
     [param: StringLength(5000)] string? Description,
     DateOnly? StartDate,
     DateOnly? DueDate,
+    TimeOnly? DueTime,
     [param: EnumDataType(typeof(TaskPriority))] TaskPriority Priority,
     [param: EnumDataType(typeof(TaskState))] TaskState Status,
-    [param: EnumDataType(typeof(TaskCategory))] TaskCategory Category);
+    [param: EnumDataType(typeof(TaskCategory))] TaskCategory Category,
+    Guid? CourseId = null,
+    [param: StringLength(1000)] string? AttachmentUrl = null,
+    int? ReminderMinutesBefore = null,
+    DateTime? ReminderDateTime = null,
+    decimal? ExpectedGrade = null,
+    decimal? ActualGrade = null);
 
 public sealed record TaskQuery(
     TaskState? Status,
@@ -30,7 +44,11 @@ public sealed record TaskQuery(
     DateOnly? DueThrough = null,
     bool ExcludeCompleted = false,
     int Page = 1,
-    int PageSize = 20);
+    int PageSize = 20,
+    Guid? CourseId = null,
+    string? SortBy = null,
+    string? SortOrder = null,
+    string? FilterView = null);
 
 public sealed record TaskResponse(
     Guid Id,
@@ -38,9 +56,22 @@ public sealed record TaskResponse(
     string? Description,
     DateOnly? StartDate,
     DateOnly? DueDate,
+    TimeOnly? DueTime,
     TaskPriority Priority,
     TaskState Status,
     TaskCategory Category,
+    Guid? CourseId,
+    string? CourseName,
+    string? CourseColor,
+    string? AttachmentUrl,
+    int? ReminderMinutesBefore,
+    DateTime? ReminderDateTime,
+    decimal? ExpectedGrade,
+    decimal? ActualGrade,
+    int PomodoroSessionsCount,
+    int PomodoroMinutesSpent,
+    IReadOnlyList<SubtaskResponse> Subtasks,
+    double ProgressPercent,
     DateTime CreatedAtUtc,
     DateTime UpdatedAtUtc);
 
@@ -57,4 +88,11 @@ public sealed record DashboardResponse(
     int CompletedTasks,
     int UpcomingDeadlines,
     int OverdueTasks,
-    double CompletionPercent);
+    int TodayTasks,
+    int ThisWeekTasks,
+    double CompletionPercent,
+    IReadOnlyList<CourseStatsResponse> CoursesStats,
+    IReadOnlyList<DailyCompletionStat> WeeklyCompletions,
+    IReadOnlyList<PriorityStat> PriorityStats,
+    GradesSummaryResponse GradesSummary,
+    WeeklyGoalResponse? CurrentWeeklyGoal);

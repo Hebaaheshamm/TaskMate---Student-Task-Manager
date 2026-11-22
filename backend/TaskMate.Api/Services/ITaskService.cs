@@ -10,4 +10,9 @@ public interface ITaskService
     Task<TaskResponse?> UpdateTaskAsync(Guid userId, Guid taskId, UpdateTaskRequest request, CancellationToken cancellationToken);
     Task<bool> DeleteTaskAsync(Guid userId, Guid taskId, CancellationToken cancellationToken);
     Task<DashboardResponse> GetDashboardAsync(Guid userId, DateOnly today, CancellationToken cancellationToken);
+    Task<IReadOnlyList<ReminderResponse>> GetRemindersAsync(Guid userId, CancellationToken cancellationToken);
+    Task<SubtaskResponse?> AddSubtaskAsync(Guid userId, Guid taskId, CreateSubtaskRequest request, CancellationToken cancellationToken);
+    Task<SubtaskResponse?> UpdateSubtaskAsync(Guid userId, Guid taskId, Guid subtaskId, UpdateSubtaskRequest request, CancellationToken cancellationToken);
+    Task<bool> DeleteSubtaskAsync(Guid userId, Guid taskId, Guid subtaskId, CancellationToken cancellationToken);
+    Task<TaskResponse?> LogPomodoroAsync(Guid userId, Guid taskId, int minutes, CancellationToken cancellationToken);
 }

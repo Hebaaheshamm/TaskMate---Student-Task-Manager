@@ -11,6 +11,15 @@ public sealed record LoginRequest(
     [param: Required, EmailAddress, StringLength(254)] string Email,
     [param: Required, StringLength(128, MinimumLength = 1)] string Password);
 
+public sealed record VerifyEmailRequest(
+    [param: Required, EmailAddress, StringLength(254)] string Email,
+    [param: Required, RegularExpression("^[0-9]{6}$")] string Code);
+
+public sealed record RegistrationPendingResponse(string Message, string Email);
+
+public sealed record ResendVerificationRequest(
+    [param: Required, EmailAddress, StringLength(254)] string Email);
+
 public sealed record UserSummary(Guid Id, string Name, string Email);
 
 public sealed record UpdateProfileRequest(

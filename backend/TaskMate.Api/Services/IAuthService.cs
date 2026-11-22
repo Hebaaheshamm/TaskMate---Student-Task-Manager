@@ -10,9 +10,14 @@ public enum LoginFailureReason
 
 public sealed record LoginResult(AuthResponse? Response, LoginFailureReason? FailureReason);
 
+public enum RegistrationFailureReason { EmailTaken, EmailDeliveryFailed }
+public sealed record RegistrationResult(RegistrationFailureReason? FailureReason);
+
 public interface IAuthService
 {
-    Task<AuthResponse?> RegisterAsync(RegisterRequest request, CancellationToken cancellationToken);
+    Task<RegistrationResult> RegisterAsync(RegisterRequest request, CancellationToken cancellationToken);
+    Task<AuthResponse?> VerifyEmailAsync(VerifyEmailRequest request, CancellationToken cancellationToken);
+    Task<bool> ResendVerificationCodeAsync(ResendVerificationRequest request, CancellationToken cancellationToken);
     Task<LoginResult> LoginAsync(LoginRequest request, CancellationToken cancellationToken);
     Task<UserSummary?> GetCurrentUserAsync(Guid userId, CancellationToken cancellationToken);
     Task<UserSummary?> UpdateProfileAsync(Guid userId, UpdateProfileRequest request, CancellationToken cancellationToken);

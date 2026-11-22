@@ -8,6 +8,11 @@ services:
       ASPNETCORE_ENVIRONMENT: Production
       ConnectionStrings__DefaultConnection: "Data Source=/app/data/taskmate.db;Cache=Shared;Foreign Keys=True"
       Authentication__Jwt__SigningKey: ${TASKMATE_JWT_SECRET:?Set TASKMATE_JWT_SECRET to a unique secret of at least 32 characters}
+      Email__Host: ${TASKMATE_SMTP_HOST:?Set TASKMATE_SMTP_HOST}
+      Email__Port: ${TASKMATE_SMTP_PORT:-587}
+      Email__Username: ${TASKMATE_SMTP_USERNAME:?Set TASKMATE_SMTP_USERNAME}
+      Email__Password: ${TASKMATE_SMTP_PASSWORD:?Set TASKMATE_SMTP_PASSWORD}
+      Email__FromAddress: ${TASKMATE_SMTP_FROM:?Set TASKMATE_SMTP_FROM}
       AllowedHosts: ${TASKMATE_ALLOWED_HOSTS:-*}
     volumes:
       - taskmate-data:/app/data

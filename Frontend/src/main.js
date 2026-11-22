@@ -1,16 +1,557 @@
 const root = document.querySelector("#root");
 const tokenKey = "taskmate.accessToken";
-const labels = { ToDo: "Pending", InProgress: "In progress", Completed: "Completed" };
-const blankTask = { title: "", description: "", startDate: "", dueDate: "", priority: "Medium", status: "ToDo", category: "Assignment" };
-const state = { user: null, tasks: [], view: "dashboard", search: "", filter: "", calendarDate: new Date(), calendarMode: "month", theme: localStorage.getItem("taskmate.theme") || "light" };
 
+// Translations dictionary (English & Arabic)
+const i18n = {
+  en: {
+    appName: "TaskMate",
+    tagline: "Student Task Manager",
+    heroTitle: "Organize your semester.<br><i>Never miss a deadline.</i>",
+    heroDesc: "Assignments, courses, exams, study schedules, and Pomodoro — all in one calm student workspace.",
+    heroFeatures: "✓ Course management with progress & grade tracking<br>✓ Subtasks with automatic completion<br>✓ Month, Week & Day Calendar with lecture schedules<br>✓ Focus Pomodoro Timer & Weekly Goals",
+    signIn: "Sign In",
+    createAccount: "Create Account",
+    welcomeBack: "Welcome back",
+    enterCredentials: "Enter your credentials to access your study plan.",
+    startPlanning: "Start planning your academic journey in seconds.",
+    fullName: "Full Name",
+    email: "Email Address",
+    password: "Password",
+    verifyEmail: "Verify your email",
+    verifyDesc: "Enter the six-digit code sent to your email to activate your account.",
+    verifyBtn: "Verify & Start Studying",
+    resendCode: "Resend Code",
+    backToRegister: "Back to Registration",
+    dashboard: "Dashboard",
+    myTasks: "My Tasks",
+    courses: "Courses",
+    calendar: "Calendar",
+    schedule: "Weekly Schedule",
+    pomodoro: "Pomodoro Focus",
+    settings: "Settings",
+    profile: "Profile & Settings",
+    signOut: "Sign Out",
+    addTask: "Add Task",
+    searchPlaceholder: "Search tasks, courses, notes...",
+    totalTasks: "Total Tasks",
+    completedTasks: "Completed Tasks",
+    incompletedTasks: "Incomplete Tasks",
+    overdueTasks: "Overdue Tasks",
+    todayTasks: "Today's Tasks",
+    thisWeekTasks: "This Week",
+    overallCompletion: "Overall Completion",
+    incompleteByPriority: "Incomplete Tasks by Priority",
+    highPriority: "High Priority",
+    mediumPriority: "Medium Priority",
+    lowPriority: "Low Priority",
+    weeklyGoal: "Weekly Goal",
+    weeklyGoalDesc: "Tasks you complete this week count toward this goal.",
+    setWeeklyGoal: "Set Weekly Goal",
+    targetTasks: "Target Tasks",
+    saveGoal: "Save Goal",
+    coursesOverview: "Courses Overview",
+    coursesOverviewDesc: "Track progress, tasks, and grades for each course.",
+    tasksShort: "tasks",
+    percentComplete: "complete",
+    addCourse: "Add Course",
+    editCourse: "Edit Course",
+    editTask: "Edit Task",
+    editScheduleItem: "Edit Class / Section",
+    editGoal: "Edit Weekly Goal",
+    courseName: "Course Name",
+    courseCode: "Course Code",
+    courseColor: "Color",
+    instructorName: "Instructor Name (Optional)",
+    deleteCourseConfirm: "Are you sure you want to delete this course?",
+    deleteTaskConfirm: "Are you sure you want to delete this task?",
+    deleteScheduleConfirm: "Are you sure you want to delete this schedule item?",
+    subtasks: "Subtasks",
+    addSubtask: "Add Subtask",
+    subtaskPlaceholder: "New subtask title...",
+    draftSubtasks: "Subtasks to create",
+    attachmentUrl: "Attachment Link (e.g. Google Drive, OneDrive)",
+    openAttachment: "Open Attachment",
+    expectedGrade: "Expected Grade",
+    actualGrade: "Actual Grade",
+    gradesSummary: "Grades Summary",
+    overallAverage: "Average Grade",
+    gradedCount: "Graded Items",
+    reminder: "Reminder",
+    reminder1Day: "1 Day Before",
+    reminder2Hours: "2 Hours Before",
+    reminderCustom: "Custom Date & Time",
+    noReminder: "No Reminder",
+    remindersList: "Upcoming & Due Reminders",
+    noReminders: "No active reminders right now.",
+    dueNow: "DUE NOW",
+    overdue: "OVERDUE",
+    prevWeek: "Previous Week",
+    nextWeek: "Next Week",
+    currentWeek: "This Week",
+    tasksDue: "Tasks Due",
+    noTasksDue: "No tasks due on this day.",
+    dueTime: "Due Time",
+    requiredField: "This field is required.",
+    invalidEmail: "Please enter a valid email address.",
+    passwordMinLength: "Password must be at least 6 characters.",
+    fillRequiredFields: "Please check the highlighted fields above.",
+    pomodoroTimer: "Pomodoro Study Timer",
+    pomodoroDesc: "Set your own focus and break times — the timer stays with you while you study.",
+    start: "Start",
+    pause: "Pause",
+    reset: "Reset",
+    skip: "Skip",
+    workTime: "Study Focus",
+    breakTime: "Break Time",
+    longBreakTime: "Long Break",
+    selectTaskForPomo: "Select Task to log focus:",
+    logSession: "Log Session to Task",
+    noneTask: "No task",
+    presetClassic: "Classic 25 / 5",
+    presetDeep: "Deep 50 / 10",
+    presetSprint: "Sprint 15 / 5",
+    customTimes: "Your times",
+    workMinutes: "Focus (min)",
+    breakMinutes: "Break (min)",
+    longBreakMinutes: "Long break (min)",
+    applyTimes: "Use these times",
+    pomoSessions: "Focus rounds this cycle",
+    pomoToastWorkDone: "Focus session done. Time for a break.",
+    pomoToastBreakDone: "Break is over. Ready for the next focus session?",
+    pomoToastLongBreak: "Four rounds done. Take a longer break.",
+    monthView: "Month",
+    weekView: "Week",
+    dayView: "Day",
+    today: "Today",
+    allStatuses: "All Statuses",
+    allCourses: "All Courses",
+    sortBy: "Sort by",
+    sortDueDate: "Due Date",
+    sortCreatedAt: "Created Date",
+    sortPriority: "Priority",
+    sortCourse: "Course",
+    sortStatus: "Status",
+    filterAll: "All",
+    filterToday: "Today",
+    filterWeek: "This Week",
+    filterWeekGoal: "Weekly goal",
+    filterOverdue: "Overdue",
+    filterCompleted: "Completed",
+    filterNoDate: "No Date",
+    saveTask: "Save Task",
+    cancel: "Cancel",
+    taskTitle: "Task Title",
+    notes: "Notes & Instructions",
+    startDate: "Start Date",
+    dueDate: "Due Date",
+    priority: "Priority",
+    status: "Status",
+    category: "Category",
+    accountSettings: "Account Settings",
+    saveChanges: "Save Changes",
+    changePassword: "Change Password",
+    currentPassword: "Current Password",
+    newPassword: "New Password",
+    confirmNewPassword: "Confirm New Password",
+    updatePassword: "Update Password",
+    language: "Language",
+    arabic: "العربية (Arabic)",
+    english: "English",
+    theme: "Appearance Theme",
+    lightMode: "Light Mode",
+    darkMode: "Dark Mode",
+    scheduleTitle: "Class / Section Title",
+    dayOfWeek: "Day of the Week",
+    startTime: "Start Time",
+    endTime: "End Time",
+    locationOrLink: "Location or Online Meeting Link",
+    addScheduleItem: "Add Class / Section",
+    noTasksFound: "No tasks found matching your filter.",
+    noCoursesFound: "No courses yet. Add a course to start organizing your semester.",
+    noScheduleFound: "No classes scheduled yet.",
+    profileUpdated: "Profile updated successfully!",
+    passwordUpdated: "Password updated successfully!",
+    invalidDateRange: "Start date cannot be after due date.",
+    invalidTimeRange: "Start time must be before end time.",
+    invalidUrl: "Attachment link must start with http:// or https://",
+    sessionLogged: "Pomodoro session recorded successfully!"
+  },
+  ar: {
+    appName: "تاسك ميت",
+    tagline: "مدير مهام الطلاب الأكاديمي",
+    heroTitle: "نظّم فصلك الدراسي.<br><i>ولا تفوّت أي موعد تسليم.</i>",
+    heroDesc: "الواجبات، المواد، الامتحانات، الجدول الأسبوعي، ومؤقت بومودورو — كل ما تحتاجه في مساحة هادئة ومركزة.",
+    heroFeatures: "✓ إدارة المواد الدراسية مع تتبع التقدم والدرجات<br>✓ مهام فرعية وحساب تلقائي لنسبة الإنجاز<br>✓ تقويم متكامل (شهري، أسبوعي، يومي) مع مواعيد المحاضرات<br>✓ مؤقت بومودورو للمذاكرة وأهداف أسبوعية",
+    signIn: "تسجيل الدخول",
+    createAccount: "إنشاء حساب جديد",
+    welcomeBack: "مرحباً بعودتك",
+    enterCredentials: "أدخل بياناتك للوصول إلى خطتك الدراسية.",
+    startPlanning: "ابدأ تنظيم موادك الأكاديمية خلال ثوانٍ.",
+    fullName: "الاسم الكامل",
+    email: "البريد الإلكتروني",
+    password: "كلمة المرور",
+    verifyEmail: "تأكيد البريد الإلكتروني",
+    verifyDesc: "أدخل الرمز المكون من 6 أرقام المرسل إلى بريدك لتفعيل حسابك.",
+    verifyBtn: "تأكيد وبدء الدراسة",
+    resendCode: "إعادة إرسال الرمز",
+    backToRegister: "العودة للتسجيل",
+    dashboard: "لوحة التحكم",
+    myTasks: "مهامي",
+    courses: "المواد الدراسية",
+    calendar: "التقويم الدراسي",
+    schedule: "الجدول الأسبوعي",
+    pomodoro: "مؤقت بومودورو",
+    settings: "الإعدادات",
+    profile: "الملف الشخصي والإعدادات",
+    signOut: "تسجيل الخروج",
+    addTask: "إضافة مهمة",
+    searchPlaceholder: "ابحث في المهام، المواد، الملاحظات...",
+    totalTasks: "إجمالي المهام",
+    completedTasks: "المهام المكتملة",
+    incompletedTasks: "المهام المتبقية",
+    overdueTasks: "المهام المتأخرة",
+    todayTasks: "مهام اليوم",
+    thisWeekTasks: "مهام هذا الأسبوع",
+    overallCompletion: "نسبة الإنجاز العامة",
+    incompleteByPriority: "المهام المتبقية حسب الأولوية",
+    highPriority: "أولوية عالية",
+    mediumPriority: "أولوية متوسطة",
+    lowPriority: "أولوية منخفضة",
+    weeklyGoal: "الهدف الأسبوعي",
+    weeklyGoalDesc: "المهام التي تنجزها هذا الأسبوع تُحتسب في هذا الهدف.",
+    setWeeklyGoal: "تحديد الهدف الأسبوعي",
+    targetTasks: "عدد المهام المستهدفة",
+    saveGoal: "حفظ الهدف",
+    coursesOverview: "نظرة عامة على المواد",
+    coursesOverviewDesc: "تابع تقدم المهام والدرجات في كل مادة.",
+    tasksShort: "مهام",
+    percentComplete: "مكتمل",
+    addCourse: "إضافة مادة",
+    editCourse: "تعديل المادة",
+    editTask: "تعديل المهمة",
+    editScheduleItem: "تعديل موعد المحاضرة",
+    editGoal: "تعديل الهدف الأسبوعي",
+    courseName: "اسم المادة",
+    courseCode: "كود المادة",
+    courseColor: "لون المادة",
+    instructorName: "اسم المدرس (اختياري)",
+    deleteCourseConfirm: "هل أنت متأكد من حذف هذه المادة؟",
+    deleteTaskConfirm: "هل أنت متأكد من حذف هذه المهمة؟",
+    deleteScheduleConfirm: "هل أنت متأكد من حذف هذا الموعد؟",
+    subtasks: "المهام الفرعية",
+    addSubtask: "إضافة مهمة فرعية",
+    subtaskPlaceholder: "عنوان المهمة الفرعية...",
+    draftSubtasks: "المهام الفرعية المطلوب إنشاؤها",
+    attachmentUrl: "رابط المرفق (Google Drive, OneDrive...)",
+    openAttachment: "فتح المرفق",
+    expectedGrade: "الدرجة المتوقعة",
+    actualGrade: "الدرجة الفعلية",
+    gradesSummary: "ملخص الدرجات",
+    overallAverage: "متوسط الدرجات",
+    gradedCount: "المهام المقيمة",
+    reminder: "التذكير",
+    reminder1Day: "قبل بيوم",
+    reminder2Hours: "قبل بساعتين",
+    reminderCustom: "وقت وتاريخ مخصص",
+    noReminder: "بدون تذكير",
+    remindersList: "التنبيهات والتذكيرات",
+    noReminders: "لا توجد تذكيرات مستحقة حالياً.",
+    dueNow: "مستحق الآن",
+    overdue: "متأخرة",
+    prevWeek: "الأسبوع السابق",
+    nextWeek: "الأسبوع التالي",
+    currentWeek: "هذا الأسبوع",
+    tasksDue: "مهام مستحقة",
+    noTasksDue: "لا توجد مهام مستحقة في هذا اليوم.",
+    dueTime: "وقت التسليم",
+    requiredField: "هذا الحقل مطلوب.",
+    invalidEmail: "يرجى كتابة بريد إلكتروني صحيح.",
+    passwordMinLength: "كلمة المرور يجب ألا تقل عن 6 أحرف.",
+    fillRequiredFields: "يرجى التحقق من الحقول المحددة أعلاه.",
+    pomodoroTimer: "مؤقت بومودورو للمذاكرة",
+    pomodoroDesc: "ظبط وقت التركيز والاستراحة زي ما تحب — والمؤقت يفضل معاك وأنت بتذاكر.",
+    start: "بدء",
+    pause: "إيقاف مؤقت",
+    reset: "إعادة ضبط",
+    skip: "تخطي",
+    workTime: "جلسة تركيز ومذاكرة",
+    breakTime: "وقت الاستراحة",
+    longBreakTime: "استراحة طويلة",
+    selectTaskForPomo: "اختر المهمة لربط الجلسة بها:",
+    logSession: "تسجيل الجلسة في المهمة",
+    noneTask: "بدون مهمة",
+    presetClassic: "كلاسيك 25 / 5",
+    presetDeep: "تركيز عميق 50 / 10",
+    presetSprint: "سريع 15 / 5",
+    customTimes: "أوقاتك أنت",
+    workMinutes: "التركيز (دقيقة)",
+    breakMinutes: "الاستراحة (دقيقة)",
+    longBreakMinutes: "استراحة طويلة (دقيقة)",
+    applyTimes: "استخدم الأوقات دي",
+    pomoSessions: "جلسات التركيز في الدورة دي",
+    pomoToastWorkDone: "خلصت جلسة التركيز. وقت الاستراحة.",
+    pomoToastBreakDone: "الاستراحة خلصت. جاهز لجلسة تركيز جديدة؟",
+    pomoToastLongBreak: "خلصت أربع جلسات. خد استراحة أطول.",
+    monthView: "شهري",
+    weekView: "أسبوعي",
+    dayView: "يومي",
+    today: "اليوم",
+    allStatuses: "جميع الحالات",
+    allCourses: "جميع المواد",
+    sortBy: "ترتيب حسب",
+    sortDueDate: "تاريخ التسليم",
+    sortCreatedAt: "تاريخ الإنشاء",
+    sortPriority: "الأولوية",
+    sortCourse: "المادة",
+    sortStatus: "الحالة",
+    filterAll: "الكل",
+    filterToday: "اليوم",
+    filterWeek: "هذا الأسبوع",
+    filterWeekGoal: "هدف الأسبوع",
+    filterOverdue: "المتأخرة",
+    filterCompleted: "المكتملة",
+    filterNoDate: "بدون تاريخ",
+    saveTask: "حفظ المهمة",
+    cancel: "إلغاء",
+    taskTitle: "عنوان المهمة",
+    notes: "ملاحظات وتعليمات",
+    startDate: "تاريخ البدء",
+    dueDate: "تاريخ التسليم",
+    priority: "الأولوية",
+    status: "الحالة",
+    category: "التصنيف",
+    accountSettings: "إعدادات الحساب",
+    saveChanges: "حفظ التعديلات",
+    changePassword: "تغيير كلمة المرور",
+    currentPassword: "كلمة المرور الحالية",
+    newPassword: "كلمة المرور الجديدة",
+    confirmNewPassword: "تأكيد كلمة المرور الجديدة",
+    updatePassword: "تحديث كلمة المرور",
+    language: "اللغة",
+    arabic: "العربية (Arabic)",
+    english: "English",
+    theme: "المظهر",
+    lightMode: "الوضع الفاتح",
+    darkMode: "الوضع الداكن",
+    scheduleTitle: "عنوان المحاضرة أو السكشن",
+    dayOfWeek: "اليوم",
+    startTime: "وقت البداية",
+    endTime: "وقت النهاية",
+    locationOrLink: "المكان أو رابط المحاضرة الإلكتروني",
+    addScheduleItem: "إضافة موعد للمحاضرة",
+    noTasksFound: "لم يتم العثور على مهام مطابقة للفلتر.",
+    noCoursesFound: "لا توجد مواد مضافة بعد. أضف مادة لبدء تنظيم فصلك الدراسي.",
+    noScheduleFound: "لا توجد محاضرات في الجدول الأسبوعي.",
+    profileUpdated: "تم تحديث الملف الشخصي بنجاح!",
+    passwordUpdated: "تم تحديث كلمة المرور بنجاح!",
+    invalidDateRange: "تاريخ البدء لا يمكن أن يكون بعد تاريخ التسليم.",
+    invalidTimeRange: "وقت البداية يجب أن يكون قبل وقت النهاية.",
+    invalidUrl: "رابط المرفق يجب أن يبدأ بـ http:// أو https://",
+    sessionLogged: "تم تسجيل جلسة المذاكرة بنجاح!"
+  }
+};
+
+const daysOfWeekNames = {
+  en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+  ar: ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"]
+};
+
+const statusLabels = {
+  en: { ToDo: "Pending", InProgress: "In progress", Completed: "Completed" },
+  ar: { ToDo: "قيد الانتظار", InProgress: "قيد التنفيذ", Completed: "مكتملة" }
+};
+
+const priorityLabels = {
+  en: { Low: "Low", Medium: "Medium", High: "High" },
+  ar: { Low: "منخفضة", Medium: "متوسطة", High: "عالية" }
+};
+
+const categoryLabels = {
+  en: { Assignment: "Assignment", Exam: "Exam", Project: "Project", Personal: "Personal" },
+  ar: { Assignment: "واجب دراسي", Exam: "امتحان", Project: "مشروع", Personal: "شخصي" }
+};
+
+function readPomoPrefs() {
+  try {
+    const raw = JSON.parse(localStorage.getItem("taskmate.pomo") || "{}");
+    const clamp = (value, min, max, fallback) => {
+      const n = Number(value);
+      return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.round(n))) : fallback;
+    };
+    return {
+      workMinutes: clamp(raw.workMinutes, 1, 180, 25),
+      breakMinutes: clamp(raw.breakMinutes, 1, 60, 5),
+      longBreakMinutes: clamp(raw.longBreakMinutes, 1, 60, 15)
+    };
+  } catch {
+    return { workMinutes: 25, breakMinutes: 5, longBreakMinutes: 15 };
+  }
+}
+
+const state = {
+  user: null,
+  tasks: [],
+  courses: [],
+  schedule: [],
+  reminders: [],
+  dashboardData: null,
+  view: "dashboard",
+  search: "",
+  filterStatus: "",
+  filterCourse: "",
+  filterView: "all",
+  sortBy: "dueDate",
+  sortOrder: "asc",
+  calendarDate: new Date(),
+  calendarMode: "month",
+  scheduleDate: new Date(),
+  lang: localStorage.getItem("taskmate.lang") || "en",
+  theme: localStorage.getItem("taskmate.theme") || "light",
+  showRemindersMenu: false,
+  pomodoro: (() => {
+    const prefs = readPomoPrefs();
+    return {
+      ...prefs,
+      remaining: prefs.workMinutes * 60,
+      isRunning: false,
+      mode: "work",
+      selectedTaskId: "",
+      intervalId: null,
+      completedFocus: 0,
+      endsAt: null
+    };
+  })()
+};
+
+const t = (key) => i18n[state.lang]?.[key] || i18n.en[key] || key;
+const uiLang = () => (state.lang === "ar" ? "ar" : "en");
 const getToken = () => sessionStorage.getItem(tokenKey);
 const clearToken = () => sessionStorage.removeItem(tokenKey);
-const today = () => new Date().toISOString().slice(0, 10);
-const esc = value => String(value ?? "").replace(/[&<>'\"]/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", "'":"&#39;", '"': "&quot;" })[char]);
-const icon = (name) => ({ spark: "✦", dashboard: "▦", tasks: "✓", calendar: "▣", progress: "◔", profile: "♙", logout: "↪", moon: "☾", sun: "☀", plus: "+", edit: "✎", trash: "×", search: "⌕" }[name] || "•");
-const dateLabel = date => date ? new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(new Date(`${date}T12:00:00`)) : "No date";
-const taskDates = task => task.startDate && task.dueDate ? `${dateLabel(task.startDate)} → ${dateLabel(task.dueDate)}` : task.dueDate ? `Due: ${dateLabel(task.dueDate)}` : task.startDate ? `Starts: ${dateLabel(task.startDate)}` : "No date";
+const today = () => dateKey(new Date());
+const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const dayIndex = (value) => {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  const asNum = Number(value);
+  if (value !== "" && value != null && Number.isFinite(asNum) && String(value).trim() === String(asNum)) return asNum;
+  return DAY_NAMES.findIndex(name => name.toLowerCase() === String(value).toLowerCase());
+};
+const toDateKey = (value) => {
+  if (!value) return "";
+  if (typeof value === "string") return value.slice(0, 10);
+  return String(value).slice(0, 10);
+};
+const taskFallsOnDate = (task, date) => {
+  const start = toDateKey(task.startDate);
+  const due = toDateKey(task.dueDate);
+  if (start && due) return date >= start && date <= due;
+  return due === date || start === date;
+};
+const priorityClass = (priority) => String(priority || "medium").toLowerCase();
+const esc = (value) => String(value ?? "").replace(/[&<>'\"]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[char]);
+const icon = (name) => ({
+  spark: "✦", dashboard: "▦", tasks: "✓", courses: "📚", calendar: "▣",
+  schedule: "📅", pomodoro: "⏱", settings: "⚙", profile: "♙", logout: "↪",
+  moon: "☾", sun: "☀", plus: "+", edit: "✎", trash: "×", search: "⌕",
+  bell: "🔔", check: "✓", link: "↗", play: "▶", pause: "⏸", reset: "↺",
+  chart: "📊", star: "★", book: "📖", target: "🎯"
+}[name] || "•");
+
+const formatTime = (timeStr) => {
+  if (!timeStr) return "";
+  const parts = String(timeStr).split(":");
+  if (parts.length < 2) return timeStr;
+  const h = Number(parts[0]);
+  const m = parts[1];
+  if (state.lang === "ar") {
+    return `${parts[0]}:${m}`;
+  }
+  const ampm = h >= 12 ? "PM" : "AM";
+  const displayH = h % 12 || 12;
+  return `${displayH}:${m} ${ampm}`;
+};
+
+const dateLabel = (date) => {
+  if (!date) return "";
+  try {
+    return new Intl.DateTimeFormat(state.lang === "ar" ? "ar-EG" : "en-US", { month: "short", day: "numeric" }).format(new Date(`${date}T12:00:00`));
+  } catch {
+    return date;
+  }
+};
+
+const taskDates = (task) => {
+  const timeSuffix = task.dueTime ? ` (${formatTime(task.dueTime)})` : "";
+  if (task.startDate && task.dueDate) return `${dateLabel(task.startDate)} → ${dateLabel(task.dueDate)}${timeSuffix}`;
+  if (task.dueDate) return `${t("dueDate")}: ${dateLabel(task.dueDate)}${timeSuffix}`;
+  if (task.startDate) return `${t("startDate")}: ${dateLabel(task.startDate)}`;
+  return t("filterNoDate");
+};
+
+// Form validation helpers
+function clearFormErrors(form) {
+  if (!form) return;
+  form.querySelectorAll(".has-error").forEach(el => el.classList.remove("has-error"));
+  form.querySelectorAll(".is-invalid").forEach(el => el.classList.remove("is-invalid"));
+  form.querySelectorAll(".tm-field-error").forEach(el => el.remove());
+  const banner = form.querySelector(".tm-alert.error") || form.parentElement?.querySelector(".tm-alert.error");
+  if (banner) {
+    banner.textContent = "";
+    banner.hidden = true;
+  }
+}
+
+function setFieldError(input, message) {
+  if (!input) return;
+  input.classList.add("is-invalid");
+  const group = input.closest(".tm-form-group") || input.parentElement;
+  if (group) {
+    group.classList.add("has-error");
+    let errEl = group.querySelector(".tm-field-error");
+    if (!errEl) {
+      errEl = document.createElement("span");
+      errEl.className = "tm-field-error";
+      group.appendChild(errEl);
+    }
+    errEl.textContent = `⚠ ${message}`;
+  }
+}
+
+function bindLiveValidation(form) {
+  if (!form) return;
+  form.querySelectorAll("input, select, textarea").forEach(input => {
+    const clear = () => {
+      input.classList.remove("is-invalid");
+      const group = input.closest(".tm-form-group") || input.parentElement;
+      if (group) {
+        group.classList.remove("has-error");
+        group.querySelector(".tm-field-error")?.remove();
+      }
+    };
+    input.addEventListener("input", clear);
+    input.addEventListener("change", clear);
+  });
+}
+
+function showFormError(form, error, bannerEl) {
+  clearFormErrors(form);
+  let handledField = false;
+  if (error.body?.errors && typeof error.body.errors === "object") {
+    for (const [key, msgs] of Object.entries(error.body.errors)) {
+      const fieldName = key.charAt(0).toLowerCase() + key.slice(1);
+      const input = form.querySelector(`[name="${key}"]`) || form.querySelector(`[name="${fieldName}"]`);
+      if (input) {
+        setFieldError(input, Array.isArray(msgs) ? msgs.join(" ") : String(msgs));
+        handledField = true;
+      }
+    }
+  }
+  if (bannerEl) {
+    if (!handledField || error.body?.detail || error.body?.title) {
+      bannerEl.textContent = error.message;
+      bannerEl.hidden = false;
+    }
+  }
+}
 
 async function api(path, options = {}) {
   const { token = getToken(), ...fetchOptions } = options;
@@ -18,85 +559,2563 @@ async function api(path, options = {}) {
   if (fetchOptions.body !== undefined) headers.set("Content-Type", "application/json");
   if (token) headers.set("Authorization", `Bearer ${token}`);
   let response;
-  try { response = await fetch(path, { ...fetchOptions, headers }); }
-  catch { throw new Error("Can't connect to TaskMate. Make sure the backend is running on port 5217."); }
+  try {
+    response = await fetch(path, { ...fetchOptions, headers });
+  } catch {
+    throw new Error(state.lang === "ar" ? "تعذر الاتصال بـ TaskMate. تأكد من تشغيل السيرفر." : "Can't connect to TaskMate. Make sure the backend is running.");
+  }
   if (response.status === 204) return null;
   const body = (response.headers.get("content-type") || "").includes("json") ? await response.json() : null;
-  if (!response.ok) throw new Error(Object.values(body?.errors || {}).flat().join(" ") || body?.detail || body?.title || "Something went wrong. Please try again.");
+  if (!response.ok) {
+    const message = Object.values(body?.errors || {}).flat().join(" ") || body?.detail || body?.title || (state.lang === "ar" ? "حدث خطأ ما. يرجى المحاولة مرة أخرى." : "Something went wrong. Please try again.");
+    const err = new Error(message);
+    err.status = response.status;
+    err.body = body;
+    throw err;
+  }
   return body;
 }
 
 function showMessage(message, type = "error") {
   const el = document.querySelector("#tm-message");
   if (!el) return;
-  el.className = `tm-alert ${type}`; el.textContent = message; el.hidden = false;
+  el.className = `tm-alert ${type}`;
+  el.textContent = message;
+  el.hidden = false;
 }
 
+function updateThemeAndLang() {
+  document.documentElement.dataset.theme = state.theme;
+  document.documentElement.setAttribute("dir", state.lang === "ar" ? "rtl" : "ltr");
+  document.documentElement.setAttribute("lang", state.lang);
+}
+
+// -------------------------------------------------------------
+// Authentication Views
+// -------------------------------------------------------------
 function authView(register = false) {
-  root.innerHTML = `<div class="tm-auth-container">
-    <section class="tm-auth-hero"><div class="tm-auth-hero-brand"><div class="tm-brand-icon">${icon("spark")}</div><span>taskmate.</span></div>
-      <div class="tm-auth-hero-body"><div class="tm-auth-hero-pill">Student Task Manager</div><h1 class="tm-auth-hero-title">Organize your semester.<br><i>Never miss a deadline.</i></h1><p class="tm-auth-hero-desc">Assignments, exams, and study progress — all in one calm and focused workspace.</p><div class="tm-auth-hero-features">✓ Visual Calendar with Month, Week & Day Views<br>✓ Start and Due Dates for Coursework Planning<br>✓ Real-time Academic Progress</div></div><div class="tm-auth-hero-footer">© ${new Date().getFullYear()} TaskMate</div></section>
-    <section class="tm-auth-form-side"><div class="tm-auth-card"><div class="tm-auth-card-header"><span class="tm-auth-subtitle">Welcome to TaskMate</span><h2 class="tm-auth-title">${register ? "Create your account" : "Welcome back"}</h2><p class="tm-auth-lead">${register ? "Start planning your courses in seconds." : "Enter your credentials to access your study plan."}</p></div>
-    <div class="tm-auth-switch"><button class="tm-auth-switch-btn ${!register ? "active" : ""}" data-auth="login">Sign In</button><button class="tm-auth-switch-btn ${register ? "active" : ""}" data-auth="register">Create Account</button></div>
-    <div id="tm-message" class="tm-alert error" hidden></div><form id="auth-form" class="tm-auth-form">${register ? `<div class="tm-form-group"><label>Full Name</label><input name="name" required minlength="2" maxlength="80" placeholder="e.g. Sara Ahmed"></div>` : ""}<div class="tm-form-group"><label>Email Address</label><input name="email" type="email" required value="${esc(localStorage.getItem("taskmate.lastEmail") || "")}" placeholder="you@example.com"></div><div class="tm-form-group"><label>Password</label><input name="password" type="password" required minlength="${register ? 6 : 1}" placeholder="${register ? "Minimum 6 characters" : "Enter your password"}"></div><button class="tm-btn-primary tm-auth-submit-btn" type="submit">${register ? "Create Account" : "Sign In →"}</button></form></div></section></div>`;
+  updateThemeAndLang();
+  root.innerHTML = `
+    <div class="tm-auth-container">
+      <section class="tm-auth-hero">
+        <div class="tm-auth-hero-brand">
+          <div class="tm-brand-icon">${icon("spark")}</div>
+          <span>taskmate.</span>
+        </div>
+        <div class="tm-auth-hero-body">
+          <div class="tm-auth-hero-pill">${t("tagline")}</div>
+          <h1 class="tm-auth-hero-title">${t("heroTitle")}</h1>
+          <p class="tm-auth-hero-desc">${t("heroDesc")}</p>
+          <div class="tm-auth-hero-features">${t("heroFeatures")}</div>
+        </div>
+        <div class="tm-auth-hero-footer">© ${new Date().getFullYear()} TaskMate</div>
+      </section>
+      <section class="tm-auth-form-side">
+        <div class="tm-auth-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span class="tm-auth-subtitle">${t("appName")}</span>
+            <button id="toggle-lang-auth" class="tm-btn-secondary" style="padding:4px 10px; font-size:0.8rem;">
+              ${state.lang === "ar" ? "English" : "العربية"}
+            </button>
+          </div>
+          <div class="tm-auth-card-header">
+            <h2 class="tm-auth-title">${register ? t("createAccount") : t("welcomeBack")}</h2>
+            <p class="tm-auth-lead">${register ? t("startPlanning") : t("enterCredentials")}</p>
+          </div>
+          <div class="tm-auth-switch">
+            <button class="tm-auth-switch-btn ${!register ? "active" : ""}" data-auth="login">${t("signIn")}</button>
+            <button class="tm-auth-switch-btn ${register ? "active" : ""}" data-auth="register">${t("createAccount")}</button>
+          </div>
+          <div id="tm-message" class="tm-alert error" hidden></div>
+          <form id="auth-form" class="tm-auth-form">
+            ${register ? `
+              <div class="tm-form-group">
+                <label>${t("fullName")}</label>
+                <input name="name" required minlength="2" maxlength="80" placeholder="e.g. Sara Ahmed">
+              </div>` : ""}
+            <div class="tm-form-group">
+              <label>${t("email")}</label>
+              <input name="email" type="email" required value="${esc(localStorage.getItem("taskmate.lastEmail") || "")}" placeholder="you@example.com">
+            </div>
+            <div class="tm-form-group">
+              <label>${t("password")}</label>
+              <input name="password" type="password" required minlength="${register ? 6 : 1}" placeholder="${register ? "Minimum 6 characters" : "••••••••"}">
+            </div>
+            <button class="tm-btn-primary tm-auth-submit-btn" type="submit">${register ? t("createAccount") : t("signIn") + " →"}</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  `;
+
+  root.querySelector("#toggle-lang-auth").onclick = () => {
+    state.lang = state.lang === "ar" ? "en" : "ar";
+    localStorage.setItem("taskmate.lang", state.lang);
+    authView(register);
+  };
+
   root.querySelectorAll("[data-auth]").forEach(button => button.onclick = () => authView(button.dataset.auth === "register"));
-  root.querySelector("#auth-form").onsubmit = async event => {
-    event.preventDefault(); const button = event.submitter; button.disabled = true;
+
+  const authForm = root.querySelector("#auth-form");
+  bindLiveValidation(authForm);
+
+  authForm.onsubmit = async event => {
+    event.preventDefault();
+    clearFormErrors(authForm);
+    const button = event.submitter;
     const values = Object.fromEntries(new FormData(event.currentTarget));
-    try { const data = await api(`/api/auth/${register ? "register" : "login"}`, { method: "POST", body: JSON.stringify(values), token: null }); sessionStorage.setItem(tokenKey, data.accessToken); localStorage.setItem("taskmate.lastEmail", values.email); state.user = data.user; await loadData(); }
-    catch (error) { showMessage(error.message); button.disabled = false; }
+
+    let hasClientErr = false;
+    if (register && (!values.name || values.name.trim().length < 2)) {
+      setFieldError(authForm.querySelector("[name='name']"), t("requiredField"));
+      hasClientErr = true;
+    }
+    if (!values.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
+      setFieldError(authForm.querySelector("[name='email']"), t("invalidEmail"));
+      hasClientErr = true;
+    }
+    if (!values.password || (register && values.password.length < 6)) {
+      setFieldError(authForm.querySelector("[name='password']"), register ? t("passwordMinLength") : t("requiredField"));
+      hasClientErr = true;
+    }
+    if (hasClientErr) return;
+
+    button.disabled = true;
+    try {
+      const data = await api(`/api/auth/${register ? "register" : "login"}`, {
+        method: "POST",
+        body: JSON.stringify(values),
+        token: null
+      });
+      localStorage.setItem("taskmate.lastEmail", values.email);
+      if (register) return verificationView(data.email || values.email, data.message);
+      sessionStorage.setItem(tokenKey, data.accessToken);
+      state.user = data.user;
+      await loadData();
+    } catch (error) {
+      showFormError(authForm, error, root.querySelector("#tm-message"));
+      button.disabled = false;
+    }
   };
 }
 
-async function loadData() {
-  if (!getToken()) return authView();
-  try { const [user, response] = await Promise.all([api("/api/auth/me"), api("/api/tasks?pageSize=100")]); state.user = user; state.tasks = response.items || []; appView(); }
-  catch { clearToken(); state.user = null; authView(); }
+function verificationView(email, message) {
+  updateThemeAndLang();
+  root.innerHTML = `
+    <div class="tm-auth-container">
+      <section class="tm-auth-hero">
+        <div class="tm-auth-hero-brand">
+          <div class="tm-brand-icon">${icon("spark")}</div>
+          <span>taskmate.</span>
+        </div>
+        <div class="tm-auth-hero-body">
+          <div class="tm-auth-hero-pill">${t("verifyEmail")}</div>
+          <h1 class="tm-auth-hero-title">${t("verifyEmail")}</h1>
+          <p class="tm-auth-hero-desc">${t("verifyDesc")}</p>
+        </div>
+      </section>
+      <section class="tm-auth-form-side">
+        <div class="tm-auth-card">
+          <div class="tm-auth-card-header">
+            <h2 class="tm-auth-title">${t("verifyEmail")}</h2>
+            <p class="tm-auth-lead">${esc(message || t("verifyDesc"))}<br><strong>${esc(email)}</strong></p>
+          </div>
+          <div id="tm-message" class="tm-alert error" hidden></div>
+          <form id="verification-form" class="tm-auth-form">
+            <div class="tm-form-group">
+              <label>Verification code</label>
+              <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="123456">
+            </div>
+            <button class="tm-btn-primary tm-auth-submit-btn" type="submit">${t("verifyBtn")}</button>
+            <button class="tm-btn-secondary" type="button" id="resend-code">${t("resendCode")}</button>
+            <button class="tm-btn-secondary" type="button" id="back-to-register">${t("backToRegister")}</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  `;
+
+  root.querySelector("#back-to-register").onclick = () => authView(true);
+  root.querySelector("#resend-code").onclick = async event => {
+    event.currentTarget.disabled = true;
+    try {
+      const data = await api("/api/auth/resend-verification", { method: "POST", body: JSON.stringify({ email }), token: null });
+      showMessage(data.message, "success");
+    } catch (error) {
+      showMessage(error.message);
+    } finally {
+      event.currentTarget.disabled = false;
+    }
+  };
+
+  const vForm = root.querySelector("#verification-form");
+  bindLiveValidation(vForm);
+
+  vForm.onsubmit = async event => {
+    event.preventDefault();
+    clearFormErrors(vForm);
+    const button = event.submitter;
+    const code = new FormData(event.currentTarget).get("code").trim();
+    if (code.length !== 6) {
+      setFieldError(vForm.querySelector("[name='code']"), "Please enter a valid 6-digit code.");
+      return;
+    }
+    button.disabled = true;
+    try {
+      const data = await api("/api/auth/verify-email", { method: "POST", body: JSON.stringify({ email, code }), token: null });
+      sessionStorage.setItem(tokenKey, data.accessToken);
+      state.user = data.user;
+      await loadData();
+    } catch (error) {
+      showMessage(error.message);
+      button.disabled = false;
+    }
+  };
 }
 
-function navButton(view, label, symbol, badge = "") { return `<button class="tm-nav-item ${state.view === view ? "active" : ""}" data-view="${view}"><span>${symbol}</span><span>${label}</span>${badge}</button>`; }
+// -------------------------------------------------------------
+// Data Loading
+// -------------------------------------------------------------
+async function loadData() {
+  if (!getToken()) return authView();
+  try {
+    const [user, tasksRes, coursesRes, scheduleRes, remindersRes, dashRes] = await Promise.all([
+      api("/api/auth/me"),
+      api("/api/tasks?pageSize=100"),
+      api("/api/courses"),
+      api("/api/schedule"),
+      api("/api/reminders"),
+      api(`/api/dashboard?today=${today()}`)
+    ]);
+    state.user = user;
+    state.tasks = tasksRes.items || [];
+    state.courses = coursesRes || [];
+    state.schedule = scheduleRes || [];
+    state.reminders = remindersRes || [];
+    state.dashboardData = dashRes || null;
+    appView();
+  } catch (err) {
+    if (err?.status === 401 || !getToken()) {
+      clearToken();
+      state.user = null;
+      authView();
+      return;
+    }
+    if (state.user) appView();
+    else authView();
+  }
+}
+
+// -------------------------------------------------------------
+// App Shell & Navigation
+// -------------------------------------------------------------
+function navButton(view, label, symbol, badge = "") {
+  return `
+    <button class="tm-nav-item ${state.view === view ? "active" : ""}" data-view="${view}">
+      <span>${symbol}</span>
+      <span>${label}</span>
+      ${badge}
+    </button>
+  `;
+}
+
 function appView() {
-  document.documentElement.dataset.theme = state.theme;
-  const user = state.user; const initial = esc((user.name || "U").trim()[0].toUpperCase());
-  root.innerHTML = `<div class="tm-app-shell"><aside class="tm-sidebar"><div class="tm-brand"><div class="tm-brand-icon">${icon("spark")}</div><div>taskmate<span>.</span></div></div><nav class="tm-nav"><span class="tm-nav-section-title">Workspace</span>${navButton("dashboard", "Dashboard", icon("dashboard"))}${navButton("tasks", "My Tasks", icon("tasks"), `<span class="tm-nav-badge">${state.tasks.length}</span>`)}${navButton("calendar", "Calendar (التقويم)", icon("calendar"))}${navButton("progress", "Progress", icon("progress"))}<span class="tm-nav-section-title">Account</span>${navButton("profile", "Profile", icon("profile"))}</nav><div class="tm-sidebar-footer"><button class="tm-user-card" data-view="profile"><div class="tm-user-avatar-sm">${initial}</div><div class="tm-user-info"><div class="tm-user-name">${esc(user.name)}</div><div class="tm-user-email">${esc(user.email)}</div></div></button><button class="tm-btn-logout-icon" data-action="logout" title="Sign out">${icon("logout")}</button></div></aside><main class="tm-main-wrapper"><header class="tm-main-header"><div class="tm-header-left"><div class="tm-header-badge-icon">${state.view === "calendar" ? icon("calendar") : state.view === "profile" ? icon("profile") : icon("dashboard")}</div><div class="tm-header-title-box"><h1>${state.view === "calendar" ? "Study Calendar (التقويم الدراسي)" : state.view === "profile" ? "Student Profile" : "My Study Plan"}</h1><span class="tm-status-indicator"><span class="tm-status-dot"></span>Active Semester</span></div></div><div class="tm-header-actions">${state.view === "dashboard" || state.view === "tasks" ? `<label class="tm-search-box">${icon("search")}<input id="task-search" value="${esc(state.search)}" placeholder="Search tasks, courses..."></label>` : ""}<button class="tm-theme-toggle" data-action="theme" title="Switch to ${state.theme === "dark" ? "light" : "dark"} mode">${icon(state.theme === "dark" ? "sun" : "moon")}</button><button class="tm-btn-primary" data-action="new-task">${icon("plus")}<span>Add Task</span></button></div></header><div class="tm-subtabs-bar">${["dashboard", "tasks", "calendar", "progress", "profile"].map(key => `<button class="tm-subtab-btn ${state.view === key ? "active" : ""}" data-view="${key}">${key === "profile" ? "Profile & Settings" : key[0].toUpperCase() + key.slice(1)}</button>`).join("")}</div><div class="tm-page-content" id="page-content"></div></main></div>`;
-  root.querySelectorAll("[data-view]").forEach(el => el.onclick = () => { state.view = el.dataset.view; appView(); });
-  root.querySelectorAll("[data-action]").forEach(el => el.onclick = () => {
-    if (el.dataset.action === "logout") logout();
-    else if (el.dataset.action === "theme") { state.theme = state.theme === "dark" ? "light" : "dark"; localStorage.setItem("taskmate.theme", state.theme); appView(); }
-    else taskModal();
+  updateThemeAndLang();
+  const user = state.user;
+  const initial = esc((user.name || "U").trim()[0].toUpperCase());
+  const dueRemindersCount = state.reminders.filter(r => r.isDue).length;
+
+  root.innerHTML = `
+    <div class="tm-app-shell">
+      <aside class="tm-sidebar">
+        <div class="tm-brand" data-view="dashboard" style="cursor:pointer;" title="${t("dashboard")}">
+          <div class="tm-brand-icon">${icon("spark")}</div>
+          <div>taskmate<span>.</span></div>
+        </div>
+        <nav class="tm-nav">
+          <span class="tm-nav-section-title">${t("appName")}</span>
+          ${navButton("dashboard", t("dashboard"), icon("dashboard"))}
+          ${navButton("tasks", t("myTasks"), icon("tasks"), `<span class="tm-nav-badge">${state.tasks.length}</span>`)}
+          ${navButton("courses", t("courses"), icon("courses"), `<span class="tm-nav-badge">${state.courses.length}</span>`)}
+          ${navButton("calendar", t("calendar"), icon("calendar"))}
+          ${navButton("schedule", t("schedule"), icon("schedule"))}
+          ${navButton("pomodoro", t("pomodoro"), icon("pomodoro"))}
+          <span class="tm-nav-section-title">${t("settings")}</span>
+          ${navButton("settings", t("settings"), icon("settings"))}
+        </nav>
+        <div class="tm-sidebar-footer">
+          <button class="tm-user-card" data-view="settings" title="${t("settings")}">
+            <div class="tm-user-avatar-sm">${initial}</div>
+            <div class="tm-user-info">
+              <div class="tm-user-name">${esc(user.name)}</div>
+              <div class="tm-user-email">${esc(user.email)}</div>
+            </div>
+          </button>
+          <button class="tm-btn-logout-icon" data-action="logout" title="${t("signOut")}">
+            ${icon("logout")}
+          </button>
+        </div>
+      </aside>
+
+      <main class="tm-main-wrapper">
+        <header class="tm-main-header">
+          <div class="tm-header-left">
+            <div class="tm-header-badge-icon">
+              ${icon(state.view)}
+            </div>
+            <div class="tm-header-title-box">
+              <h1>${t(state.view)}</h1>
+              <span class="tm-status-indicator"><span class="tm-status-dot"></span>${t("appName")} 2.0</span>
+            </div>
+          </div>
+          <div class="tm-header-actions">
+            ${state.view === "dashboard" || state.view === "tasks" ? `
+              <label class="tm-search-box">
+                ${icon("search")}
+                <input id="global-search" value="${esc(state.search)}" placeholder="${t("searchPlaceholder")}">
+              </label>
+            ` : ""}
+            
+            <div style="position:relative;">
+              <button class="tm-bell-btn" id="bell-toggle" title="${t("remindersList")}">
+                ${icon("bell")}
+                ${state.reminders.length > 0 ? `<span class="tm-bell-badge">${state.reminders.length}</span>` : ""}
+              </button>
+              ${state.showRemindersMenu ? renderRemindersDropdown() : ""}
+            </div>
+
+            <button class="tm-pomo-chip ${state.pomodoro.isRunning ? "running" : ""} ${state.pomodoro.mode === "work" ? "work" : "break"}" data-action="open-pomodoro" title="${t("pomodoro")}">
+              <span>${icon("pomodoro")}</span>
+              <span id="header-pomo-time">${formatPomoClock(pomoDisplaySeconds())}</span>
+            </button>
+            <button class="tm-theme-toggle" data-action="lang" title="Switch Language">
+              ${state.lang === "ar" ? "EN" : "عربي"}
+            </button>
+            <button class="tm-theme-toggle" data-action="theme" title="Switch Theme">
+              ${icon(state.theme === "dark" ? "sun" : "moon")}
+            </button>
+            <button type="button" class="tm-btn-primary" data-action="new-task">
+              ${icon("plus")}
+              <span>${t("addTask")}</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="tm-subtabs-bar">
+          ${["dashboard", "tasks", "courses", "calendar", "schedule", "pomodoro", "settings"].map(key => `
+            <button class="tm-subtab-btn ${state.view === key ? "active" : ""}" data-view="${key}">
+              ${t(key)}
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="tm-page-content" id="page-content"></div>
+      </main>
+      ${pomoFloatHtml()}
+      <div id="tm-toast" class="tm-toast" hidden></div>
+    </div>
+  `;
+
+  if (!window._remindersListenerAttached) {
+    window._remindersListenerAttached = true;
+    document.addEventListener("click", (e) => {
+      if (state.showRemindersMenu && !e.target.closest("#bell-toggle") && !e.target.closest(".tm-reminders-dropdown")) {
+        state.showRemindersMenu = false;
+        appView();
+      }
+    });
+  }
+
+  // Bind Events
+  root.querySelectorAll("[data-view]").forEach(el => el.onclick = () => {
+    state.view = el.dataset.view;
+    state.showRemindersMenu = false;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    appView();
   });
-  const search = root.querySelector("#task-search"); if (search) search.oninput = e => { state.search = e.target.value; renderCurrent(); };
+
+  bindShellActions(root);
+
+  const bell = root.querySelector("#bell-toggle");
+  if (bell) bell.onclick = (e) => {
+    e.stopPropagation();
+    state.showRemindersMenu = !state.showRemindersMenu;
+    appView();
+  };
+
+  const searchInput = root.querySelector("#global-search");
+  if (searchInput) searchInput.oninput = (e) => {
+    state.search = e.target.value;
+    renderCurrent();
+  };
+
   renderCurrent();
 }
 
-function renderCurrent() { const page = root.querySelector("#page-content"); if (!page) return; if (state.view === "calendar") calendarView(page); else if (state.view === "profile") profileView(page); else dashboardView(page, state.view === "progress"); }
-function dashboardView(page, focusProgress) {
-  const all = state.tasks, completed = all.filter(t => t.status === "Completed").length, pending = all.length - completed, overdue = all.filter(t => t.status !== "Completed" && t.dueDate && t.dueDate < today()).length, rate = all.length ? Math.round(completed / all.length * 100) : 0;
-  const filtered = all.filter(t => (!state.filter || t.status === state.filter) && `${t.title} ${t.description || ""} ${t.category || ""}`.toLowerCase().includes(state.search.toLowerCase()));
-  const stats = [["Completed Tasks", completed, "purple"], ["Incomplete Tasks", pending, "indigo"], ["Overdue Tasks", overdue, "rose"], ["Total Tasks", all.length, "green"]];
-  const rows = filtered.map(t => `<div class="tm-task-row"><button class="tm-task-check-btn ${t.status === "Completed" ? "done" : ""}" data-toggle="${t.id}">✓</button><div class="tm-task-info"><div class="tm-task-title ${t.status === "Completed" ? "done" : ""}">${esc(t.title)}</div><div class="tm-task-desc">${esc(t.description || t.category)}</div></div><span class="tm-badge ${t.priority.toLowerCase()}">${esc(t.priority)}</span><span class="tm-task-date">${esc(taskDates(t))}</span><span class="tm-badge status-${t.status === "InProgress" ? "in-progress" : t.status.toLowerCase()}">${labels[t.status] || esc(t.status)}</span><div class="tm-task-actions"><button class="tm-task-action-btn" data-edit="${t.id}">✎</button><button class="tm-task-action-btn delete" data-delete="${t.id}">×</button></div></div>`).join("") || `<div class="tm-empty-state">${icon("tasks")}<p>No tasks found matching your filter.</p></div>`;
-  page.innerHTML = `<div class="tm-stats-grid">${stats.map(([name, value, color]) => `<div class="tm-card tm-stat-card"><div class="tm-stat-header"><span class="tm-stat-label">${name}</span><div class="tm-stat-icon-wrapper ${color}">●</div></div><strong class="tm-stat-value">${value}</strong><span class="tm-stat-meta">${name === "Completed Tasks" ? `${rate}% of overall goals` : "Across your semester"}</span></div>`).join("")}</div><div class="tm-analytics-grid"><div class="tm-card tm-analytics-card"><h2>Incomplete tasks by priority</h2><p>Focus on high-impact items first</p>${["High", "Medium", "Low"].map(level => { const count = all.filter(t => t.priority === level && t.status !== "Completed").length; const max = Math.max(1, ...["High", "Medium", "Low"].map(p => all.filter(t => t.priority === p && t.status !== "Completed").length)); return `<div class="tm-priority-bar-row"><span class="tm-priority-bar-label">${level}</span><div class="tm-priority-track"><div class="tm-priority-fill ${level.toLowerCase()}" style="width:${count / max * 100}%"></div></div><span class="tm-priority-count">${count}</span></div>`; }).join("")}</div><div class="tm-card tm-analytics-card"><h2>Semester Progress</h2><p>${completed} completed out of ${all.length} total tasks</p><div class="tm-donut-container"><div class="tm-donut-circle" style="background:conic-gradient(#6355ee ${rate}%,#ede9fe 0)"><div class="tm-donut-hole"><strong>${rate}%</strong><span>Completed</span></div></div></div></div></div><section id="tasks" class="tm-card tm-tasks-section"><div class="tm-tasks-header"><div><h2>My Tasks</h2><p>Manage and organize your coursework</p></div><div class="tm-tasks-filter-group"><select id="status-filter" class="tm-select"><option value="">All statuses</option>${Object.entries(labels).map(([k, v]) => `<option value="${k}" ${state.filter === k ? "selected" : ""}>${v}</option>`).join("")}</select><button class="tm-btn-primary" data-action="new-task">+ New Task</button></div></div>${rows}</section>`;
-  page.querySelector("#status-filter").onchange = e => { state.filter = e.target.value; renderCurrent(); };
+function renderRemindersDropdown() {
+  const items = state.reminders;
+  return `
+    <div class="tm-reminders-dropdown" onclick="event.stopPropagation()">
+      <div class="tm-reminders-dropdown-header">
+        <h4>${t("remindersList")}</h4>
+        <span class="tm-badge">${items.length}</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; max-height:280px; overflow-y:auto; padding-right:2px;">
+        ${items.length === 0 ? `<p style="font-size:0.85rem; color:var(--tm-text-muted); padding:10px 0;">${t("noReminders")}</p>` : ""}
+        ${items.map(r => `
+          <div class="tm-reminder-item ${r.isOverdue ? "overdue" : r.isDue ? "due-now" : ""}" data-open-task="${r.taskId}" style="cursor:pointer;" title="${esc(r.title)}">
+            <div class="tm-reminder-item-title">${esc(r.title)}</div>
+            <div class="tm-reminder-item-meta" style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+              <span>${r.courseName ? `<span style="font-size:0.75rem; font-weight:600; color:${esc(r.courseColor || "inherit")}">${esc(r.courseName)}</span>` : ""}</span>
+              <span>
+                ${r.isOverdue ? `<span class="tm-badge-overdue">${t("overdue")}</span>` :
+                  r.isDue ? `<b style="color:var(--tm-danger)">${t("dueNow")}</b>` :
+                  new Date(r.reminderDateTime).toLocaleDateString(state.lang === "ar" ? "ar-EG" : "en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
+              </span>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function renderCurrent() {
+  const page = root.querySelector("#page-content");
+  if (!page) return;
+  switch (state.view) {
+    case "dashboard": dashboardView(page); break;
+    case "tasks": tasksView(page); break;
+    case "courses": coursesView(page); break;
+    case "calendar": calendarView(page); break;
+    case "schedule": scheduleView(page); break;
+    case "pomodoro": pomodoroView(page); break;
+    case "settings": settingsView(page); break;
+    default: dashboardView(page);
+  }
+}
+
+// -------------------------------------------------------------
+// 1. Dashboard View
+// -------------------------------------------------------------
+function dashboardView(page) {
+  const all = state.tasks;
+  const d = state.dashboardData || {
+    totalTasks: all.length,
+    completedTasks: all.filter(t => t.status === "Completed").length,
+    overdueTasks: all.filter(t => t.status !== "Completed" && t.dueDate && t.dueDate < today()).length,
+    todayTasks: all.filter(t => t.dueDate === today() || t.startDate === today()).length,
+    completionPercent: all.length ? Math.round(all.filter(t => t.status === "Completed").length / all.length * 100) : 0,
+    coursesStats: [],
+    weeklyCompletions: [],
+    priorityStats: [],
+    gradesSummary: null,
+    currentWeeklyGoal: null
+  };
+
+  const goal = d.currentWeeklyGoal;
+  const grades = d.gradesSummary;
+
+  page.innerHTML = `
+    <!-- Top Stats Grid -->
+    <div class="tm-stats-grid">
+      <div class="tm-card tm-stat-card clickable" data-stat-filter="all" title="${t("totalTasks")}">
+        <div class="tm-stat-header"><span class="tm-stat-label">${t("totalTasks")}</span><div class="tm-stat-icon-wrapper purple">●</div></div>
+        <strong class="tm-stat-value">${d.totalTasks}</strong>
+        <span class="tm-stat-meta">${d.completionPercent}% ${t("overallCompletion")}</span>
+      </div>
+      <div class="tm-card tm-stat-card clickable" data-stat-filter="completed" title="${t("completedTasks")}">
+        <div class="tm-stat-header"><span class="tm-stat-label">${t("completedTasks")}</span><div class="tm-stat-icon-wrapper green">✓</div></div>
+        <strong class="tm-stat-value">${d.completedTasks}</strong>
+        <span class="tm-stat-meta">${t("completedTasks")}</span>
+      </div>
+      <div class="tm-card tm-stat-card clickable" data-stat-filter="today" title="${t("todayTasks")}">
+        <div class="tm-stat-header"><span class="tm-stat-label">${t("todayTasks")}</span><div class="tm-stat-icon-wrapper indigo">▣</div></div>
+        <strong class="tm-stat-value">${d.todayTasks}</strong>
+        <span class="tm-stat-meta">${t("today")}</span>
+      </div>
+      <div class="tm-card tm-stat-card clickable" data-stat-filter="overdue" title="${t("overdueTasks")}">
+        <div class="tm-stat-header"><span class="tm-stat-label">${t("overdueTasks")}</span><div class="tm-stat-icon-wrapper rose">!</div></div>
+        <strong class="tm-stat-value">${d.overdueTasks}</strong>
+        <span class="tm-stat-meta">${t("overdueTasks")}</span>
+      </div>
+    </div>
+
+    <!-- Weekly Goal Card -->
+    <div class="tm-card tm-goal-card" id="weekly-goal-card" ${goal ? `style="cursor:pointer;" title="${t("filterWeekGoal")}"` : ""}>
+      <div class="tm-goal-header">
+        <div>
+          <h3 style="margin:0 0 4px 0; font-size:1.05rem; display:flex; align-items:center; gap:8px;">
+            ${icon("target")} ${t("weeklyGoal")}
+          </h3>
+          <p style="margin:0; font-size:0.85rem; color:var(--tm-text-secondary);">
+            ${goal ? `${goal.completedTasksCount} / ${goal.targetTasksCount} ${t("completedTasks")}` : t("setWeeklyGoal")}
+          </p>
+          <p style="margin:4px 0 0; font-size:0.78rem; color:var(--tm-text-muted);">${t("weeklyGoalDesc")}</p>
+        </div>
+        <button class="tm-btn-secondary" id="edit-goal-btn" style="padding:4px 12px; font-size:0.8rem;">
+          ${goal ? t("editGoal") : t("setWeeklyGoal")}
+        </button>
+      </div>
+      <div class="tm-goal-progress-row">
+        <div class="tm-goal-progress-bar">
+          <div class="tm-goal-progress-fill" style="width: ${goal ? goal.completionPercent : 0}%"></div>
+        </div>
+        <strong style="font-size:0.9rem; color:var(--tm-primary);">${goal ? goal.completionPercent : 0}%</strong>
+      </div>
+    </div>
+
+    <button class="tm-card tm-pomo-dash-card" data-action="open-pomodoro" type="button">
+      <div>
+        <h3 style="margin:0 0 4px 0; font-size:1.05rem; display:flex; align-items:center; gap:8px;">
+          ${icon("pomodoro")} ${t("pomodoroTimer")}
+        </h3>
+        <p style="margin:0; font-size:0.85rem; color:var(--tm-text-secondary);">${t("pomodoroDesc")}</p>
+      </div>
+      <div class="tm-pomo-dash-clock">
+        <strong>${formatPomoClock(pomoDisplaySeconds())}</strong>
+        <span>${pomoStatusLabel()}</span>
+      </div>
+    </button>
+
+    <!-- Analytics Grid (Chart & Priorities) -->
+    <div class="tm-analytics-grid">
+      <!-- Incomplete Tasks by Priority -->
+      <div class="tm-card tm-analytics-card">
+        <h2>${t("incompleteByPriority")}</h2>
+        <p style="color:var(--tm-text-muted); font-size:0.85rem; margin-bottom:14px;">Focus on high-impact deadlines first</p>
+        ${["High", "Medium", "Low"].map(level => {
+          const count = all.filter(t => t.priority === level && t.status !== "Completed").length;
+          const max = Math.max(1, ...["High", "Medium", "Low"].map(p => all.filter(t => t.priority === p && t.status !== "Completed").length));
+          return `
+            <div class="tm-priority-bar-row">
+              <span class="tm-priority-bar-label">${priorityLabels[uiLang()][level] || level}</span>
+              <div class="tm-priority-track">
+                <div class="tm-priority-fill ${level.toLowerCase()}" style="width:${(count / max) * 100}%"></div>
+              </div>
+              <span class="tm-priority-count">${count}</span>
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      <!-- Weekly Completed Tasks Chart -->
+      <div class="tm-card tm-analytics-card">
+        <h2>Weekly Activity</h2>
+        <p style="color:var(--tm-text-muted); font-size:0.85rem; margin-bottom:14px;">Tasks completed during past 7 days</p>
+        <div style="display:flex; align-items:flex-end; justify-content:space-between; height:140px; padding-top:20px; gap:8px;">
+          ${(d.weeklyCompletions || []).map(day => {
+            const maxC = Math.max(1, ...(d.weeklyCompletions || []).map(x => x.completedCount));
+            const h = Math.round((day.completedCount / maxC) * 100);
+            return `
+              <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;">
+                <span style="font-size:0.75rem; font-weight:700; color:var(--tm-primary);">${day.completedCount}</span>
+                <div style="width:100%; max-width:24px; height:${Math.max(8, h)}px; background:var(--tm-primary); border-radius:4px;"></div>
+                <span style="font-size:0.75rem; color:var(--tm-text-muted);">${esc(day.dayName)}</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    </div>
+
+    <!-- Courses & Subjects Quick Stats -->
+    <section class="tm-card tm-tasks-section" style="margin-bottom:20px;">
+      <div class="tm-tasks-header">
+        <div>
+          <h2>${t("coursesOverview")}</h2>
+          ${(d.coursesStats || []).length ? `<p>${t("coursesOverviewDesc")}</p>` : ""}
+        </div>
+        <button class="tm-btn-primary" id="dash-add-course">+ ${t("addCourse")}</button>
+      </div>
+      ${(d.coursesStats || []).length ? `
+      <div class="tm-courses-grid">
+        ${(d.coursesStats || []).map(c => `
+          <div class="tm-card tm-course-card" data-dash-course="${c.id}" style="border-top-color:${esc(c.color || "#6355ee")}; cursor:pointer;" title="${esc(c.name)}">
+            <div class="tm-course-card-header">
+              <div>
+                <span class="tm-course-card-code">${esc(c.code)}</span>
+                <h3 class="tm-course-card-title">${esc(c.name)}</h3>
+              </div>
+              <span class="tm-badge" style="background:${esc(c.color || "#6355ee")}22; color:${esc(c.color || "#6355ee")}">
+                ${c.completedTasks}/${c.totalTasks} ${t("tasksShort")}
+              </span>
+            </div>
+            <div>
+              <div class="tm-progress-bar-container" style="max-width:100%; height:8px; margin-bottom:8px;">
+                <div class="tm-progress-bar-fill" style="width:${c.completionPercent}%; background:${esc(c.color || "#6355ee")}"></div>
+              </div>
+              <div class="tm-course-card-stats">
+                <span style="font-size:0.8rem; font-weight:600;">${c.completionPercent}% ${t("percentComplete")}</span>
+                ${c.averageGrade != null ? `<span class="tm-grade-badge">${t("overallAverage")}: ${c.averageGrade}%</span>` : ""}
+              </div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+      ` : `
+      <div class="tm-empty-state">
+        ${icon("courses")}
+        <p>${t("noCoursesFound")}</p>
+      </div>
+      `}
+    </section>
+  `;
+
+  page.querySelectorAll("[data-stat-filter]").forEach(card => {
+    card.onclick = () => {
+      state.filterView = card.dataset.statFilter;
+      state.view = "tasks";
+      appView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+  });
+
+  page.querySelectorAll("[data-dash-course]").forEach(card => {
+    card.onclick = () => {
+      state.filterCourse = card.dataset.dashCourse;
+      state.view = "tasks";
+      appView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+  });
+
+  page.querySelector("#edit-goal-btn")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    goalModal();
+  });
+  page.querySelector("#weekly-goal-card")?.addEventListener("click", () => {
+    if (!goal) {
+      goalModal();
+      return;
+    }
+    state.filterView = "weekgoal";
+    state.view = "tasks";
+    appView();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  page.querySelector("#dash-add-course")?.addEventListener("click", () => courseModal());
+}
+
+// -------------------------------------------------------------
+// 2. Tasks View (Search, Advanced Filter & Sort, Subtasks)
+// -------------------------------------------------------------
+function tasksView(page) {
+  const all = state.tasks;
+  const filtered = all.filter(t => {
+    if (state.filterStatus && t.status !== state.filterStatus) return false;
+    if (state.filterCourse && t.courseId !== state.filterCourse) return false;
+    if (state.filterView === "today" && t.dueDate !== today() && t.startDate !== today()) return false;
+    if (state.filterView === "week" && (!t.dueDate || t.dueDate < today() || t.dueDate > getWeekEnd())) return false;
+    if (state.filterView === "weekgoal" && !isCompletedThisWeek(t)) return false;
+    if (state.filterView === "overdue" && (t.status === "Completed" || !t.dueDate || t.dueDate >= today())) return false;
+    if (state.filterView === "completed" && t.status !== "Completed") return false;
+    if (state.filterView === "nodate" && (t.dueDate || t.startDate)) return false;
+
+    if (state.search) {
+      const q = state.search.toLowerCase();
+      const match = `${t.title} ${t.description || ""} ${t.courseName || ""} ${t.category || ""}`.toLowerCase().includes(q);
+      if (!match) return false;
+    }
+    return true;
+  });
+
+  // Sorting
+  filtered.sort((a, b) => {
+    let res = 0;
+    if (state.sortBy === "dueDate") res = (a.dueDate || "9999") > (b.dueDate || "9999") ? 1 : -1;
+    else if (state.sortBy === "createdAt") res = a.createdAtUtc > b.createdAtUtc ? 1 : -1;
+    else if (state.sortBy === "priority") {
+      const p = { High: 3, Medium: 2, Low: 1 };
+      res = (p[a.priority] || 0) < (p[b.priority] || 0) ? 1 : -1;
+    } else if (state.sortBy === "course") res = (a.courseName || "") > (b.courseName || "") ? 1 : -1;
+    else if (state.sortBy === "status") res = a.status > b.status ? 1 : -1;
+    return state.sortOrder === "desc" ? -res : res;
+  });
+
+  page.innerHTML = `
+    <!-- Filter & Sort Bar -->
+    <div class="tm-filter-sort-bar">
+      <div class="tm-filter-tabs">
+        ${[
+          ["all", t("filterAll")],
+          ["today", t("filterToday")],
+          ["week", t("filterWeek")],
+          ["weekgoal", t("filterWeekGoal")],
+          ["overdue", t("filterOverdue")],
+          ["completed", t("filterCompleted")],
+          ["nodate", t("filterNoDate")]
+        ].map(([key, label]) => `
+          <button class="tm-filter-pill ${state.filterView === key ? "active" : ""}" data-filter-view="${key}">
+            ${label}
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="tm-filter-selects">
+        <!-- Status Filter -->
+        <select id="status-select" class="tm-select">
+          <option value="">${t("allStatuses")}</option>
+          ${Object.entries(statusLabels[uiLang()]).map(([k, v]) => `
+            <option value="${k}" ${state.filterStatus === k ? "selected" : ""}>${v}</option>
+          `).join("")}
+        </select>
+
+        <!-- Course Filter -->
+        <select id="course-select" class="tm-select">
+          <option value="">${t("allCourses")}</option>
+          ${state.courses.map(c => `
+            <option value="${c.id}" ${state.filterCourse === c.id ? "selected" : ""}>${esc(c.code)} - ${esc(c.name)}</option>
+          `).join("")}
+        </select>
+
+        <!-- Sort Select -->
+        <select id="sort-select" class="tm-select">
+          <option value="dueDate" ${state.sortBy === "dueDate" ? "selected" : ""}>${t("sortDueDate")}</option>
+          <option value="priority" ${state.sortBy === "priority" ? "selected" : ""}>${t("sortPriority")}</option>
+          <option value="createdAt" ${state.sortBy === "createdAt" ? "selected" : ""}>${t("sortCreatedAt")}</option>
+          <option value="course" ${state.sortBy === "course" ? "selected" : ""}>${t("sortCourse")}</option>
+          <option value="status" ${state.sortBy === "status" ? "selected" : ""}>${t("sortStatus")}</option>
+        </select>
+
+        <button id="toggle-sort-order" class="tm-btn-secondary" style="padding:6px 10px;" title="Toggle Asc/Desc">
+          ${state.sortOrder === "asc" ? "↑" : "↓"}
+        </button>
+      </div>
+    </div>
+
+    <!-- Task List -->
+    <section class="tm-card tm-tasks-section">
+      <div class="tm-tasks-header">
+        <div>
+          <h2>${t("myTasks")} (${filtered.length})</h2>
+          <p>${t("appName")}</p>
+        </div>
+        <button type="button" class="tm-btn-primary" data-action="new-task">+ ${t("addTask")}</button>
+      </div>
+
+      ${filtered.map(tItem => renderTaskRow(tItem)).join("") || `
+        <div class="tm-empty-state">
+          ${icon("tasks")}
+          <p>${t("noTasksFound")}</p>
+        </div>
+      `}
+    </section>
+  `;
+
+  // Bind Filters
+  page.querySelectorAll("[data-filter-view]").forEach(btn => {
+    btn.onclick = () => {
+      state.filterView = btn.dataset.filterView;
+      renderCurrent();
+    };
+  });
+  page.querySelector("#status-select").onchange = (e) => {
+    state.filterStatus = e.target.value;
+    renderCurrent();
+  };
+  page.querySelector("#course-select").onchange = (e) => {
+    state.filterCourse = e.target.value;
+    renderCurrent();
+  };
+  page.querySelector("#sort-select").onchange = (e) => {
+    state.sortBy = e.target.value;
+    renderCurrent();
+  };
+  page.querySelector("#toggle-sort-order").onclick = () => {
+    state.sortOrder = state.sortOrder === "asc" ? "desc" : "asc";
+    renderCurrent();
+  };
+
   bindTaskActions(page);
-  if (focusProgress) page.querySelector(".tm-analytics-grid")?.scrollIntoView();
 }
 
-function bindTaskActions(scope) { scope.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => taskModal(state.tasks.find(t => String(t.id) === b.dataset.edit))); scope.querySelectorAll("[data-delete]").forEach(b => b.onclick = () => deleteTask(b.dataset.delete)); scope.querySelectorAll("[data-toggle]").forEach(b => b.onclick = () => toggleTask(b.dataset.toggle)); scope.querySelectorAll("[data-action='new-task']").forEach(b => b.onclick = () => taskModal()); }
+function renderTaskRow(tItem) {
+  const isDone = tItem.status === "Completed";
+  const subCount = tItem.subtasks?.length || 0;
+  const subDone = tItem.subtasks?.filter(s => s.isCompleted)?.length || 0;
+  const progress = tItem.progressPercent ?? (isDone ? 100 : 0);
 
-function calendarView(page) { const cursor = new Date(state.calendarDate), year = cursor.getFullYear(), month = cursor.getMonth(), first = new Date(year, month, 1), start = new Date(year, month, 1 - first.getDay()), days = Array.from({ length: 42 }, (_, i) => { const d = new Date(start); d.setDate(start.getDate() + i); return d; }); const key = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; const falls = (t, date) => (t.startDate && t.dueDate ? date >= t.startDate && date <= t.dueDate : t.dueDate === date || t.startDate === date);
-  page.innerHTML = `<div class="tm-calendar-view"><div class="tm-card tm-cal-header"><div class="tm-cal-nav-group"><button class="tm-cal-nav-btn" data-cal="prev">‹</button><button class="tm-btn-secondary" data-cal="today">Today</button><button class="tm-cal-nav-btn" data-cal="next">›</button><h2 class="tm-cal-title">${cursor.toLocaleDateString(undefined, {month:"long", year:"numeric"})}</h2></div></div><div class="tm-card tm-cal-month-card"><div class="tm-cal-month-grid-header">${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d => `<div class="tm-cal-weekday-col">${d}</div>`).join("")}</div><div class="tm-cal-month-grid">${days.map(d => { const date = key(d), list = state.tasks.filter(t => falls(t, date)); return `<div class="tm-cal-day-cell ${d.getMonth() !== month ? "other-month" : ""} ${date === today() ? "today" : ""}" data-day="${date}"><div class="tm-cal-day-header"><span class="tm-cal-day-number">${d.getDate()}</span></div><div class="tm-cal-task-pills">${list.slice(0,3).map(t => `<button class="tm-cal-task-pill priority-${t.priority.toLowerCase()}" data-edit="${t.id}">${esc(t.title)}</button>`).join("")}${list.length > 3 ? `<span class="tm-cal-more-pill">+${list.length-3} more</span>` : ""}</div></div>`; }).join("")}</div></div></div>`;
-  page.querySelectorAll("[data-cal]").forEach(b => b.onclick = () => { if (b.dataset.cal === "today") state.calendarDate = new Date(); else state.calendarDate = new Date(year, month + (b.dataset.cal === "prev" ? -1 : 1), 1); calendarView(page); }); page.querySelectorAll("[data-day]").forEach(cell => cell.onclick = e => { if (!e.target.closest("[data-edit]")) taskModal({ ...blankTask, startDate: cell.dataset.day, dueDate: cell.dataset.day }); }); bindTaskActions(page);
+  return `
+    <div class="tm-task-row">
+      <button class="tm-task-check-btn ${isDone ? "done" : ""}" data-toggle="${tItem.id}">✓</button>
+
+      <div class="tm-task-info">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div class="tm-task-title ${isDone ? "done" : ""}">${esc(tItem.title)}</div>
+          ${tItem.courseName ? `
+            <span class="tm-course-tag" style="background:${esc(tItem.courseColor || "var(--tm-primary)")}">
+              ${esc(tItem.courseName)}
+            </span>
+          ` : ""}
+        </div>
+
+        <div class="tm-task-desc">${esc(tItem.description || "")}</div>
+
+        <!-- Subtasks Progress Bar -->
+        ${subCount > 0 ? `
+          <div class="tm-task-subtasks-preview">
+            <div class="tm-progress-bar-container">
+              <div class="tm-progress-bar-fill" style="width:${progress}%"></div>
+            </div>
+            <span class="tm-subtasks-count-label">${subDone}/${subCount} ${t("subtasks")} (${progress}%)</span>
+          </div>
+        ` : ""}
+      </div>
+
+      <!-- Attachment Button -->
+      ${tItem.attachmentUrl ? `
+        <a href="${esc(tItem.attachmentUrl)}" target="_blank" rel="noopener noreferrer" class="tm-attachment-link">
+          ${icon("link")} ${t("openAttachment")}
+        </a>
+      ` : ""}
+
+      <!-- Grade Badge -->
+      ${tItem.actualGrade != null ? `
+        <span class="tm-grade-badge">
+          ${tItem.actualGrade}%
+        </span>
+      ` : ""}
+
+      <!-- Priority Badge -->
+      <span class="tm-badge ${priorityClass(tItem.priority)}">
+        ${priorityLabels[uiLang()][tItem.priority] || tItem.priority}
+      </span>
+
+      <!-- Date -->
+      <span class="tm-task-date">${esc(taskDates(tItem))}</span>
+
+      <!-- Status Badge -->
+      <span class="tm-badge status-${tItem.status === "InProgress" ? "in-progress" : String(tItem.status || "todo").toLowerCase()}">
+        ${statusLabels[uiLang()][tItem.status] || esc(tItem.status)}
+      </span>
+
+      <!-- Action Buttons -->
+      <div class="tm-task-actions">
+        <button class="tm-task-action-btn" data-pomo="${tItem.id}" title="${t("pomodoro")}">⏱</button>
+        <button class="tm-task-action-btn" data-edit="${tItem.id}" title="${t("editTask")}">✎</button>
+        <button class="tm-task-action-btn delete" data-delete="${tItem.id}" title="Delete">×</button>
+      </div>
+    </div>
+  `;
 }
 
-function profileView(page) { const u = state.user, complete = state.tasks.filter(t => t.status === "Completed").length, rate = state.tasks.length ? Math.round(complete / state.tasks.length * 100) : 0; page.innerHTML = `<div class="tm-profile-page"><section class="tm-card tm-overview-card"><div class="tm-overview-content"><div class="tm-avatar">${esc((u.name || "U")[0].toUpperCase())}</div><div class="tm-overview-details"><h1 class="tm-overview-name">${esc(u.name)}</h1><p class="tm-overview-email">${esc(u.email)}</p></div></div></section><div class="tm-stats-grid"><div class="tm-card tm-stat-card"><span class="tm-stat-label">Total Tasks</span><strong class="tm-stat-value">${state.tasks.length}</strong></div><div class="tm-card tm-stat-card"><span class="tm-stat-label">Completed Tasks</span><strong class="tm-stat-value">${complete}</strong></div><div class="tm-card tm-stat-card"><span class="tm-stat-label">Completion Rate</span><strong class="tm-stat-value">${rate}%</strong></div></div><div class="tm-forms-grid"><section class="tm-card tm-settings-card"><h2>Account Settings</h2><div id="profile-message" hidden></div><form id="profile-form" class="tm-form"><div class="tm-form-group"><label>Full Name</label><input name="name" required minlength="2" maxlength="80" value="${esc(u.name)}"></div><div class="tm-form-group"><label>Email Address</label><input name="email" type="email" required value="${esc(u.email)}"></div><button class="tm-btn-primary">Save Changes</button></form></section><section class="tm-card tm-settings-card"><h2>Change Password</h2><div id="password-message" hidden></div><form id="password-form" class="tm-form"><div class="tm-form-group"><label>Current Password</label><input name="currentPassword" type="password" required></div><div class="tm-form-group"><label>New Password</label><input name="newPassword" type="password" minlength="6" required></div><div class="tm-form-group"><label>Confirm New Password</label><input name="confirmPassword" type="password" minlength="6" required></div><button class="tm-btn-primary">Update Password</button></form></section></div></div>`; page.querySelector("#profile-form").onsubmit = e => updateProfile(e); page.querySelector("#password-form").onsubmit = e => changePassword(e); }
+// -------------------------------------------------------------
+// 3. Courses View
+// -------------------------------------------------------------
+function coursesView(page) {
+  page.innerHTML = `
+    <section class="tm-card tm-tasks-section">
+      <div class="tm-tasks-header">
+        <div>
+          <h2>${t("courses")} (${state.courses.length})</h2>
+          ${state.courses.length ? `<p>${t("coursesOverviewDesc")}</p>` : ""}
+        </div>
+        <button class="tm-btn-primary" id="btn-add-course">+ ${t("addCourse")}</button>
+      </div>
 
-function localMessage(id, message, type) { const el = document.querySelector(id); el.className = `tm-alert ${type}`; el.textContent = message; el.hidden = false; }
-async function updateProfile(event) { event.preventDefault(); try { const u = await api("/api/auth/me", {method:"PUT", body:JSON.stringify(Object.fromEntries(new FormData(event.currentTarget)))}); state.user = u; localMessage("#profile-message", "Profile updated successfully!", "success"); } catch (e) { localMessage("#profile-message", e.message, "error"); } }
-async function changePassword(event) { event.preventDefault(); const values = Object.fromEntries(new FormData(event.currentTarget)); if (values.newPassword !== values.confirmPassword) return localMessage("#password-message", "New password and confirmation do not match.", "error"); try { await api("/api/auth/change-password", {method:"POST", body:JSON.stringify({currentPassword:values.currentPassword,newPassword:values.newPassword})}); event.currentTarget.reset(); localMessage("#password-message", "Your password has been changed successfully!", "success"); } catch (e) { localMessage("#password-message", e.message, "error"); } }
+      ${state.courses.length ? `
+      <div class="tm-courses-grid">
+        ${state.courses.map(c => `
+          <div class="tm-card tm-course-card" style="border-top-color:${esc(c.color)}">
+            <div class="tm-course-card-header">
+              <div>
+                <span class="tm-course-card-code">${esc(c.code)}</span>
+                <h3 class="tm-course-card-title">${esc(c.name)}</h3>
+                ${c.instructorName ? `<span class="tm-course-card-instructor">👨‍🏫 ${esc(c.instructorName)}</span>` : ""}
+              </div>
+              <div style="display:flex; gap:4px;">
+                <button class="tm-task-action-btn" data-edit-course="${c.id}">✎</button>
+                <button class="tm-task-action-btn delete" data-delete-course="${c.id}">×</button>
+              </div>
+            </div>
 
-function taskModal(task = blankTask) { const item = { ...blankTask, ...task }; const modal = document.createElement("div"); modal.className = "tm-modal-backdrop"; modal.innerHTML = `<div class="tm-modal-card"><form id="task-form"><div class="tm-modal-header"><div><span class="tm-stat-meta">${item.id ? "UPDATE TASK" : "NEW TASK"}</span><h2>${item.id ? "Edit Task" : "Add a New Task"}</h2></div><button type="button" class="tm-modal-close-btn">×</button></div><div id="task-error" class="tm-alert error" hidden></div><div class="tm-form-group"><label>Task Title</label><input class="tm-modal-input" name="title" required value="${esc(item.title)}"></div><div class="tm-form-group"><label>Notes & Instructions</label><textarea class="tm-modal-textarea" name="description">${esc(item.description)}</textarea></div><div class="tm-modal-grid-2"><div class="tm-form-group"><label>Start Date</label><input class="tm-modal-input" name="startDate" type="date" value="${esc(item.startDate)}"></div><div class="tm-form-group"><label>Due Date</label><input class="tm-modal-input" name="dueDate" type="date" value="${esc(item.dueDate)}"></div></div><div class="tm-modal-grid-2"><div class="tm-form-group"><label>Priority</label><select class="tm-modal-select" name="priority">${["Low","Medium","High"].map(x => `<option ${item.priority === x ? "selected" : ""}>${x}</option>`).join("")}</select></div><div class="tm-form-group"><label>Status</label><select class="tm-modal-select" name="status">${Object.entries(labels).map(([k,v]) => `<option value="${k}" ${item.status === k ? "selected" : ""}>${v}</option>`).join("")}</select></div></div><div class="tm-form-group"><label>Category</label><select class="tm-modal-select" name="category">${["Assignment","Exam","Project","Personal"].map(x => `<option ${item.category === x ? "selected" : ""}>${x}</option>`).join("")}</select></div><div class="tm-modal-footer"><button type="button" class="tm-btn-secondary">Cancel</button><button class="tm-btn-primary">Save Task</button></div></form></div>`; document.body.append(modal); const close = () => modal.remove(); modal.onclick = e => { if (e.target === modal) close(); }; modal.querySelectorAll("button[type='button']").forEach(b => b.onclick = close); modal.querySelector("form").onsubmit = async e => { e.preventDefault(); const values = Object.fromEntries(new FormData(e.currentTarget)); if (values.startDate && values.dueDate && values.startDate > values.dueDate) { const alert = modal.querySelector("#task-error"); alert.textContent = "Start date cannot be after due date."; alert.hidden = false; return; } try { await api(item.id ? `/api/tasks/${item.id}` : "/api/tasks", {method:item.id ? "PUT" : "POST", body:JSON.stringify({...values, startDate:values.startDate || null, dueDate:values.dueDate || null})}); close(); await loadData(); } catch (err) { const alert = modal.querySelector("#task-error"); alert.textContent = err.message; alert.hidden = false; } }; }
-async function toggleTask(id) { const task = state.tasks.find(t => String(t.id) === String(id)); if (!task) return; await api(`/api/tasks/${task.id}`, {method:"PUT", body:JSON.stringify({...task, status:task.status === "Completed" ? "ToDo" : "Completed"})}); await loadData(); }
-async function deleteTask(id) { if (!confirm("Are you sure you want to delete this task?")) return; await api(`/api/tasks/${id}`, {method:"DELETE"}); await loadData(); }
-function logout() { clearToken(); state.user = null; authView(); }
-document.documentElement.dataset.theme = state.theme;
+            <div>
+              <div class="tm-progress-bar-container" style="max-width:100%; height:8px; margin-bottom:8px;">
+                <div class="tm-progress-bar-fill" style="width:${c.completionPercent}%; background:${esc(c.color)}"></div>
+              </div>
+              <div class="tm-course-card-stats">
+                <span style="font-size:0.8rem; font-weight:600;">
+                  ${c.completedTasks} / ${c.totalTasks} ${t("tasksShort")} (${c.completionPercent}% ${t("percentComplete")})
+                </span>
+                ${c.averageGrade != null ? `<span class="tm-grade-badge">${t("overallAverage")}: ${c.averageGrade}%</span>` : ""}
+              </div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+      ` : `
+      <div class="tm-empty-state">
+        ${icon("courses")}
+        <p>${t("noCoursesFound")}</p>
+      </div>
+      `}
+    </section>
+  `;
+
+  page.querySelector("#btn-add-course").onclick = () => courseModal();
+  page.querySelectorAll("[data-edit-course]").forEach(btn => {
+    btn.onclick = () => courseModal(state.courses.find(c => c.id === btn.dataset.editCourse));
+  });
+  page.querySelectorAll("[data-delete-course]").forEach(btn => {
+    btn.onclick = () => deleteCourse(btn.dataset.deleteCourse);
+  });
+}
+
+// -------------------------------------------------------------
+// 4. Calendar View (Month, Week, Day)
+// -------------------------------------------------------------
+function calendarView(page) {
+  const cursor = new Date(state.calendarDate);
+  cursor.setHours(12, 0, 0, 0);
+  const year = cursor.getFullYear();
+  const month = cursor.getMonth();
+
+  const mode = state.calendarMode;
+  const locale = state.lang === "ar" ? "ar-EG" : "en-US";
+  const title = mode === "day"
+    ? cursor.toLocaleDateString(locale, { weekday: "long", month: "long", day: "numeric", year: "numeric" })
+    : mode === "week"
+      ? (() => {
+          const start = startOfWeek(cursor);
+          const end = new Date(start);
+          end.setDate(start.getDate() + 6);
+          return `${dateLabel(dateKey(start))} – ${dateLabel(dateKey(end))}`;
+        })()
+      : cursor.toLocaleDateString(locale, { month: "long", year: "numeric" });
+
+  page.innerHTML = `
+    <div class="tm-calendar-view">
+      <div class="tm-card tm-cal-header">
+        <div class="tm-cal-nav-group">
+          <button type="button" class="tm-cal-nav-btn" data-cal="prev">‹</button>
+          <button type="button" class="tm-btn-secondary" data-cal="today">${t("today")}</button>
+          <button type="button" class="tm-cal-nav-btn" data-cal="next">›</button>
+          <h2 class="tm-cal-title">${title}</h2>
+        </div>
+
+        <div class="tm-cal-views-switch">
+          <button type="button" class="tm-cal-view-btn ${mode === "month" ? "active" : ""}" data-cal-mode="month">${t("monthView")}</button>
+          <button type="button" class="tm-cal-view-btn ${mode === "week" ? "active" : ""}" data-cal-mode="week">${t("weekView")}</button>
+          <button type="button" class="tm-cal-view-btn ${mode === "day" ? "active" : ""}" data-cal-mode="day">${t("dayView")}</button>
+        </div>
+      </div>
+
+      ${mode === "month" ? renderMonthCalendar(cursor) : mode === "week" ? renderWeekCalendar(cursor) : renderDayCalendar(cursor)}
+    </div>
+  `;
+
+  // Bind Navigation
+  page.querySelectorAll("[data-cal]").forEach(b => {
+    b.onclick = () => {
+      if (b.dataset.cal === "today") state.calendarDate = new Date();
+      else if (mode === "month") state.calendarDate = new Date(year, month + (b.dataset.cal === "prev" ? -1 : 1), 1);
+      else if (mode === "week") {
+        const next = new Date(state.calendarDate);
+        next.setDate(next.getDate() + (b.dataset.cal === "prev" ? -7 : 7));
+        state.calendarDate = next;
+      } else {
+        const next = new Date(state.calendarDate);
+        next.setDate(next.getDate() + (b.dataset.cal === "prev" ? -1 : 1));
+        state.calendarDate = next;
+      }
+      calendarView(page);
+    };
+  });
+
+  page.querySelectorAll("[data-cal-mode]").forEach(b => {
+    b.onclick = () => {
+      state.calendarMode = b.dataset.calMode;
+      calendarView(page);
+    };
+  });
+
+  page.querySelectorAll(".tm-cal-day-cell[data-day], .tm-cal-week-day-col[data-day]").forEach(cell => {
+    cell.onclick = (e) => {
+      if (!e.target.closest("[data-edit]") && !e.target.closest("[data-schedule-item]")) {
+        taskModal({ title: "", startDate: cell.dataset.day, dueDate: cell.dataset.day });
+      }
+    };
+  });
+
+  page.querySelectorAll("[data-schedule-item]").forEach(pill => {
+    pill.onclick = (e) => {
+      e.stopPropagation();
+      const item = state.schedule.find(s => s.id === pill.dataset.scheduleItem);
+      if (item) scheduleModal(item);
+    };
+  });
+
+  bindTaskActions(page);
+}
+
+function renderMonthCalendar(cursor) {
+  const year = cursor.getFullYear();
+  const month = cursor.getMonth();
+  const first = new Date(year, month, 1);
+  const start = new Date(year, month, 1 - first.getDay());
+  const days = Array.from({ length: 42 }, (_, i) => {
+    const d = new Date(start);
+    d.setDate(start.getDate() + i);
+    return d;
+  });
+
+  const weekdays = daysOfWeekNames[uiLang()];
+
+  return `
+    <div class="tm-card tm-cal-month-card">
+      <div class="tm-cal-month-grid-header">
+        ${weekdays.map(d => `<div class="tm-cal-weekday-col">${esc(d)}</div>`).join("")}
+      </div>
+      <div class="tm-cal-month-grid">
+        ${days.map(d => {
+          const date = dateKey(d);
+          const list = state.tasks.filter(task => taskFallsOnDate(task, date));
+          const dayOfWeekInt = d.getDay();
+          const daySchedules = state.schedule.filter(s => dayIndex(s.dayOfWeek) === dayOfWeekInt);
+
+          return `
+            <div class="tm-cal-day-cell ${d.getMonth() !== month ? "other-month" : ""} ${date === today() ? "today" : ""}" data-day="${date}">
+              <div class="tm-cal-day-header">
+                <span class="tm-cal-day-number">${d.getDate()}</span>
+              </div>
+              <div class="tm-cal-task-pills">
+                ${daySchedules.slice(0, 2).map(s => `
+                  <div class="tm-cal-schedule-pill" data-schedule-item="${s.id}" title="${esc(s.title)} (${esc(s.startTime)}-${esc(s.endTime)})">
+                    🏛 ${esc(s.title)}
+                  </div>
+                `).join("")}
+                ${list.slice(0, 3).map(taskItem => `
+                  <button type="button" class="tm-cal-task-pill priority-${priorityClass(taskItem.priority)}" data-edit="${taskItem.id}">
+                    ${taskItem.dueTime ? `⏰ ${formatTime(taskItem.dueTime)} ` : ""}${esc(taskItem.title)}
+                  </button>
+                `).join("")}
+                ${list.length > 3 ? `<span class="tm-cal-more-pill">+${list.length - 3} more</span>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function startOfWeek(cursor) {
+  const start = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate());
+  start.setDate(start.getDate() - start.getDay());
+  return start;
+}
+
+function renderWeekCalendar(cursor) {
+  const start = startOfWeek(cursor);
+  const weekDays = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(start);
+    d.setDate(start.getDate() + i);
+    return d;
+  });
+
+  return `
+    <div class="tm-card tm-cal-month-card">
+      <div class="tm-cal-week-grid">
+        ${weekDays.map(d => {
+          const date = dateKey(d);
+          const list = state.tasks.filter(task => taskFallsOnDate(task, date));
+          const dayOfWeekInt = d.getDay();
+          const daySchedules = state.schedule.filter(s => dayIndex(s.dayOfWeek) === dayOfWeekInt);
+
+          return `
+            <div class="tm-cal-week-day-col ${date === today() ? "today" : ""}" data-day="${date}">
+              <div style="font-weight:700; border-bottom:1px solid var(--tm-border-light); padding-bottom:6px; margin-bottom:6px;">
+                ${daysOfWeekNames[uiLang()][dayOfWeekInt]} <span style="color:var(--tm-primary);">${d.getDate()}</span>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                ${daySchedules.map(s => `
+                  <div class="tm-cal-schedule-pill" data-schedule-item="${s.id}" title="${esc(s.title)}">
+                    🏛 <b>${esc(s.title)}</b><br><small>${esc(s.startTime)} - ${esc(s.endTime)}</small>
+                  </div>
+                `).join("")}
+                ${list.map(taskItem => `
+                  <button type="button" class="tm-cal-task-pill priority-${priorityClass(taskItem.priority)}" data-edit="${taskItem.id}" style="width:100%; text-align:start;">
+                    ${taskItem.dueTime ? `⏰ ${formatTime(taskItem.dueTime)} ` : ""}${esc(taskItem.title)}
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function renderDayCalendar(cursor) {
+  const d = new Date(cursor);
+  const key = dateKey(d);
+  const list = state.tasks.filter(task => taskFallsOnDate(task, key));
+  const dayOfWeekInt = d.getDay();
+  const daySchedules = state.schedule.filter(s => dayIndex(s.dayOfWeek) === dayOfWeekInt);
+
+  return `
+    <div class="tm-card tm-cal-day-single-view">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>${daysOfWeekNames[uiLang()][dayOfWeekInt]}, ${dateLabel(key)}</h3>
+        <button type="button" class="tm-btn-primary" data-action="new-task" data-day="${key}">+ ${t("addTask")}</button>
+      </div>
+
+      <!-- Schedule Classes for the day -->
+      ${daySchedules.length > 0 ? `
+        <div style="margin-top:12px;">
+          <h4 style="margin:0 0 8px 0; color:var(--tm-primary);">${t("schedule")}</h4>
+          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:10px;">
+            ${daySchedules.map(s => `
+              <div class="tm-schedule-card" data-schedule-item="${s.id}" style="cursor:pointer;" title="${t("editScheduleItem")}">
+                <span class="tm-schedule-card-time">${esc(s.startTime)} - ${esc(s.endTime)}</span>
+                <span class="tm-schedule-card-title">${esc(s.title)}</span>
+                ${s.locationOrLink ? `<span class="tm-schedule-card-loc">📍 ${esc(s.locationOrLink)}</span>` : ""}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      ` : ""}
+
+      <!-- Tasks for the day -->
+      <div style="margin-top:16px;">
+        <h4 style="margin:0 0 8px 0; color:var(--tm-text-primary);">${t("myTasks")} (${list.length})</h4>
+        ${list.map(tItem => renderTaskRow(tItem)).join("") || `<p style="color:var(--tm-text-muted);">${t("noTasksFound")}</p>`}
+      </div>
+    </div>
+  `;
+}
+
+// -------------------------------------------------------------
+// 5. Weekly Schedule View
+// -------------------------------------------------------------
+function scheduleView(page) {
+  const curr = new Date(state.scheduleDate || new Date());
+  const day = curr.getDay();
+  const diff = curr.getDate() - day; // Start week on Sunday
+  const startOfWeek = new Date(curr);
+  startOfWeek.setDate(diff);
+  startOfWeek.setHours(0, 0, 0, 0);
+
+  const weekDays = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(startOfWeek);
+    d.setDate(startOfWeek.getDate() + i);
+    return d;
+  });
+
+  const endOfWeek = new Date(weekDays[6]);
+  const dateToKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const startKey = dateToKey(startOfWeek);
+  const endKey = dateToKey(endOfWeek);
+  const weekTitle = `${dateLabel(startKey)} – ${dateLabel(endKey)}, ${endOfWeek.getFullYear()}`;
+
+  page.innerHTML = `
+    <section class="tm-card tm-tasks-section">
+      <div class="tm-tasks-header">
+        <div>
+          <h2>${t("schedule")}</h2>
+          <p>${t("appName")}</p>
+        </div>
+        <button class="tm-btn-primary" id="btn-add-schedule">+ ${t("addScheduleItem")}</button>
+      </div>
+
+      <!-- Week Navigation Bar -->
+      <div class="tm-schedule-nav-bar">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="tm-cal-nav-btn" id="sched-prev-week" title="${t("prevWeek")}">‹</button>
+          <button class="tm-btn-secondary" id="sched-current-week">${t("currentWeek")}</button>
+          <button class="tm-cal-nav-btn" id="sched-next-week" title="${t("nextWeek")}">›</button>
+          <strong style="margin-left:8px; font-size:1rem; color:var(--tm-text-primary);">${weekTitle}</strong>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:14px; margin-top:16px;">
+        ${weekDays.map(dayDate => {
+          const dayInt = dayDate.getDay();
+          const dateKey = dateToKey(dayDate);
+          const isToday = dateKey === today();
+          const dayClasses = state.schedule.filter(s => dayIndex(s.dayOfWeek) === dayInt);
+          const dayTasks = state.tasks.filter(task => toDateKey(task.dueDate) === dateKey);
+
+          return `
+            <div class="tm-schedule-day-column ${isToday ? "today" : ""}">
+              <div class="tm-schedule-day-title" style="display:flex; justify-content:space-between; align-items:center;">
+                <span>${daysOfWeekNames[uiLang()][dayInt]}</span>
+                <span style="font-weight:700; ${isToday ? "color:var(--tm-primary);" : "color:var(--tm-text-secondary);"}">${dateLabel(dateKey)}</span>
+              </div>
+
+              <!-- Classes -->
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                ${dayClasses.map(item => `
+                  <div class="tm-schedule-card" style="border-left: 3px solid ${esc(item.courseColor || "var(--tm-primary)")}">
+                    <span class="tm-schedule-card-time">${esc(item.startTime)} - ${esc(item.endTime)}</span>
+                    <span class="tm-schedule-card-title">${esc(item.title)}</span>
+                    ${item.courseName ? `<span style="font-size:0.75rem; color:${esc(item.courseColor || "inherit")}">${esc(item.courseName)}</span>` : ""}
+                    ${item.locationOrLink ? `<span class="tm-schedule-card-loc">📍 ${esc(item.locationOrLink)}</span>` : ""}
+                    <div style="display:flex; justify-content:flex-end; gap:4px; margin-top:4px;">
+                      <button class="tm-task-action-btn" data-edit-schedule="${item.id}" title="${t("editScheduleItem")}">✎</button>
+                      <button class="tm-task-action-btn delete" data-delete-schedule="${item.id}" title="Delete">×</button>
+                    </div>
+                  </div>
+                `).join("") || `<span style="font-size:0.8rem; color:var(--tm-text-muted); padding:4px 0;">${t("noScheduleFound")}</span>`}
+              </div>
+
+              <!-- Tasks Due on this Day -->
+              <div style="margin-top:10px; border-top:1px dashed var(--tm-border-light); padding-top:8px;">
+                <span style="font-size:0.75rem; font-weight:700; color:var(--tm-text-muted); display:block; margin-bottom:6px;">
+                  ${t("tasksDue")} (${dayTasks.length})
+                </span>
+                <div style="display:flex; flex-direction:column; gap:5px;">
+                  ${dayTasks.map(tItem => `
+                    <div class="tm-schedule-task-item ${tItem.status === "Completed" ? "completed" : ""}" data-edit="${tItem.id}" title="${esc(tItem.title)}">
+                      <div style="display:flex; align-items:center; gap:6px; min-width:0; overflow:hidden;">
+                        <button class="tm-task-check-btn ${tItem.status === "Completed" ? "done" : ""}" data-toggle="${tItem.id}" style="width:16px; height:16px; font-size:10px;" onclick="event.stopPropagation()">✓</button>
+                        <span style="font-size:0.78rem; text-overflow:ellipsis; overflow:hidden; white-space:nowrap;">${esc(tItem.title)}</span>
+                      </div>
+                      ${tItem.dueTime ? `<span style="font-size:0.7rem; color:var(--tm-primary); font-weight:600;">${formatTime(tItem.dueTime)}</span>` : ""}
+                    </div>
+                  `).join("") || `<span style="font-size:0.75rem; color:var(--tm-text-muted);">-</span>`}
+                </div>
+              </div>
+
+              <button class="tm-btn-secondary" data-add-sched-day="${dayInt}" style="margin-top:auto; font-size:0.75rem; padding:4px 8px; width:100%;">
+                + ${t("addScheduleItem")}
+              </button>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </section>
+  `;
+
+  page.querySelector("#sched-prev-week").onclick = () => {
+    const d = new Date(state.scheduleDate || new Date());
+    d.setDate(d.getDate() - 7);
+    state.scheduleDate = d;
+    renderCurrent();
+  };
+  page.querySelector("#sched-current-week").onclick = () => {
+    state.scheduleDate = new Date();
+    renderCurrent();
+  };
+  page.querySelector("#sched-next-week").onclick = () => {
+    const d = new Date(state.scheduleDate || new Date());
+    d.setDate(d.getDate() + 7);
+    state.scheduleDate = d;
+    renderCurrent();
+  };
+
+  page.querySelector("#btn-add-schedule").onclick = () => scheduleModal();
+  page.querySelectorAll("[data-add-sched-day]").forEach(btn => {
+    btn.onclick = () => scheduleModal({ dayOfWeek: Number(btn.dataset.addSchedDay) });
+  });
+  page.querySelectorAll("[data-edit-schedule]").forEach(btn => {
+    btn.onclick = () => scheduleModal(state.schedule.find(s => s.id === btn.dataset.editSchedule));
+  });
+  page.querySelectorAll("[data-delete-schedule]").forEach(btn => {
+    btn.onclick = () => deleteSchedule(btn.dataset.deleteSchedule);
+  });
+
+  bindTaskActions(page);
+}
+
+// -------------------------------------------------------------
+// 6. Pomodoro Timer View
+// -------------------------------------------------------------
+const POMO_RING = 2 * Math.PI * 96;
+
+function pomoPhaseSeconds(mode = state.pomodoro.mode) {
+  const p = state.pomodoro;
+  if (mode === "longBreak") return p.longBreakMinutes * 60;
+  if (mode === "break") return p.breakMinutes * 60;
+  return p.workMinutes * 60;
+}
+
+function pomoDisplaySeconds() {
+  const p = state.pomodoro;
+  if (p.isRunning && p.endsAt) return Math.max(0, Math.ceil((p.endsAt - Date.now()) / 1000));
+  return Math.max(0, p.remaining);
+}
+
+function formatPomoClock(total) {
+  const safe = Math.max(0, total);
+  const mm = String(Math.floor(safe / 60)).padStart(2, "0");
+  const ss = String(safe % 60).padStart(2, "0");
+  return `${mm}:${ss}`;
+}
+
+function pomoStatusLabel() {
+  const mode = state.pomodoro.mode;
+  if (mode === "longBreak") return t("longBreakTime");
+  if (mode === "break") return t("breakTime");
+  return t("workTime");
+}
+
+function pomoRingOffset() {
+  const total = Math.max(1, pomoPhaseSeconds());
+  const left = pomoDisplaySeconds();
+  return POMO_RING * (1 - Math.min(1, left / total));
+}
+
+function savePomoPrefs() {
+  const p = state.pomodoro;
+  localStorage.setItem("taskmate.pomo", JSON.stringify({
+    workMinutes: p.workMinutes,
+    breakMinutes: p.breakMinutes,
+    longBreakMinutes: p.longBreakMinutes
+  }));
+}
+
+function showToast(message, type = "success") {
+  const el = document.querySelector("#tm-toast");
+  if (!el) return;
+  el.className = `tm-toast ${type}`;
+  el.textContent = message;
+  el.hidden = false;
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => { el.hidden = true; }, 4200);
+}
+
+function pomoChime() {
+  try {
+    const ctx = new AudioContext();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = 880;
+    gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.36);
+  } catch {
+    // Audio is optional.
+  }
+}
+
+function pomoFloatHtml() {
+  const p = state.pomodoro;
+  const midSession = p.remaining < pomoPhaseSeconds() && p.remaining > 0;
+  const show = state.view !== "pomodoro" && (p.isRunning || midSession);
+  if (!show) return "";
+  return `
+    <div class="tm-pomo-float ${p.mode === "work" ? "work" : "break"} ${p.isRunning ? "running" : ""}">
+      <button type="button" class="tm-pomo-float-main" data-action="open-pomodoro">
+        <span class="tm-pomo-float-label">${pomoStatusLabel()}</span>
+        <strong id="float-pomo-time">${formatPomoClock(pomoDisplaySeconds())}</strong>
+      </button>
+      <button type="button" class="tm-pomo-float-btn" data-action="pomo-toggle">${p.isRunning ? icon("pause") : icon("play")}</button>
+      <button type="button" class="tm-pomo-float-btn" data-action="pomo-reset">${icon("reset")}</button>
+    </div>
+  `;
+}
+
+function updatePomodoroUI() {
+  const clock = formatPomoClock(pomoDisplaySeconds());
+  const digits = document.querySelector("#pomo-digits");
+  const status = document.querySelector("#pomo-status");
+  const ring = document.querySelector("#pomo-ring-progress");
+  const header = document.querySelector("#header-pomo-time");
+  const floatTime = document.querySelector("#float-pomo-time");
+  if (digits) digits.textContent = clock;
+  if (status) status.textContent = pomoStatusLabel();
+  if (ring) ring.setAttribute("stroke-dashoffset", String(pomoRingOffset()));
+  if (header) header.textContent = clock;
+  if (floatTime) floatTime.textContent = clock;
+  const chip = document.querySelector(".tm-pomo-chip");
+  if (chip) {
+    chip.classList.toggle("running", state.pomodoro.isRunning);
+    chip.classList.toggle("work", state.pomodoro.mode === "work");
+    chip.classList.toggle("break", state.pomodoro.mode !== "work");
+  }
+  if (state.pomodoro.isRunning) {
+    document.title = `${clock} · ${pomoStatusLabel()} · TaskMate`;
+  } else if (document.title.includes("· TaskMate")) {
+    document.title = "TaskMate";
+  }
+}
+
+function pomodoroView(page) {
+  const p = state.pomodoro;
+  const clock = formatPomoClock(pomoDisplaySeconds());
+  const cycle = p.completedFocus % 4;
+  const isBreak = p.mode !== "work";
+
+  page.innerHTML = `
+    <div class="tm-pomo-layout">
+      <div class="tm-card tm-pomodoro-panel">
+        <h2 style="margin:0 0 6px 0;">${t("pomodoroTimer")}</h2>
+        <p style="color:var(--tm-text-muted); font-size:0.9rem; margin-bottom:22px;">${t("pomodoroDesc")}</p>
+
+        <div class="tm-pomo-ring-wrap ${isBreak ? "break-mode" : ""}">
+          <svg class="tm-pomo-ring" viewBox="0 0 220 220" aria-hidden="true">
+            <circle class="tm-pomo-ring-track" cx="110" cy="110" r="96"></circle>
+            <circle id="pomo-ring-progress" class="tm-pomo-ring-progress" cx="110" cy="110" r="96"
+              stroke-dasharray="${POMO_RING}" stroke-dashoffset="${pomoRingOffset()}"></circle>
+          </svg>
+          <div class="tm-pomo-ring-center">
+            <span class="tm-pomodoro-status" id="pomo-status">${pomoStatusLabel()}</span>
+            <div class="tm-pomodoro-digits" id="pomo-digits">${clock}</div>
+          </div>
+        </div>
+
+        <div class="tm-pomo-dots" title="${t("pomoSessions")}">
+          ${[0, 1, 2, 3].map(i => `<span class="tm-pomo-dot ${i < cycle ? "done" : ""}"></span>`).join("")}
+        </div>
+
+        <div class="tm-pomodoro-controls">
+          <button class="tm-btn-primary" id="pomo-toggle" style="padding:10px 24px; font-size:1.05rem;">
+            ${p.isRunning ? icon("pause") + " " + t("pause") : icon("play") + " " + t("start")}
+          </button>
+          <button class="tm-btn-secondary" id="pomo-reset" style="padding:10px 18px;">
+            ${icon("reset")} ${t("reset")}
+          </button>
+          <button class="tm-btn-secondary" id="pomo-skip" style="padding:10px 18px;">
+            ${t("skip")}
+          </button>
+        </div>
+      </div>
+
+      <div class="tm-card tm-pomo-side">
+        <h3 style="margin:0 0 12px 0;">${t("customTimes")}</h3>
+        <div class="tm-pomo-presets">
+          <button type="button" class="tm-pomo-preset" data-work="25" data-break="5" data-long="15">${t("presetClassic")}</button>
+          <button type="button" class="tm-pomo-preset" data-work="50" data-break="10" data-long="20">${t("presetDeep")}</button>
+          <button type="button" class="tm-pomo-preset" data-work="15" data-break="5" data-long="10">${t("presetSprint")}</button>
+        </div>
+        <div class="tm-pomo-times">
+          <label>${t("workMinutes")}
+            <input id="pomo-work-min" class="tm-modal-input" type="number" min="1" max="180" value="${p.workMinutes}">
+          </label>
+          <label>${t("breakMinutes")}
+            <input id="pomo-break-min" class="tm-modal-input" type="number" min="1" max="60" value="${p.breakMinutes}">
+          </label>
+          <label>${t("longBreakMinutes")}
+            <input id="pomo-long-min" class="tm-modal-input" type="number" min="1" max="60" value="${p.longBreakMinutes}">
+          </label>
+        </div>
+        <button class="tm-btn-secondary" id="pomo-apply-times" style="width:100%; margin-top:4px;">${t("applyTimes")}</button>
+
+        <div class="tm-pomodoro-task-picker">
+          <label style="display:block; text-align:start; font-size:0.85rem; font-weight:600; margin-bottom:6px;">
+            ${t("selectTaskForPomo")}
+          </label>
+          <select id="pomo-task-select" class="tm-select" style="width:100%;">
+            <option value="">${t("noneTask")}</option>
+            ${state.tasks.filter(item => item.status !== "Completed").map(item => `
+              <option value="${item.id}" ${p.selectedTaskId === item.id ? "selected" : ""}>${esc(item.title)}</option>
+            `).join("")}
+          </select>
+          ${p.selectedTaskId ? `
+            <button class="tm-btn-secondary" id="pomo-log-btn" style="width:100%; margin-top:8px;">
+              + ${t("logSession")} (${p.workMinutes} ${state.lang === "ar" ? "دقيقة" : "min"})
+            </button>
+          ` : ""}
+        </div>
+      </div>
+    </div>
+  `;
+
+  page.querySelector("#pomo-toggle").onclick = togglePomodoro;
+  page.querySelector("#pomo-reset").onclick = resetPomodoro;
+  page.querySelector("#pomo-skip").onclick = () => finishPomodoroPhase(true);
+  page.querySelector("#pomo-task-select").onchange = (e) => {
+    state.pomodoro.selectedTaskId = e.target.value;
+    pomodoroView(page);
+  };
+  page.querySelector("#pomo-log-btn")?.addEventListener("click", () => logCurrentPomodoro());
+  page.querySelectorAll(".tm-pomo-preset").forEach(btn => {
+    btn.onclick = () => applyPomoTimes(Number(btn.dataset.work), Number(btn.dataset.break), Number(btn.dataset.long));
+  });
+  page.querySelector("#pomo-apply-times").onclick = () => {
+    applyPomoTimes(
+      Number(page.querySelector("#pomo-work-min").value),
+      Number(page.querySelector("#pomo-break-min").value),
+      Number(page.querySelector("#pomo-long-min").value)
+    );
+  };
+}
+
+function applyPomoTimes(work, shortBreak, longBreak) {
+  const p = state.pomodoro;
+  const clamp = (value, min, max, fallback) => {
+    const n = Number(value);
+    return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.round(n))) : fallback;
+  };
+  p.workMinutes = clamp(work, 1, 180, p.workMinutes);
+  p.breakMinutes = clamp(shortBreak, 1, 60, p.breakMinutes);
+  p.longBreakMinutes = clamp(longBreak, 1, 60, p.longBreakMinutes);
+  savePomoPrefs();
+  if (!p.isRunning) {
+    p.remaining = pomoPhaseSeconds();
+    p.endsAt = null;
+  }
+  renderCurrent();
+  updatePomodoroUI();
+}
+
+function togglePomodoro() {
+  const p = state.pomodoro;
+  if (p.isRunning) {
+    p.remaining = pomoDisplaySeconds();
+    clearInterval(p.intervalId);
+    p.intervalId = null;
+    p.isRunning = false;
+    p.endsAt = null;
+  } else {
+    p.isRunning = true;
+    p.endsAt = Date.now() + pomoDisplaySeconds() * 1000;
+    clearInterval(p.intervalId);
+    p.intervalId = setInterval(tickPomodoro, 250);
+  }
+  if (state.view === "pomodoro") renderCurrent();
+  else appView();
+  updatePomodoroUI();
+}
+
+function resetPomodoro() {
+  const p = state.pomodoro;
+  clearInterval(p.intervalId);
+  p.intervalId = null;
+  p.isRunning = false;
+  p.mode = "work";
+  p.remaining = p.workMinutes * 60;
+  p.endsAt = null;
+  p.completedFocus = 0;
+  document.title = "TaskMate";
+  if (state.view === "pomodoro") renderCurrent();
+  else appView();
+  updatePomodoroUI();
+}
+
+function tickPomodoro() {
+  const p = state.pomodoro;
+  if (!p.isRunning) return;
+  const left = pomoDisplaySeconds();
+  p.remaining = left;
+  if (left <= 0) {
+    finishPomodoroPhase(false);
+    return;
+  }
+  updatePomodoroUI();
+}
+
+function finishPomodoroPhase(skipped) {
+  const p = state.pomodoro;
+  clearInterval(p.intervalId);
+  p.intervalId = null;
+  p.isRunning = false;
+  p.endsAt = null;
+  let toast = "";
+
+  if (p.mode === "work") {
+    if (!skipped) {
+      p.completedFocus += 1;
+      pomoChime();
+      if (p.selectedTaskId) logCurrentPomodoro(false);
+      const longBreak = p.completedFocus % 4 === 0;
+      toast = longBreak ? t("pomoToastLongBreak") : t("pomoToastWorkDone");
+      p.mode = longBreak ? "longBreak" : "break";
+    } else {
+      p.mode = "break";
+    }
+  } else {
+    if (!skipped) {
+      pomoChime();
+      toast = t("pomoToastBreakDone");
+    }
+    p.mode = "work";
+  }
+
+  p.remaining = pomoPhaseSeconds();
+  if (state.view === "pomodoro") renderCurrent();
+  else appView();
+  updatePomodoroUI();
+  if (toast) showToast(toast);
+}
+
+async function logCurrentPomodoro(notify = true) {
+  const taskId = state.pomodoro.selectedTaskId;
+  if (!taskId) return;
+  try {
+    await api(`/api/tasks/${taskId}/pomodoro`, {
+      method: "POST",
+      body: JSON.stringify({ minutes: state.pomodoro.workMinutes })
+    });
+    if (notify) {
+      await loadData();
+      showToast(t("sessionLogged"));
+    }
+  } catch (err) {
+    showToast(err.message, "error");
+  }
+}
+
+// -------------------------------------------------------------
+// 7. Settings View (Profile, Language, Theme, Password)
+// -------------------------------------------------------------
+function settingsView(page) {
+  const u = state.user;
+  const complete = state.tasks.filter(t => t.status === "Completed").length;
+  const rate = state.tasks.length ? Math.round((complete / state.tasks.length) * 100) : 0;
+
+  page.innerHTML = `
+    <div class="tm-profile-page">
+      <section class="tm-card tm-overview-card">
+        <div class="tm-overview-content">
+          <div class="tm-avatar">${esc((u.name || "U")[0].toUpperCase())}</div>
+          <div class="tm-overview-details">
+            <h1 class="tm-overview-name">${esc(u.name)}</h1>
+            <p class="tm-overview-email">${esc(u.email)}</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="tm-stats-grid">
+        <div class="tm-card tm-stat-card"><span class="tm-stat-label">${t("totalTasks")}</span><strong class="tm-stat-value">${state.tasks.length}</strong></div>
+        <div class="tm-card tm-stat-card"><span class="tm-stat-label">${t("completedTasks")}</span><strong class="tm-stat-value">${complete}</strong></div>
+        <div class="tm-card tm-stat-card"><span class="tm-stat-label">${t("overallCompletion")}</span><strong class="tm-stat-value">${rate}%</strong></div>
+      </div>
+
+      <div class="tm-forms-grid">
+        <!-- Preferences (Language & Theme) -->
+        <section class="tm-card tm-settings-card">
+          <h2>${t("settings")}</h2>
+          <div class="tm-form-group">
+            <label>${t("language")}</label>
+            <select id="setting-lang" class="tm-select" style="width:100%;">
+              <option value="en" ${state.lang === "en" ? "selected" : ""}>${t("english")}</option>
+              <option value="ar" ${state.lang === "ar" ? "selected" : ""}>${t("arabic")}</option>
+            </select>
+          </div>
+          <div class="tm-form-group">
+            <label>${t("theme")}</label>
+            <select id="setting-theme" class="tm-select" style="width:100%;">
+              <option value="light" ${state.theme === "light" ? "selected" : ""}>${t("lightMode")}</option>
+              <option value="dark" ${state.theme === "dark" ? "selected" : ""}>${t("darkMode")}</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Profile Update -->
+        <section class="tm-card tm-settings-card">
+          <h2>${t("accountSettings")}</h2>
+          <div id="profile-message" hidden></div>
+          <form id="profile-form" class="tm-form">
+            <div class="tm-form-group">
+              <label>${t("fullName")}</label>
+              <input name="name" required minlength="2" maxlength="80" value="${esc(u.name)}">
+            </div>
+            <div class="tm-form-group">
+              <label>${t("email")}</label>
+              <input name="email" type="email" required value="${esc(u.email)}">
+            </div>
+            <button class="tm-btn-primary">${t("saveChanges")}</button>
+          </form>
+        </section>
+
+        <!-- Password Change -->
+        <section class="tm-card tm-settings-card">
+          <h2>${t("changePassword")}</h2>
+          <div id="password-message" hidden></div>
+          <form id="password-form" class="tm-form">
+            <div class="tm-form-group">
+              <label>${t("currentPassword")}</label>
+              <input name="currentPassword" type="password" required>
+            </div>
+            <div class="tm-form-group">
+              <label>${t("newPassword")}</label>
+              <input name="newPassword" type="password" minlength="6" required>
+            </div>
+            <div class="tm-form-group">
+              <label>${t("confirmNewPassword")}</label>
+              <input name="confirmPassword" type="password" minlength="6" required>
+            </div>
+            <button class="tm-btn-primary">${t("updatePassword")}</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  `;
+
+  page.querySelector("#setting-lang").onchange = (e) => {
+    state.lang = e.target.value;
+    localStorage.setItem("taskmate.lang", state.lang);
+    appView();
+  };
+
+  page.querySelector("#setting-theme").onchange = (e) => {
+    state.theme = e.target.value;
+    localStorage.setItem("taskmate.theme", state.theme);
+    appView();
+  };
+
+  const profileForm = page.querySelector("#profile-form");
+  const passwordForm = page.querySelector("#password-form");
+  if (profileForm) {
+    bindLiveValidation(profileForm);
+    profileForm.onsubmit = updateProfile;
+  }
+  if (passwordForm) {
+    bindLiveValidation(passwordForm);
+    passwordForm.onsubmit = changePassword;
+  }
+}
+
+// -------------------------------------------------------------
+// Modals: Task Modal (with Subtasks, Reminder, Course, Attachment, Grades)
+// -------------------------------------------------------------
+function taskModal(task = {}) {
+  const isEdit = Boolean(task.id);
+  const modal = document.createElement("div");
+  modal.className = "tm-modal-backdrop";
+  const draftSubtasks = [];
+
+  modal.innerHTML = `
+    <div class="tm-modal-card" style="max-width:580px;">
+      <form id="task-modal-form">
+        <div class="tm-modal-header">
+          <div>
+            <span class="tm-stat-meta">${isEdit ? "UPDATE TASK" : "NEW TASK"}</span>
+            <h2>${isEdit ? t("editTask") : t("addTask")}</h2>
+          </div>
+          <button type="button" class="tm-modal-close-btn">×</button>
+        </div>
+
+        <div id="task-error" class="tm-alert error" hidden></div>
+
+        <!-- Title -->
+        <div class="tm-form-group">
+          <label>${t("taskTitle")} *</label>
+          <input class="tm-modal-input" name="title" required value="${esc(task.title || "")}" placeholder="e.g. Complete Chemistry Lab Report">
+        </div>
+
+        <!-- Course Selector -->
+        <div class="tm-form-group">
+          <label>${t("courses")}</label>
+          <select class="tm-modal-select" name="courseId">
+            <option value="">-- ${t("allCourses")} --</option>
+            ${state.courses.map(c => `
+              <option value="${c.id}" ${task.courseId === c.id ? "selected" : ""}>
+                ${esc(c.code)} - ${esc(c.name)}
+              </option>
+            `).join("")}
+          </select>
+        </div>
+
+        <!-- Description -->
+        <div class="tm-form-group">
+          <label>${t("notes")}</label>
+          <textarea class="tm-modal-textarea" name="description" placeholder="Add instructions, lecture references, or notes...">${esc(task.description || "")}</textarea>
+        </div>
+
+        <!-- Dates & Times -->
+        <div class="tm-modal-grid-2">
+          <div class="tm-form-group">
+            <label>${t("startDate")}</label>
+            <input class="tm-modal-input" name="startDate" type="date" value="${esc(task.startDate || "")}">
+          </div>
+          <div class="tm-modal-grid-2" style="display:grid; grid-template-columns:1.3fr 1fr; gap:8px;">
+            <div class="tm-form-group">
+              <label>${t("dueDate")}</label>
+              <input class="tm-modal-input" name="dueDate" type="date" value="${esc(task.dueDate || "")}">
+            </div>
+            <div class="tm-form-group">
+              <label>${t("dueTime")}</label>
+              <input class="tm-modal-input" name="dueTime" type="time" value="${esc(task.dueTime ? String(task.dueTime).slice(0, 5) : "")}">
+            </div>
+          </div>
+        </div>
+
+        <!-- Priority & Status -->
+        <div class="tm-modal-grid-2">
+          <div class="tm-form-group">
+            <label>${t("priority")}</label>
+            <select class="tm-modal-select" name="priority">
+              ${["Low", "Medium", "High"].map(p => `
+                <option value="${p}" ${task.priority === p ? "selected" : ""}>${priorityLabels[uiLang()][p] || p}</option>
+              `).join("")}
+            </select>
+          </div>
+          <div class="tm-form-group">
+            <label>${t("status")}</label>
+            <select class="tm-modal-select" name="status">
+              ${Object.entries(statusLabels[uiLang()]).map(([k, v]) => `
+                <option value="${k}" ${task.status === k ? "selected" : ""}>${v}</option>
+              `).join("")}
+            </select>
+          </div>
+        </div>
+
+        <!-- Category & Reminder -->
+        <div class="tm-modal-grid-2">
+          <div class="tm-form-group">
+            <label>${t("category")}</label>
+            <select class="tm-modal-select" name="category">
+              ${Object.entries(categoryLabels[uiLang()]).map(([k, v]) => `
+                <option value="${k}" ${task.category === k ? "selected" : ""}>${v}</option>
+              `).join("")}
+            </select>
+          </div>
+          <div class="tm-form-group">
+            <label>${t("reminder")}</label>
+            <select class="tm-modal-select" name="reminderMinutesBefore">
+              <option value="">${t("noReminder")}</option>
+              <option value="1440" ${task.reminderMinutesBefore === 1440 ? "selected" : ""}>${t("reminder1Day")}</option>
+              <option value="120" ${task.reminderMinutesBefore === 120 ? "selected" : ""}>${t("reminder2Hours")}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Attachment Link -->
+        <div class="tm-form-group">
+          <label>${t("attachmentUrl")}</label>
+          <input class="tm-modal-input" name="attachmentUrl" type="url" placeholder="https://drive.google.com/..." value="${esc(task.attachmentUrl || "")}">
+        </div>
+
+        <!-- Subtasks Section -->
+        <div class="tm-form-group" style="border-top:1px solid var(--tm-border-light); padding-top:12px;">
+          <label>${t("subtasks")}</label>
+          <div style="display:flex; gap:6px;">
+            <input id="new-subtask-title" class="tm-modal-input" placeholder="${t("subtaskPlaceholder")}">
+            <button type="button" id="btn-add-sub" class="tm-btn-secondary" style="white-space:nowrap;">${t("addSubtask")}</button>
+          </div>
+          <div class="tm-subtasks-list-modal" id="subtasks-container" style="margin-top:6px;">
+            ${isEdit ? (task.subtasks || []).map(s => `
+              <div class="tm-subtask-modal-item ${s.isCompleted ? "completed" : ""}">
+                <input type="checkbox" data-sub-toggle="${s.id}" ${s.isCompleted ? "checked" : ""}>
+                <span>${esc(s.title)}</span>
+                <button type="button" data-sub-del="${s.id}">×</button>
+              </div>
+            `).join("") : ""}
+          </div>
+        </div>
+
+        <div class="tm-modal-footer">
+          <button type="button" class="tm-btn-secondary" id="modal-cancel">${t("cancel")}</button>
+          <button class="tm-btn-primary" type="submit">${t("saveTask")}</button>
+        </div>
+      </form>
+    </div>
+  `;
+
+  document.body.append(modal);
+  const close = () => modal.remove();
+  modal.onclick = (e) => { if (e.target === modal) close(); };
+  modal.querySelector(".tm-modal-close-btn").onclick = close;
+  modal.querySelector("#modal-cancel").onclick = close;
+
+  const form = modal.querySelector("#task-modal-form");
+  bindLiveValidation(form);
+
+  // Subtask handlers
+  const addSubBtn = modal.querySelector("#btn-add-sub");
+  const subInput = modal.querySelector("#new-subtask-title");
+
+  const renderDraftSubtasks = () => {
+    const container = modal.querySelector("#subtasks-container");
+    container.innerHTML = draftSubtasks.map((s, idx) => `
+      <div class="tm-draft-subtask-item">
+        <span>✓ ${esc(s.title)}</span>
+        <button type="button" class="tm-draft-subtask-del" data-draft-del="${idx}">×</button>
+      </div>
+    `).join("");
+    container.querySelectorAll("[data-draft-del]").forEach(btn => {
+      btn.onclick = () => {
+        draftSubtasks.splice(Number(btn.dataset.draftDel), 1);
+        renderDraftSubtasks();
+      };
+    });
+  };
+
+  const handleAddSub = async () => {
+    const title = subInput.value.trim();
+    if (!title) return;
+    if (isEdit) {
+      try {
+        await api(`/api/tasks/${task.id}/subtasks`, { method: "POST", body: JSON.stringify({ title }) });
+        subInput.value = "";
+        const updated = await api(`/api/tasks/${task.id}`);
+        task.subtasks = updated.subtasks;
+        renderSubtasksInModal(modal, task);
+      } catch (err) {
+        setFieldError(subInput, err.message);
+      }
+    } else {
+      draftSubtasks.push({ title });
+      subInput.value = "";
+      renderDraftSubtasks();
+    }
+  };
+
+  addSubBtn.onclick = handleAddSub;
+  subInput.onkeydown = (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleAddSub();
+    }
+  };
+
+  if (isEdit) {
+    bindModalSubtasks(modal, task);
+  }
+
+  // Form submit
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    clearFormErrors(form);
+
+    const values = Object.fromEntries(new FormData(form));
+    let hasErr = false;
+
+    if (!values.title || !values.title.trim()) {
+      setFieldError(form.querySelector("[name='title']"), t("requiredField"));
+      hasErr = true;
+    }
+
+    if (values.startDate && values.dueDate && values.startDate > values.dueDate) {
+      setFieldError(form.querySelector("[name='startDate']"), t("invalidDateRange"));
+      hasErr = true;
+    }
+
+    if (values.attachmentUrl && values.attachmentUrl.trim()) {
+      const url = values.attachmentUrl.trim();
+      if (!url.startsWith("http://") && !url.startsWith("https://")) {
+        setFieldError(form.querySelector("[name='attachmentUrl']"), t("invalidUrl"));
+        hasErr = true;
+      }
+    }
+
+    if (hasErr) return;
+
+    const payload = {
+      title: values.title.trim(),
+      description: values.description?.trim() || null,
+      startDate: values.startDate || null,
+      dueDate: values.dueDate || null,
+      dueTime: values.dueTime ? values.dueTime + (values.dueTime.length === 5 ? ":00" : "") : null,
+      priority: values.priority,
+      status: values.status,
+      category: values.category,
+      courseId: values.courseId || null,
+      attachmentUrl: values.attachmentUrl?.trim() || null,
+      reminderMinutesBefore: values.reminderMinutesBefore ? Number(values.reminderMinutesBefore) : null
+    };
+
+    const submitBtn = form.querySelector("button[type='submit']");
+    submitBtn.disabled = true;
+
+    try {
+      if (isEdit) {
+        await api(`/api/tasks/${task.id}`, {
+          method: "PUT",
+          body: JSON.stringify(payload)
+        });
+      } else {
+        const created = await api("/api/tasks", {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+        if (created?.id && draftSubtasks.length > 0) {
+          for (const s of draftSubtasks) {
+            try {
+              await api(`/api/tasks/${created.id}/subtasks`, {
+                method: "POST",
+                body: JSON.stringify({ title: s.title })
+              });
+            } catch (subErr) {
+              console.warn("Subtask creation error:", subErr);
+            }
+          }
+        }
+      }
+      close();
+      await loadData();
+    } catch (err) {
+      showFormError(form, err, modal.querySelector("#task-error"));
+      submitBtn.disabled = false;
+    }
+  };
+}
+
+function renderSubtasksInModal(modal, task) {
+  const container = modal.querySelector("#subtasks-container");
+  if (!container) return;
+  container.innerHTML = (task.subtasks || []).map(s => `
+    <div class="tm-subtask-modal-item ${s.isCompleted ? "completed" : ""}">
+      <input type="checkbox" data-sub-toggle="${s.id}" ${s.isCompleted ? "checked" : ""}>
+      <span>${esc(s.title)}</span>
+      <button type="button" data-sub-del="${s.id}">×</button>
+    </div>
+  `).join("");
+  bindModalSubtasks(modal, task);
+}
+
+function bindModalSubtasks(modal, task) {
+  modal.querySelectorAll("[data-sub-toggle]").forEach(chk => {
+    chk.onchange = async () => {
+      const sub = task.subtasks.find(s => s.id === chk.dataset.subToggle);
+      if (!sub) return;
+      try {
+        await api(`/api/tasks/${task.id}/subtasks/${sub.id}`, {
+          method: "PUT",
+          body: JSON.stringify({ title: sub.title, isCompleted: chk.checked })
+        });
+        const updated = await api(`/api/tasks/${task.id}`);
+        task.subtasks = updated.subtasks;
+        renderSubtasksInModal(modal, task);
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+  });
+
+  modal.querySelectorAll("[data-sub-del]").forEach(btn => {
+    btn.onclick = async () => {
+      try {
+        await api(`/api/tasks/${task.id}/subtasks/${btn.dataset.subDel}`, { method: "DELETE" });
+        const updated = await api(`/api/tasks/${task.id}`);
+        task.subtasks = updated.subtasks;
+        renderSubtasksInModal(modal, task);
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+  });
+}
+
+// -------------------------------------------------------------
+// Course Modal
+// -------------------------------------------------------------
+function courseModal(course = {}) {
+  const isEdit = Boolean(course.id);
+  const modal = document.createElement("div");
+  modal.className = "tm-modal-backdrop";
+
+  const presetColors = ["#6355ee", "#10b981", "#3b82f6", "#f59e0b", "#ec4899", "#8b5cf6", "#14b8a6", "#ef4444"];
+
+  modal.innerHTML = `
+    <div class="tm-modal-card" style="max-width:480px;">
+      <form id="course-form">
+        <div class="tm-modal-header">
+          <div>
+            <span class="tm-stat-meta">${isEdit ? "UPDATE COURSE" : "NEW COURSE"}</span>
+            <h2>${isEdit ? t("editCourse") : t("addCourse")}</h2>
+          </div>
+          <button type="button" class="tm-modal-close-btn">×</button>
+        </div>
+
+        <div id="course-error" class="tm-alert error" hidden></div>
+
+        <div class="tm-form-group">
+          <label>${t("courseName")}</label>
+          <input class="tm-modal-input" name="name" required value="${esc(course.name || "")}" placeholder="e.g. Data Structures">
+        </div>
+
+        <div class="tm-form-group">
+          <label>${t("courseCode")}</label>
+          <input class="tm-modal-input" name="code" required value="${esc(course.code || "")}" placeholder="e.g. CS201">
+        </div>
+
+        <div class="tm-form-group">
+          <label>${t("courseColor")}</label>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <input type="color" name="color" value="${esc(course.color || "#6355ee")}" style="width:48px; height:38px; padding:0; border:none; border-radius:6px; cursor:pointer;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${presetColors.map(c => `
+                <div data-color="${c}" style="width:24px; height:24px; border-radius:50%; background:${c}; cursor:pointer;"></div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="tm-form-group">
+          <label>${t("instructorName")}</label>
+          <input class="tm-modal-input" name="instructorName" value="${esc(course.instructorName || "")}" placeholder="e.g. Dr. Turing">
+        </div>
+
+        <div class="tm-modal-footer">
+          <button type="button" class="tm-btn-secondary" id="course-cancel">${t("cancel")}</button>
+          <button class="tm-btn-primary" type="submit">${t("saveChanges")}</button>
+        </div>
+      </form>
+    </div>
+  `;
+
+  document.body.append(modal);
+  const close = () => modal.remove();
+  modal.onclick = (e) => { if (e.target === modal) close(); };
+  modal.querySelector(".tm-modal-close-btn").onclick = close;
+  modal.querySelector("#course-cancel").onclick = close;
+
+  modal.querySelectorAll("[data-color]").forEach(dot => {
+    dot.onclick = () => {
+      modal.querySelector("input[name='color']").value = dot.dataset.color;
+    };
+  });
+
+  const form = modal.querySelector("#course-form");
+  bindLiveValidation(form);
+
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    clearFormErrors(form);
+    const errorBox = modal.querySelector("#course-error");
+    errorBox.hidden = true;
+
+    const nameInput = form.querySelector("input[name='name']");
+    const codeInput = form.querySelector("input[name='code']");
+    let hasErr = false;
+    if (!nameInput.value.trim()) {
+      setFieldError(nameInput, t("requiredField"));
+      hasErr = true;
+    }
+    if (!codeInput.value.trim()) {
+      setFieldError(codeInput, t("requiredField"));
+      hasErr = true;
+    }
+    if (hasErr) return;
+
+    const values = Object.fromEntries(new FormData(form));
+    try {
+      await api(isEdit ? `/api/courses/${course.id}` : "/api/courses", {
+        method: isEdit ? "PUT" : "POST",
+        body: JSON.stringify(values)
+      });
+      close();
+      await loadData();
+    } catch (err) {
+      showFormError(form, err, errorBox);
+    }
+  };
+}
+
+// -------------------------------------------------------------
+// Schedule Modal
+// -------------------------------------------------------------
+function scheduleModal(item = {}) {
+  const isEdit = Boolean(item.id);
+  const modal = document.createElement("div");
+  modal.className = "tm-modal-backdrop";
+
+  modal.innerHTML = `
+    <div class="tm-modal-card" style="max-width:480px;">
+      <form id="schedule-form">
+        <div class="tm-modal-header">
+          <div>
+            <span class="tm-stat-meta">${isEdit ? (state.lang === "ar" ? "تعديل المحاضرة" : "UPDATE CLASS") : (state.lang === "ar" ? "إضافة محاضرة" : "NEW CLASS")}</span>
+            <h2>${isEdit ? t("editScheduleItem") : t("addScheduleItem")}</h2>
+          </div>
+          <button type="button" class="tm-modal-close-btn">×</button>
+        </div>
+
+        <div id="schedule-error" class="tm-alert error" hidden></div>
+
+        <div class="tm-form-group">
+          <label>${t("scheduleTitle")}</label>
+          <input class="tm-modal-input" name="title" required value="${esc(item.title || "")}" placeholder="e.g. Physics Lecture">
+        </div>
+
+        <div class="tm-form-group">
+          <label>${t("courses")}</label>
+          <select class="tm-modal-select" name="courseId">
+            <option value="">-- None --</option>
+            ${state.courses.map(c => `
+              <option value="${c.id}" ${item.courseId === c.id ? "selected" : ""}>
+                ${esc(c.code)} - ${esc(c.name)}
+              </option>
+            `).join("")}
+          </select>
+        </div>
+
+        <div class="tm-form-group">
+          <label>${t("dayOfWeek")}</label>
+          <select class="tm-modal-select" name="dayOfWeek">
+            ${daysOfWeekNames[uiLang()].map((day, idx) => `
+              <option value="${idx}" ${dayIndex(item.dayOfWeek) === idx ? "selected" : ""}>${day}</option>
+            `).join("")}
+          </select>
+        </div>
+
+        <div class="tm-modal-grid-2">
+          <div class="tm-form-group">
+            <label>${t("startTime")}</label>
+            <input class="tm-modal-input" name="startTime" type="time" required value="${esc(item.startTime || "09:00")}">
+          </div>
+          <div class="tm-form-group">
+            <label>${t("endTime")}</label>
+            <input class="tm-modal-input" name="endTime" type="time" required value="${esc(item.endTime || "11:00")}">
+          </div>
+        </div>
+
+        <div class="tm-form-group">
+          <label>${t("locationOrLink")}</label>
+          <input class="tm-modal-input" name="locationOrLink" value="${esc(item.locationOrLink || "")}" placeholder="e.g. Hall 302 or Zoom link">
+        </div>
+
+        <div class="tm-modal-footer">
+          <button type="button" class="tm-btn-secondary" id="schedule-cancel">${t("cancel")}</button>
+          <button class="tm-btn-primary" type="submit">${t("saveChanges")}</button>
+        </div>
+      </form>
+    </div>
+  `;
+
+  document.body.append(modal);
+  const close = () => modal.remove();
+  modal.onclick = (e) => { if (e.target === modal) close(); };
+  modal.querySelector(".tm-modal-close-btn").onclick = close;
+  modal.querySelector("#schedule-cancel").onclick = close;
+
+  const form = modal.querySelector("#schedule-form");
+  bindLiveValidation(form);
+
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    clearFormErrors(form);
+    const errorBox = modal.querySelector("#schedule-error");
+    errorBox.hidden = true;
+
+    const values = Object.fromEntries(new FormData(form));
+    const titleInput = form.querySelector("input[name='title']");
+    const startInput = form.querySelector("input[name='startTime']");
+    const endInput = form.querySelector("input[name='endTime']");
+    let hasErr = false;
+
+    if (!values.title?.trim()) {
+      setFieldError(titleInput, t("requiredField"));
+      hasErr = true;
+    }
+    if (!values.startTime) {
+      setFieldError(startInput, t("requiredField"));
+      hasErr = true;
+    }
+    if (!values.endTime) {
+      setFieldError(endInput, t("requiredField"));
+      hasErr = true;
+    }
+    if (values.startTime && values.endTime && values.startTime >= values.endTime) {
+      setFieldError(endInput, t("invalidTimeRange"));
+      hasErr = true;
+    }
+    if (hasErr) return;
+
+    const payload = {
+      title: values.title.trim(),
+      courseId: values.courseId || null,
+      dayOfWeek: Number(values.dayOfWeek),
+      startTime: values.startTime + (values.startTime.length === 5 ? ":00" : ""),
+      endTime: values.endTime + (values.endTime.length === 5 ? ":00" : ""),
+      locationOrLink: values.locationOrLink ? values.locationOrLink.trim() : null
+    };
+
+    try {
+      await api(isEdit ? `/api/schedule/${item.id}` : "/api/schedule", {
+        method: isEdit ? "PUT" : "POST",
+        body: JSON.stringify(payload)
+      });
+      close();
+      await loadData();
+    } catch (err) {
+      showFormError(form, err, errorBox);
+    }
+  };
+}
+
+// -------------------------------------------------------------
+// Weekly Goal Modal
+// -------------------------------------------------------------
+function goalModal() {
+  const current = state.dashboardData?.currentWeeklyGoal;
+  const modal = document.createElement("div");
+  modal.className = "tm-modal-backdrop";
+
+  modal.innerHTML = `
+    <div class="tm-modal-card" style="max-width:400px;">
+      <form id="goal-form">
+        <div class="tm-modal-header">
+          <div>
+            <span class="tm-stat-meta">${t("weeklyGoal")}</span>
+            <h2>${current ? t("editGoal") : t("setWeeklyGoal")}</h2>
+          </div>
+          <button type="button" class="tm-modal-close-btn">×</button>
+        </div>
+
+        <div id="goal-error" class="tm-alert error" hidden></div>
+
+        <div class="tm-form-group">
+          <label>${t("targetTasks")}</label>
+          <input class="tm-modal-input" name="targetTasksCount" type="number" min="1" max="100" required value="${current?.targetTasksCount || 10}">
+        </div>
+
+        <div class="tm-modal-footer">
+          <button type="button" class="tm-btn-secondary" id="goal-cancel">${t("cancel")}</button>
+          <button class="tm-btn-primary" type="submit">${t("saveGoal")}</button>
+        </div>
+      </form>
+    </div>
+  `;
+
+  document.body.append(modal);
+  const close = () => modal.remove();
+  modal.onclick = (e) => { if (e.target === modal) close(); };
+  modal.querySelector(".tm-modal-close-btn").onclick = close;
+  modal.querySelector("#goal-cancel").onclick = close;
+
+  const form = modal.querySelector("#goal-form");
+  bindLiveValidation(form);
+
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    clearFormErrors(form);
+    const errorBox = modal.querySelector("#goal-error");
+    errorBox.hidden = true;
+
+    const countInput = form.querySelector("input[name='targetTasksCount']");
+    const count = Number(countInput.value);
+    if (!count || count < 1 || count > 100) {
+      setFieldError(countInput, state.lang === "ar" ? "الرجاء إدخال رقم بين 1 و 100" : "Please enter a target between 1 and 100.");
+      return;
+    }
+
+    try {
+      await api("/api/goals/weekly", {
+        method: "POST",
+        body: JSON.stringify({ targetTasksCount: count })
+      });
+      close();
+      await loadData();
+    } catch (err) {
+      showFormError(form, err, errorBox);
+    }
+  };
+}
+
+// -------------------------------------------------------------
+// Helper Actions (Toggle, Delete, Profile, etc.)
+// -------------------------------------------------------------
+function openNewTaskModal(presetDate = "") {
+  const day = presetDate || (state.view === "calendar" ? dateKey(new Date(state.calendarDate)) : "");
+  if (day) taskModal({ title: "", startDate: day, dueDate: day });
+  else taskModal();
+}
+
+function handleShellAction(action, el) {
+  if (action === "logout") logout();
+  else if (action === "theme") {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    localStorage.setItem("taskmate.theme", state.theme);
+    appView();
+  } else if (action === "lang") {
+    state.lang = state.lang === "ar" ? "en" : "ar";
+    localStorage.setItem("taskmate.lang", state.lang);
+    appView();
+  } else if (action === "new-task") {
+    openNewTaskModal(el?.dataset.day || "");
+  } else if (action === "open-pomodoro") {
+    state.view = "pomodoro";
+    state.showRemindersMenu = false;
+    appView();
+  } else if (action === "pomo-toggle") {
+    togglePomodoro();
+  } else if (action === "pomo-reset") {
+    resetPomodoro();
+  } else if (action === "pomo-skip") {
+    finishPomodoroPhase(true);
+  }
+}
+
+function bindShellActions() {
+  if (window._tmShellActions) return;
+  window._tmShellActions = true;
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-action]");
+    if (!el || !root.contains(el)) return;
+    handleShellAction(el.dataset.action, el);
+  });
+}
+
+function bindTaskActions(scope) {
+  scope.querySelectorAll("[data-edit]").forEach(b => {
+    b.onclick = () => taskModal(state.tasks.find(t => String(t.id) === b.dataset.edit));
+  });
+  scope.querySelectorAll("[data-delete]").forEach(b => {
+    b.onclick = () => deleteTask(b.dataset.delete);
+  });
+  scope.querySelectorAll("[data-toggle]").forEach(b => {
+    b.onclick = () => toggleTask(b.dataset.toggle);
+  });
+  scope.querySelectorAll("[data-pomo]").forEach(b => {
+    b.onclick = () => {
+      state.pomodoro.selectedTaskId = b.dataset.pomo;
+      state.view = "pomodoro";
+      appView();
+    };
+  });
+  scope.querySelectorAll("[data-open-task]").forEach(b => {
+    b.onclick = () => {
+      state.showRemindersMenu = false;
+      const target = state.tasks.find(t => String(t.id) === b.dataset.openTask);
+      if (target) taskModal(target);
+    };
+  });
+}
+
+async function toggleTask(id) {
+  const task = state.tasks.find(t => String(t.id) === String(id));
+  if (!task) return;
+  const newStatus = task.status === "Completed" ? "ToDo" : "Completed";
+  await api(`/api/tasks/${task.id}`, {
+    method: "PUT",
+    body: JSON.stringify({ ...task, status: newStatus })
+  });
+  await loadData();
+}
+
+async function deleteTask(id) {
+  if (!confirm(t("deleteTaskConfirm"))) return;
+  await api(`/api/tasks/${id}`, { method: "DELETE" });
+  await loadData();
+}
+
+async function deleteCourse(id) {
+  if (!confirm(t("deleteCourseConfirm"))) return;
+  await api(`/api/courses/${id}`, { method: "DELETE" });
+  await loadData();
+}
+
+async function deleteSchedule(id) {
+  if (!confirm(t("deleteScheduleConfirm"))) return;
+  await api(`/api/schedule/${id}`, { method: "DELETE" });
+  await loadData();
+}
+
+function localMessage(id, message, type) {
+  const el = document.querySelector(id);
+  if (!el) return;
+  el.className = `tm-alert ${type}`;
+  el.textContent = message;
+  el.hidden = false;
+}
+
+async function updateProfile(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  clearFormErrors(form);
+  const msgEl = document.querySelector("#profile-message");
+  if (msgEl) msgEl.hidden = true;
+
+  const nameInput = form.querySelector("input[name='name']");
+  const emailInput = form.querySelector("input[name='email']");
+  let hasErr = false;
+  if (!nameInput.value.trim()) {
+    setFieldError(nameInput, t("requiredField"));
+    hasErr = true;
+  }
+  if (!emailInput.value.trim() || !emailInput.value.includes("@")) {
+    setFieldError(emailInput, t("invalidEmail"));
+    hasErr = true;
+  }
+  if (hasErr) return;
+
+  try {
+    const u = await api("/api/auth/me", {
+      method: "PUT",
+      body: JSON.stringify(Object.fromEntries(new FormData(form)))
+    });
+    state.user = u;
+    localMessage("#profile-message", t("profileUpdated"), "success");
+    const overviewName = document.querySelector(".tm-overview-name");
+    if (overviewName) overviewName.textContent = u.name;
+    const overviewEmail = document.querySelector(".tm-overview-email");
+    if (overviewEmail) overviewEmail.textContent = u.email;
+    const avatar = document.querySelector(".tm-avatar");
+    if (avatar && u.name) avatar.textContent = u.name[0].toUpperCase();
+  } catch (e) {
+    showFormError(form, e, msgEl);
+  }
+}
+
+async function changePassword(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  clearFormErrors(form);
+  const msgEl = document.querySelector("#password-message");
+  if (msgEl) msgEl.hidden = true;
+
+  const curPass = form.querySelector("input[name='currentPassword']");
+  const newPass = form.querySelector("input[name='newPassword']");
+  const confPass = form.querySelector("input[name='confirmPassword']");
+  let hasErr = false;
+
+  if (!curPass.value) {
+    setFieldError(curPass, t("requiredField"));
+    hasErr = true;
+  }
+  if (!newPass.value || newPass.value.length < 6) {
+    setFieldError(newPass, t("passwordMinLength"));
+    hasErr = true;
+  }
+  if (newPass.value !== confPass.value) {
+    setFieldError(confPass, state.lang === "ar" ? "كلمة المرور وتأكيدها غير متطابقين." : "New password and confirmation do not match.");
+    hasErr = true;
+  }
+  if (hasErr) return;
+
+  try {
+    await api("/api/auth/change-password", {
+      method: "POST",
+      body: JSON.stringify({ currentPassword: curPass.value, newPassword: newPass.value })
+    });
+    form.reset();
+    localMessage("#password-message", t("passwordUpdated"), "success");
+  } catch (e) {
+    showFormError(form, e, msgEl);
+  }
+}
+
+function getWeekStart(dateStr = today()) {
+  const [year, month, day] = dateStr.split("-").map(Number);
+  const local = new Date(year, month - 1, day);
+  local.setDate(local.getDate() - local.getDay());
+  return dateKey(local);
+}
+
+function getWeekEnd() {
+  const [year, month, day] = today().split("-").map(Number);
+  const local = new Date(year, month - 1, day);
+  local.setDate(local.getDate() + 7);
+  return dateKey(local);
+}
+
+function dateKey(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function addDaysKey(dateStr, days) {
+  const [year, month, day] = dateStr.split("-").map(Number);
+  const local = new Date(year, month - 1, day);
+  local.setDate(local.getDate() + days);
+  return dateKey(local);
+}
+
+function isCompletedThisWeek(task) {
+  if (task.status !== "Completed") return false;
+  const stamp = String(task.updatedAtUtc || "").slice(0, 10);
+  if (!stamp) return false;
+  const start = getWeekStart();
+  return stamp >= start && stamp < addDaysKey(start, 7);
+}
+
+function logout() {
+  clearToken();
+  state.user = null;
+  authView();
+}
+
+// Initial bootstrap
+updateThemeAndLang();
 loadData();

@@ -364,6 +364,7 @@ button {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .tm-main-header {
@@ -421,7 +422,10 @@ button {
 .tm-header-actions {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 12px;
+  min-width: 0;
 }
 
 .tm-search-box {
@@ -544,6 +548,8 @@ button {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  min-width: 0;
+  overflow-x: hidden;
 }
 
 /* ==========================================================================
@@ -982,14 +988,17 @@ button {
 }
 
 .tm-empty-state {
-  padding: 48px 24px;
+  padding: 40px 26px 44px;
   text-align: center;
   color: var(--tm-text-muted);
 }
 
-.tm-empty-state p {
+.tm-empty-state p,
+.tm-tasks-section .tm-empty-state p {
   font-size: 14px;
-  margin: 8px 0 0;
+  margin: 8px auto 0;
+  max-width: 36ch;
+  line-height: 1.5;
 }
 
 /* ==========================================================================
@@ -1315,6 +1324,8 @@ button {
 
 .tm-modal-card {
   width: min(540px, 100%);
+  max-height: min(92vh, 860px);
+  overflow-y: auto;
   background: #fff;
   border-radius: var(--tm-radius-xl);
   padding: 28px;
@@ -1724,6 +1735,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
 }
 
 .tm-cal-header {
@@ -1802,25 +1814,28 @@ button {
 
 .tm-cal-month-grid-header {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   background: var(--tm-bg-card-subtle);
   border-bottom: 1px solid var(--tm-border);
 }
 
 .tm-cal-weekday-col {
-  padding: 12px;
+  padding: 12px 4px;
   text-align: center;
   font-size: 12px;
   font-weight: 750;
   color: var(--tm-text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .tm-cal-month-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   grid-auto-rows: minmax(115px, 1fr);
+  width: 100%;
 }
 
 .tm-cal-day-cell {
@@ -1966,8 +1981,9 @@ button {
 
 .tm-cal-week-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   min-height: 480px;
+  width: 100%;
 }
 
 .tm-cal-week-col {

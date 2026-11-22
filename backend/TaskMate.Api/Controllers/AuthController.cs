@@ -14,12 +14,13 @@ public sealed class AuthController(IAuthService authService) : ControllerBase
     [HttpPost("register")]
     [AllowAnonymous]
     [EnableRateLimiting("auth")]
-    [ProducesResponseType<AuthResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<RegistrationPendingResponse>(StatusCodes.Status202Accepted)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
-    public async Task<ActionResult<AuthResponse>> Register(RegisterRequest request, CancellationToken cancellationToken)
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status503ServiceUnavailable)]
+    public async Task<ActionResult<RegistrationPendingResponse>> Register(RegisterRequest request, CancellationToken cancellationToken)
     {
         var result = await authService.RegisterAsync(request, cancellationToken);
-        if (result is null)
+        if (result.FailureReason == RegistrationFailureReason.EmailTaken)
         {
             return Conflict(new ProblemDetails
             {
@@ -27,7 +28,37 @@ public sealed class AuthController(IAuthService authService) : ControllerBase
                 Status = StatusCodes.Status409Conflict
             });
         }
-        return Ok(result);
+        if (result.FailureReason == RegistrationFailureReason.EmailDeliveryFailed)
+        {
+            return Problem(title: "We could not send the verification email. Please try again later.", statusCode: StatusCodes.Status503ServiceUnavailable);
+        }
+        return Accepted(new RegistrationPendingResponse("We sent a 6-digit verification code to your email address.", request.Email.Trim()));
+    }
+
+    [HttpPost("verify-email")]
+    [AllowAnonymous]
+    [EnableRateLimiting("auth")]
+    [ProducesResponseType<AuthResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<AuthResponse>> VerifyEmail(VerifyEmailRequest request, CancellationToken cancellationToken)
+    {
+        var result = await authService.VerifyEmailAsync(request, cancellationToken);
+        return result is null
+            ? BadRequest(new ProblemDetails { Title = "This verification code is invalid or has expired.", Status = StatusCodes.Status400BadRequest })
+            : Ok(result);
+    }
+
+    [HttpPost("resend-verification")]
+    [AllowAnonymous]
+    [EnableRateLimiting("auth")]
+    [ProducesResponseType<RegistrationPendingResponse>(StatusCodes.Status202Accepted)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<RegistrationPendingResponse>> ResendVerification(ResendVerificationRequest request, CancellationToken cancellationToken)
+    {
+        var sent = await authService.ResendVerificationCodeAsync(request, cancellationToken);
+        return sent
+            ? Accepted(new RegistrationPendingResponse("We sent a new 6-digit verification code to your email address.", request.Email.Trim()))
+            : BadRequest(new ProblemDetails { Title = "We could not send a new verification code. Please register again.", Status = StatusCodes.Status400BadRequest });
     }
 
     [HttpPost("login")]

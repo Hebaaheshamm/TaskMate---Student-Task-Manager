@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.IdentityModel.Tokens;
 using System.Threading.RateLimiting;
 using TaskMate.Api.Data;
@@ -48,13 +49,30 @@ builder.Services.AddDataProtection()
 builder.Services.AddDbContext<TaskMateDbContext>(options =>
 {
     options.UseSqlite(connectionString);
-    options.ConfigureWarnings(w => w.Ignore(Microsoft.EntityFrameworkCore.Diagnostics.RelationalEventId.PendingModelChangesWarning));
+    options.ConfigureWarnings(w => w.Ignore(RelationalEventId.PendingModelChangesWarning));
 });
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IPendingRegistrationRepository, PendingRegistrationRepository>();
 builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+builder.Services.AddScoped<ICourseRepository, CourseRepository>();
+builder.Services.AddScoped<IWeeklyScheduleRepository, WeeklyScheduleRepository>();
+builder.Services.AddScoped<IWeeklyGoalRepository, WeeklyGoalRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ITaskService, TaskService>();
 builder.Services.AddSingleton<IPasswordHasher, PasswordHasher>();
+builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection(EmailOptions.SectionName));
+
+// Use real SMTP sender when configured; otherwise use dev sender that logs codes to console
+var emailConfig = builder.Configuration.GetSection(EmailOptions.SectionName).Get<EmailOptions>();
+if (!string.IsNullOrWhiteSpace(emailConfig?.Host) && !string.IsNullOrWhiteSpace(emailConfig?.FromAddress))
+{
+    builder.Services.AddSingleton<IEmailSender, SmtpEmailSender>();
+}
+else
+{
+    builder.Services.AddSingleton<IEmailSender, DevelopmentEmailSender>();
+}
+
 builder.Services.AddSingleton<ITokenService>(new JwtTokenService(jwt));
 builder.Services.AddSingleton(TimeProvider.System);
 
@@ -134,15 +152,52 @@ app.MapGet("/api/health", () => Results.Ok(new { status = "ok", service = "TaskM
 using (var scope = app.Services.CreateScope())
 {
     var database = scope.ServiceProvider.GetRequiredService<TaskMateDbContext>();
-    await database.Database.MigrateAsync();
     try
     {
-        await database.Database.ExecuteSqlRawAsync("ALTER TABLE Tasks ADD COLUMN StartDate TEXT;");
+        await database.Database.ExecuteSqlRawAsync("DROP TABLE IF EXISTS __EFMigrationsLock;");
     }
     catch
     {
-        // Column already exists
+        // ignored if database is not created yet
     }
+    await database.Database.MigrateAsync();
+
+    // Ensure physical SQLite schema integrity for columns added in migrations
+    try
+    {
+        var conn = database.Database.GetDbConnection();
+        if (conn.State != System.Data.ConnectionState.Open)
+        {
+            await conn.OpenAsync();
+        }
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = "PRAGMA table_info(Tasks);";
+        var hasCourseId = false;
+        var hasDueTime = false;
+        using (var reader = await cmd.ExecuteReaderAsync())
+        {
+            while (await reader.ReadAsync())
+            {
+                var col = reader.GetString(1);
+                if (col.Equals("CourseId", StringComparison.OrdinalIgnoreCase)) hasCourseId = true;
+                if (col.Equals("DueTime", StringComparison.OrdinalIgnoreCase)) hasDueTime = true;
+            }
+        }
+
+        if (!hasCourseId)
+        {
+            await database.Database.ExecuteSqlRawAsync(@"
+                ALTER TABLE Tasks ADD COLUMN CourseId TEXT NULL REFERENCES Courses(Id) ON DELETE SET NULL;
+            ");
+        }
+        if (!hasDueTime)
+        {
+            await database.Database.ExecuteSqlRawAsync(@"
+                ALTER TABLE Tasks ADD COLUMN DueTime TEXT NULL;
+            ");
+        }
+    }
+    catch { /* Ignore if table not yet initialized */ }
 }
 
 await app.RunAsync();

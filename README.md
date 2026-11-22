@@ -2,16 +2,16 @@
 
 TaskMate is a full-stack task manager for students. Register an account, organize assignments, exams, projects, and personal tasks, and keep an eye on what is due soon or overdue.
 
-It uses an ASP.NET Core 10 Web API, EF Core 10, SQLite, JWT bearer authentication, and a React + Vite frontend.
+It uses an ASP.NET Core 10 Web API, EF Core 10, SQLite, JWT bearer authentication, and a vanilla JavaScript frontend bundled with Vite.
 
 ## Features
 
-- Email and password registration and login. Passwords are salted PBKDF2-HMAC-SHA256 hashes.
+- Six-digit email verification before account creation, password registration, and login. Passwords are salted PBKDF2-HMAC-SHA256 hashes.
 - JWT-protected, user-scoped task endpoints.
 - Create, view, edit, complete, and delete tasks with due dates, priority, status, category, and notes.
 - Dashboard totals for all tasks, completed tasks, deadlines due within seven days, overdue tasks, and completion percentage.
 - Server-side title search, status/category/priority filters, upcoming date filters, and pagination.
-- Responsive React dashboard with task search, status filters, and mobile navigation.
+- Responsive JavaScript dashboard with task search, status filters, and mobile navigation.
 - EF Core migrations applied at startup, migration sources, and a generated SQL setup script.
 - Per-IP registration/login rate limiting, security headers, production JWT secret checks, and optional trusted proxy support.
 - Docker image and Compose setup with persistent SQLite storage.
@@ -19,10 +19,10 @@ It uses an ASP.NET Core 10 Web API, EF Core 10, SQLite, JWT bearer authenticatio
 ## Requirements
 
 - .NET SDK 10.0 or later.
-- Node.js 24 or later for the React frontend.
+- Node.js 24 or later for the Vite frontend.
 - Docker Engine with Docker Compose v2 for container deployment.
 
-The frontend is managed with npm and uses React, React DOM, and Vite.
+The frontend is managed with npm and uses vanilla JavaScript and Vite.
 
 ## Run locally
 
@@ -33,7 +33,7 @@ dotnet restore backend/TaskMate.Api/TaskMate.Api.csproj
 dotnet run --project backend/TaskMate.Api/TaskMate.Api.csproj
 ```
 
-Then start the React development server:
+Then start the frontend development server:
 
 ```powershell
 npm install --prefix Frontend
@@ -42,7 +42,7 @@ npm run dev --prefix Frontend
 
 Open **http://localhost:5173**. The Vite server forwards `/api` requests to the API at `http://localhost:5217`. The database is created at `backend/TaskMate.Api/App_Data/taskmate.db` on first startup.
 
-To serve the compiled React application from ASP.NET Core, run `npm run build --prefix Frontend` and then open the API URL.
+To serve the compiled frontend from ASP.NET Core, run `npm run build --prefix Frontend` and then open the API URL.
 
 The development JWT signing key in `appsettings.json` is for local use only. Production startup refuses to use it. Set a unique key of at least 32 bytes before starting in Production:
 
@@ -88,7 +88,9 @@ All JSON properties use camel case. Task statuses are `ToDo`, `InProgress`, and 
 | Method | Route | Auth | Purpose |
 |---|---|---|---|
 | `GET` | `/api/health` | No | Liveness response |
-| `POST` | `/api/auth/register` | No | Create an account and return a bearer token |
+| `POST` | `/api/auth/register` | No | Send a six-digit email-verification code; account is not created yet |
+| `POST` | `/api/auth/verify-email` | No | Verify the code, create the account, and return a bearer token |
+| `POST` | `/api/auth/resend-verification` | No | Send a fresh six-digit verification code |
 | `POST` | `/api/auth/login` | No | Sign in and return a bearer token |
 | `GET` | `/api/auth/me` | Yes | Return the signed-in profile |
 | `GET` | `/api/dashboard?today=2026-10-22` | Yes | Summary counts using the supplied local date |
@@ -130,7 +132,7 @@ Example task create/update body:
 }
 ```
 
-Send the returned token in `Authorization: Bearer <token>` for protected routes. Validation errors use ASP.NET Core Problem Details responses. A task ID that is missing or belongs to another user returns `404`.
+After registration, the user enters the six-digit code sent to their email on the verification page. The frontend submits it to `/api/auth/verify-email`, then stores the returned bearer token. Send this token in `Authorization: Bearer <token>` for protected routes. Validation errors use ASP.NET Core Problem Details responses. A task ID that is missing or belongs to another user returns `404`.
 
 ## Configuration
 
@@ -141,10 +143,28 @@ Send the returned token in `Authorization: Bearer <token>` for protected routes.
 | `Authentication__Jwt__Issuer` | `TaskMate` | Token issuer |
 | `Authentication__Jwt__Audience` | `TaskMate.Web` | Token audience |
 | `Authentication__Jwt__AccessTokenMinutes` | `720` | Must be between 5 and 1440 minutes |
+| `Email__Host` | Unset | SMTP host, e.g. `smtp.gmail.com` |
+| `Email__Port` | `587` | SMTP port |
+| `Email__Username` / `Email__Password` | Unset | SMTP login; use an app password, never your normal Gmail password |
+| `Email__FromAddress` | Unset | Sender email address |
 | `ForwardedHeaders__KnownProxies__0` | Unset | Optional trusted proxy IP for client IP and HTTPS scheme |
 | `AllowedHosts` | `*` | Set this to your production host names |
 
 The frontend keeps the bearer token in `sessionStorage` for the current browser tab. Tokens expire; users sign in again after expiry. Use HTTPS in production. Behind a reverse proxy, add its IP under `ForwardedHeaders:KnownProxies` and have it set `X-Forwarded-For` and `X-Forwarded-Proto`. Do not trust forwarded headers from untrusted clients.
+
+## Email verification setup
+
+Registration requires an SMTP account. Configure it through environment variables so passwords never enter source control. For example, with a Gmail app password:
+
+```powershell
+$env:Email__Host = "smtp.gmail.com"
+$env:Email__Port = "587"
+$env:Email__Username = "your-address@gmail.com"
+$env:Email__Password = "your-gmail-app-password"
+$env:Email__FromAddress = "your-address@gmail.com"
+```
+
+Verification codes expire after 30 minutes and are single-use.
 
 ## Docker deployment
 
@@ -171,7 +191,7 @@ TaskMate/
 │   ├── Services/             # Authentication, hashing, JWT, task logic
 │   ├── appsettings.json
 │   └── TaskMate.Api.csproj
-├── Frontend/                 # React + Vite browser UI
+├── Frontend/                 # Vanilla JavaScript + Vite browser UI
 ├── database/schema.sql       # SQL generated from the initial migration
 ├── scripts/                  # Local run helpers
 ├── Dockerfile
