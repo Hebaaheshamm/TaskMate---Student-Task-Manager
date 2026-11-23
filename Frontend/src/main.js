@@ -77,10 +77,24 @@ const i18n = {
     overallAverage: "Average Grade",
     gradedCount: "Graded Items",
     reminder: "Reminder",
-    reminder1Day: "1 Day Before",
+    reminder15Min: "15 Minutes Before",
+    reminder30Min: "30 Minutes Before",
+    reminder1Hour: "1 Hour Before",
     reminder2Hours: "2 Hours Before",
+    reminder1Day: "1 Day Before",
+    reminder2Days: "2 Days Before",
     reminderCustom: "Custom Date & Time",
     noReminder: "No Reminder",
+    noCourseOption: "None (General Task)",
+    newTaskSubtitle: "Add an assignment, exam, or study item to your semester schedule.",
+    editTaskSubtitle: "Update details, deadlines, status, or breakdown subtasks.",
+    dueTimeOptional: "Due Time (Optional)",
+    startDateOptional: "Start Date (Optional)",
+    taskTitlePlaceholder: "e.g. Complete Chemistry Lab Report",
+    taskDescPlaceholder: "Add instructions, lecture references, or notes...",
+    attachmentUrlPlaceholder: "https://drive.google.com/... or OneDrive link",
+    deadlineSection: "Deadline & Schedule",
+    subtasksChecklist: "Checklist / Steps",
     remindersList: "Upcoming & Due Reminders",
     noReminders: "No active reminders right now.",
     dueNow: "DUE NOW",
@@ -174,7 +188,30 @@ const i18n = {
     invalidDateRange: "Start date cannot be after due date.",
     invalidTimeRange: "Start time must be before end time.",
     invalidUrl: "Attachment link must start with http:// or https://",
-    sessionLogged: "Pomodoro session recorded successfully!"
+    sessionLogged: "Pomodoro session recorded successfully!",
+    studentStatus: "Active Student",
+    enrolledCoursesCount: "Courses Enrolled",
+    weeklyLecturesCount: "Weekly Classes",
+    academicGpa: "Grade Average",
+    noGradesYet: "No grades recorded yet",
+    gradedItemsCount: "graded items",
+    studyFocusRounds: "Focus Sessions",
+    pomoPreferencesTitle: "Study Timer Preferences",
+    pomoPreferencesDesc: "Customize your focus sessions and break intervals.",
+    workDurationLabel: "Focus Duration",
+    shortBreakLabel: "Short Break",
+    longBreakLabel: "Long Break",
+    minutesAbbr: "min",
+    appearanceAndLanguage: "Appearance & Language",
+    activeCoursesTitle: "Enrolled Semester Courses",
+    activeCoursesDesc: "Your registered courses for this academic term.",
+    savedSuccessfully: "Settings saved successfully!",
+    studyTimeLogged: "focus minutes logged",
+    semesterProgress: "Semester Progress",
+    personalInfoTitle: "Personal Information",
+    personalInfoDesc: "Update your name and primary email address.",
+    securityTitle: "Account Security",
+    securityDesc: "Manage and update your account password."
   },
   ar: {
     appName: "تاسك ميت",
@@ -250,10 +287,24 @@ const i18n = {
     overallAverage: "متوسط الدرجات",
     gradedCount: "المهام المقيمة",
     reminder: "التذكير",
-    reminder1Day: "قبل بيوم",
+    reminder15Min: "قبل بـ 15 دقيقة",
+    reminder30Min: "قبل بنصف ساعة",
+    reminder1Hour: "قبل بساعة",
     reminder2Hours: "قبل بساعتين",
+    reminder1Day: "قبل بيوم",
+    reminder2Days: "قبل بيومين",
     reminderCustom: "وقت وتاريخ مخصص",
     noReminder: "بدون تذكير",
+    noCourseOption: "بدون مادة (مهمة عامة)",
+    newTaskSubtitle: "أضف واجباً، امتحاناً، أو مهمة دراسية إلى جدولك الأكاديمي.",
+    editTaskSubtitle: "تحديث تفاصيل المهمة، الموعد، الحالة، أو المهام الفرعية.",
+    dueTimeOptional: "وقت التسليم (اختياري)",
+    startDateOptional: "تاريخ البدء (اختياري)",
+    taskTitlePlaceholder: "مثال: تسليم تقرير معمل الكيمياء",
+    taskDescPlaceholder: "أضف تعليمات التسليم، صفحات المرجع، أو ملاحظاتك...",
+    attachmentUrlPlaceholder: "https://drive.google.com/... أو رابط OneDrive",
+    deadlineSection: "الموعد والجدول",
+    subtasksChecklist: "قائمة الخطوات الفرعية",
     remindersList: "التنبيهات والتذكيرات",
     noReminders: "لا توجد تذكيرات مستحقة حالياً.",
     dueNow: "مستحق الآن",
@@ -347,7 +398,30 @@ const i18n = {
     invalidDateRange: "تاريخ البدء لا يمكن أن يكون بعد تاريخ التسليم.",
     invalidTimeRange: "وقت البداية يجب أن يكون قبل وقت النهاية.",
     invalidUrl: "رابط المرفق يجب أن يبدأ بـ http:// أو https://",
-    sessionLogged: "تم تسجيل جلسة المذاكرة بنجاح!"
+    sessionLogged: "تم تسجيل جلسة المذاكرة بنجاح!",
+    studentStatus: "طالب أكاديمي نشط",
+    enrolledCoursesCount: "مواد مسجلة",
+    weeklyLecturesCount: "محاضرات أسبوعية",
+    academicGpa: "متوسط الدرجات",
+    noGradesYet: "لا توجد درجات مرصودة بعد",
+    gradedItemsCount: "مهام مقيمة",
+    studyFocusRounds: "جلسات التركيز والمذاكرة",
+    pomoPreferencesTitle: "تفضيلات مؤقت المذاكرة (بومودورو)",
+    pomoPreferencesDesc: "خصّص مدة جلسات التركيز وفترات الاستراحة بما يناسب جدولك.",
+    workDurationLabel: "مدة جلسة التركيز",
+    shortBreakLabel: "الاستراحة القصيرة",
+    longBreakLabel: "الاستراحة الطويلة",
+    minutesAbbr: "دقيقة",
+    appearanceAndLanguage: "المظهر واللغة",
+    activeCoursesTitle: "المواد الدراسية المسجلة",
+    activeCoursesDesc: "مقرراتك الدراسية النشطة في هذا الفصل الدراسي.",
+    savedSuccessfully: "تم حفظ الإعدادات بنجاح!",
+    studyTimeLogged: "دقيقة مذاكرة مسجلة",
+    semesterProgress: "إنجاز مهام الفصل",
+    personalInfoTitle: "المعلومات الشخصية",
+    personalInfoDesc: "تحديث اسمك وبريدك الإلكتروني الأساسي.",
+    securityTitle: "أمان الحساب وكلمة المرور",
+    securityDesc: "تغيير وتحديث كلمة المرور الخاصة بحسابك."
   }
 };
 
@@ -929,14 +1003,6 @@ function appView() {
             </button>
           </div>
         </header>
-
-        <div class="tm-subtabs-bar">
-          ${["dashboard", "tasks", "courses", "calendar", "schedule", "pomodoro", "settings"].map(key => `
-            <button class="tm-subtab-btn ${state.view === key ? "active" : ""}" data-view="${key}">
-              ${t(key)}
-            </button>
-          `).join("")}
-        </div>
 
         <div class="tm-page-content" id="page-content"></div>
       </main>
@@ -1632,11 +1698,14 @@ function renderMonthCalendar(cursor) {
                     ${icon("building")} ${esc(s.title)}
                   </div>
                 `).join("")}
-                ${list.slice(0, 3).map(taskItem => `
-                  <button type="button" class="tm-cal-task-pill priority-${priorityClass(taskItem.priority)}" data-edit="${taskItem.id}" style="${taskItem.courseColor ? `border-inline-start: 3px solid ${esc(taskItem.courseColor)};` : ""}">
-                    ${taskItem.dueTime ? `${icon("pomodoro")} ${formatTime(taskItem.dueTime)} ` : ""}${esc(taskItem.title)}
-                  </button>
-                `).join("")}
+                ${list.slice(0, 3).map(taskItem => {
+                  const isDone = taskItem.status === "Completed";
+                  return `
+                    <button type="button" class="tm-cal-task-pill priority-${priorityClass(taskItem.priority)} ${isDone ? "completed" : ""}" data-edit="${taskItem.id}" style="${taskItem.courseColor && !isDone ? `border-inline-start: 3px solid ${esc(taskItem.courseColor)};` : ""}" title="${esc(taskItem.title)} ${isDone ? `(${state.lang === 'ar' ? 'مكتملة' : 'Completed'})` : ''}">
+                      ${isDone ? `<span class="tm-cal-check-badge">✓</span>` : ""}${taskItem.dueTime ? `<span style="font-size:0.7em; opacity:0.8; margin-inline-end:2px;">${formatTime(taskItem.dueTime)}</span> ` : ""}<span class="tm-cal-pill-title">${esc(taskItem.title)}</span>
+                    </button>
+                  `;
+                }).join("")}
                 ${list.length > 3 ? `<button type="button" class="tm-cal-more-pill" data-jump-day="${date}" style="cursor:pointer; border:none; background:none; font:inherit; text-align:start;">+${list.length - 3} more</button>` : ""}
               </div>
             </div>
@@ -1682,11 +1751,14 @@ function renderWeekCalendar(cursor) {
                     ${icon("building")} <b>${esc(s.title)}</b><br><small>${esc(s.startTime)} - ${esc(s.endTime)}</small>
                   </div>
                 `).join("")}
-                ${list.map(taskItem => `
-                  <button type="button" class="tm-cal-task-pill priority-${priorityClass(taskItem.priority)}" data-edit="${taskItem.id}" style="width:100%; text-align:start; ${taskItem.courseColor ? `border-inline-start: 3px solid ${esc(taskItem.courseColor)};` : ""}">
-                    ${taskItem.dueTime ? `${icon("pomodoro")} ${formatTime(taskItem.dueTime)} ` : ""}${esc(taskItem.title)}
-                  </button>
-                `).join("")}
+                ${list.map(taskItem => {
+                  const isDone = taskItem.status === "Completed";
+                  return `
+                    <button type="button" class="tm-cal-task-pill priority-${priorityClass(taskItem.priority)} ${isDone ? "completed" : ""}" data-edit="${taskItem.id}" style="width:100%; text-align:start; ${taskItem.courseColor && !isDone ? `border-inline-start: 3px solid ${esc(taskItem.courseColor)};` : ""}" title="${esc(taskItem.title)} ${isDone ? `(${state.lang === 'ar' ? 'مكتملة' : 'Completed'})` : ''}">
+                      ${isDone ? `<span class="tm-cal-check-badge">✓</span>` : ""}${taskItem.dueTime ? `<span style="font-size:0.75em; opacity:0.8; margin-inline-end:3px;">${formatTime(taskItem.dueTime)}</span> ` : ""}<span class="tm-cal-pill-title">${esc(taskItem.title)}</span>
+                    </button>
+                  `;
+                }).join("")}
               </div>
             </div>
           `;
@@ -2289,50 +2361,36 @@ async function logCurrentPomodoro(notify = true) {
 // -------------------------------------------------------------
 function settingsView(page) {
   const u = state.user;
-  const complete = state.tasks.filter(t => t.status === "Completed").length;
-  const rate = state.tasks.length ? Math.round((complete / state.tasks.length) * 100) : 0;
 
   page.innerHTML = `
-    <div class="tm-profile-page">
-      <section class="tm-card tm-overview-card">
-        <div class="tm-overview-content">
-          <div class="tm-avatar">${esc((u.name || "U")[0].toUpperCase())}</div>
-          <div class="tm-overview-details">
-            <h1 class="tm-overview-name">${esc(u.name)}</h1>
-            <p class="tm-overview-email">${esc(u.email)}</p>
+    <div class="tm-profile-page" style="max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px;">
+      <!-- 1. Profile Header -->
+      <section class="tm-profile-hero">
+        <div class="tm-profile-user-left">
+          <div class="tm-profile-avatar-lg">
+            ${esc((u.name || "U")[0].toUpperCase())}
           </div>
+          <div>
+            <h1 class="tm-profile-name">${esc(u.name)}</h1>
+            <p class="tm-profile-email">${icon("profile")} <span>${esc(u.email)}</span></p>
+          </div>
+        </div>
+
+        <div>
+          <button type="button" class="tm-btn-secondary" data-action="logout" style="display:inline-flex; align-items:center; gap:6px;">
+            ${icon("logout")} <span>${t("signOut")}</span>
+          </button>
         </div>
       </section>
 
-      <div class="tm-stats-grid">
-        <div class="tm-card tm-stat-card"><span class="tm-stat-label">${t("totalTasks")}</span><strong class="tm-stat-value">${state.tasks.length}</strong></div>
-        <div class="tm-card tm-stat-card"><span class="tm-stat-label">${t("completedTasks")}</span><strong class="tm-stat-value">${complete}</strong></div>
-        <div class="tm-card tm-stat-card"><span class="tm-stat-label">${t("overallCompletion")}</span><strong class="tm-stat-value">${rate}%</strong></div>
-      </div>
-
-      <div class="tm-forms-grid">
-        <!-- Preferences (Language & Theme) -->
-        <section class="tm-card tm-settings-card">
-          <h2>${t("settings")}</h2>
-          <div class="tm-form-group">
-            <label>${t("language")}</label>
-            <select id="setting-lang" class="tm-select" style="width:100%;">
-              <option value="en" ${state.lang === "en" ? "selected" : ""}>${t("english")}</option>
-              <option value="ar" ${state.lang === "ar" ? "selected" : ""}>${t("arabic")}</option>
-            </select>
+      <!-- 2. Account Information & Password Security Grid -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+        <!-- Personal Info -->
+        <section class="tm-profile-card">
+          <div class="tm-profile-card-header">
+            <h2 class="tm-profile-card-title">${t("personalInfoTitle")}</h2>
+            <p class="tm-profile-card-desc">${t("personalInfoDesc")}</p>
           </div>
-          <div class="tm-form-group">
-            <label>${t("theme")}</label>
-            <select id="setting-theme" class="tm-select" style="width:100%;">
-              <option value="light" ${state.theme === "light" ? "selected" : ""}>${t("lightMode")}</option>
-              <option value="dark" ${state.theme === "dark" ? "selected" : ""}>${t("darkMode")}</option>
-            </select>
-          </div>
-        </section>
-
-        <!-- Profile Update -->
-        <section class="tm-card tm-settings-card">
-          <h2>${t("accountSettings")}</h2>
           <div id="profile-message" hidden></div>
           <form id="profile-form" class="tm-form">
             <div class="tm-form-group">
@@ -2343,13 +2401,16 @@ function settingsView(page) {
               <label>${t("email")}</label>
               <input name="email" type="email" required value="${esc(u.email)}">
             </div>
-            <button class="tm-btn-primary">${t("saveChanges")}</button>
+            <button class="tm-btn-primary" type="submit" style="align-self: flex-start; margin-top: 6px;">${t("saveChanges")}</button>
           </form>
         </section>
 
-        <!-- Password Change -->
-        <section class="tm-card tm-settings-card">
-          <h2>${t("changePassword")}</h2>
+        <!-- Security & Password -->
+        <section class="tm-profile-card">
+          <div class="tm-profile-card-header">
+            <h2 class="tm-profile-card-title">${t("securityTitle")}</h2>
+            <p class="tm-profile-card-desc">${t("securityDesc")}</p>
+          </div>
           <div id="password-message" hidden></div>
           <form id="password-form" class="tm-form">
             <div class="tm-form-group">
@@ -2364,24 +2425,62 @@ function settingsView(page) {
               <label>${t("confirmNewPassword")}</label>
               <input name="confirmPassword" type="password" minlength="6" required>
             </div>
-            <button class="tm-btn-primary">${t("updatePassword")}</button>
+            <button class="tm-btn-primary" type="submit" style="align-self: flex-start; margin-top: 6px;">${t("updatePassword")}</button>
           </form>
         </section>
       </div>
+
+      <!-- 3. Preferences (Theme & Language) -->
+      <section class="tm-profile-card">
+        <div class="tm-profile-card-header">
+          <h2 class="tm-profile-card-title">${t("appearanceAndLanguage")}</h2>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;">
+          <div class="tm-form-group">
+            <label>${t("theme")}</label>
+            <div class="tm-choice-grid">
+              <button type="button" class="tm-choice-card ${state.theme === 'light' ? 'active' : ''}" data-theme-choice="light">
+                ${icon("sun")} <span>${t("lightMode")}</span>
+              </button>
+              <button type="button" class="tm-choice-card ${state.theme === 'dark' ? 'active' : ''}" data-theme-choice="dark">
+                ${icon("moon")} <span>${t("darkMode")}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="tm-form-group">
+            <label>${t("language")}</label>
+            <div class="tm-choice-grid">
+              <button type="button" class="tm-choice-card ${state.lang === 'ar' ? 'active' : ''}" data-lang-choice="ar">
+                <span>العربية</span>
+              </button>
+              <button type="button" class="tm-choice-card ${state.lang === 'en' ? 'active' : ''}" data-lang-choice="en">
+                <span>English</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   `;
 
-  page.querySelector("#setting-lang").onchange = (e) => {
-    state.lang = e.target.value;
-    localStorage.setItem("taskmate.lang", state.lang);
-    appView();
-  };
+  // Bind Events in settingsView
+  page.querySelectorAll("[data-theme-choice]").forEach(btn => {
+    btn.onclick = () => {
+      state.theme = btn.dataset.themeChoice;
+      localStorage.setItem("taskmate.theme", state.theme);
+      appView();
+    };
+  });
 
-  page.querySelector("#setting-theme").onchange = (e) => {
-    state.theme = e.target.value;
-    localStorage.setItem("taskmate.theme", state.theme);
-    appView();
-  };
+  page.querySelectorAll("[data-lang-choice]").forEach(btn => {
+    btn.onclick = () => {
+      state.lang = btn.dataset.langChoice;
+      localStorage.setItem("taskmate.lang", state.lang);
+      appView();
+    };
+  });
 
   const profileForm = page.querySelector("#profile-form");
   const passwordForm = page.querySelector("#password-form");
@@ -2404,15 +2503,23 @@ function taskModal(task = {}) {
   modal.className = "tm-modal-backdrop";
   const draftSubtasks = [];
 
+  const currentPriority = task.priority || "Medium";
+  const currentStatus = task.status || "ToDo";
+  const currentCategory = task.category || "Assignment";
+
   modal.innerHTML = `
     <div class="tm-modal-card" style="max-width:580px;">
       <form id="task-modal-form">
         <div class="tm-modal-header">
           <div>
-            <span class="tm-stat-meta">${isEdit ? "UPDATE TASK" : "NEW TASK"}</span>
             <h2>${isEdit ? t("editTask") : t("addTask")}</h2>
+            <div class="tm-modal-subtitle">
+              ${isEdit 
+                ? (state.lang === "ar" ? "تعديل تفاصيل ومواعيد المهمة" : "Update task details, schedule, or subtasks.") 
+                : (state.lang === "ar" ? "إضافة واجب أو مهمة دراسية جديدة" : "Add an assignment, exam, or study item.")}
+            </div>
           </div>
-          <button type="button" class="tm-modal-close-btn">×</button>
+          <button type="button" class="tm-modal-close-btn" title="${t("cancel")}">✕</button>
         </div>
 
         <div id="task-error" class="tm-alert error" hidden></div>
@@ -2420,114 +2527,145 @@ function taskModal(task = {}) {
         <!-- Title -->
         <div class="tm-form-group">
           <label>${t("taskTitle")} *</label>
-          <input class="tm-modal-input" name="title" required value="${esc(task.title || "")}" placeholder="e.g. Complete Chemistry Lab Report">
+          <input class="tm-modal-input" name="title" required value="${esc(task.title || "")}" placeholder="${state.lang === 'ar' ? 'مثال: حل شيت الرياضيات رقم 3' : 'e.g. Complete Chemistry Lab Report'}" autofocus>
         </div>
 
-        <!-- Course Selector -->
-        <div class="tm-form-group">
-          <label>${t("courses")}</label>
-          <select class="tm-modal-select" name="courseId" id="task-course-select">
-            <option value="">-- ${t("allCourses")} --</option>
-            ${state.courses.map(c => `
-              <option value="${c.id}" ${task.courseId === c.id ? "selected" : ""}>
-                ${esc(c.code)} - ${esc(c.name)}
-              </option>
-            `).join("")}
-          </select>
-          <div id="task-course-sched-hint" style="margin-top:6px; display:none;"></div>
-        </div>
-
-        <!-- Description -->
-        <div class="tm-form-group">
-          <label>${t("notes")}</label>
-          <textarea class="tm-modal-textarea" name="description" placeholder="Add instructions, lecture references, or notes...">${esc(task.description || "")}</textarea>
-        </div>
-
-        <!-- Dates & Times -->
+        <!-- Course & Category -->
         <div class="tm-modal-grid-2">
           <div class="tm-form-group">
-            <label>${t("startDate")}</label>
-            <input class="tm-modal-input" name="startDate" type="date" value="${esc(task.startDate || "")}">
+            <label>${t("courses")}</label>
+            <select class="tm-modal-select" name="courseId" id="task-course-select">
+              <option value="">-- ${t("noCourseOption")} --</option>
+              ${state.courses.map(c => `
+                <option value="${c.id}" ${task.courseId === c.id ? "selected" : ""}>
+                  ${esc(c.code)} - ${esc(c.name)}
+                </option>
+              `).join("")}
+            </select>
+            <div id="task-course-sched-hint" style="margin-top:6px; display:none;"></div>
           </div>
-          <div class="tm-modal-grid-2" style="display:grid; grid-template-columns:1.3fr 1fr; gap:8px;">
-            <div class="tm-form-group">
-              <label>${t("dueDate")}</label>
-              <input class="tm-modal-input" name="dueDate" type="date" value="${esc(task.dueDate || "")}">
-            </div>
-            <div class="tm-form-group">
-              <label>${t("dueTime")}</label>
-              <input class="tm-modal-input" name="dueTime" type="time" value="${esc(task.dueTime ? String(task.dueTime).slice(0, 5) : "")}">
-            </div>
+
+          <div class="tm-form-group">
+            <label>${t("category")}</label>
+            <select class="tm-modal-select" name="category" id="task-category-select">
+              ${Object.entries(categoryLabels[uiLang()]).map(([k, v]) => `
+                <option value="${k}" ${currentCategory === k ? "selected" : ""}>${v}</option>
+              `).join("")}
+            </select>
           </div>
         </div>
 
-        <!-- Priority & Status -->
+        <!-- Priority & Status (Sleek Segmented Controls) -->
         <div class="tm-modal-grid-2">
           <div class="tm-form-group">
             <label>${t("priority")}</label>
-            <select class="tm-modal-select" name="priority">
-              ${["Low", "Medium", "High"].map(p => `
-                <option value="${p}" ${task.priority === p ? "selected" : ""}>${priorityLabels[uiLang()][p] || p}</option>
-              `).join("")}
-            </select>
+            <div class="tm-segmented-control" id="task-priority-segments">
+              <button type="button" class="tm-segment-btn ${currentPriority === 'Low' ? 'active' : ''}" data-priority="Low">
+                <span class="tm-chip-dot low"></span> ${priorityLabels[uiLang()].Low}
+              </button>
+              <button type="button" class="tm-segment-btn ${currentPriority === 'Medium' ? 'active' : ''}" data-priority="Medium">
+                <span class="tm-chip-dot medium"></span> ${priorityLabels[uiLang()].Medium}
+              </button>
+              <button type="button" class="tm-segment-btn ${currentPriority === 'High' ? 'active' : ''}" data-priority="High">
+                <span class="tm-chip-dot high"></span> ${priorityLabels[uiLang()].High}
+              </button>
+            </div>
+            <input type="hidden" name="priority" id="task-priority-val" value="${currentPriority}">
           </div>
+
           <div class="tm-form-group">
             <label>${t("status")}</label>
-            <select class="tm-modal-select" name="status">
-              ${Object.entries(statusLabels[uiLang()]).map(([k, v]) => `
-                <option value="${k}" ${task.status === k ? "selected" : ""}>${v}</option>
-              `).join("")}
-            </select>
+            <div class="tm-segmented-control" id="task-status-segments">
+              <button type="button" class="tm-segment-btn ${currentStatus === 'ToDo' ? 'active' : ''}" data-status="ToDo">
+                ${statusLabels[uiLang()].ToDo}
+              </button>
+              <button type="button" class="tm-segment-btn ${currentStatus === 'InProgress' ? 'active' : ''}" data-status="InProgress">
+                ${statusLabels[uiLang()].InProgress}
+              </button>
+              ${isEdit ? `
+                <button type="button" class="tm-segment-btn ${currentStatus === 'Completed' ? 'active' : ''}" data-status="Completed">
+                  ${statusLabels[uiLang()].Completed}
+                </button>
+              ` : ""}
+            </div>
+            <input type="hidden" name="status" id="task-status-val" value="${currentStatus}">
           </div>
         </div>
 
-        <!-- Category & Reminder -->
+        <!-- Deadlines: Due Date & Time -->
         <div class="tm-modal-grid-2">
           <div class="tm-form-group">
-            <label>${t("category")}</label>
-            <select class="tm-modal-select" name="category">
-              ${Object.entries(categoryLabels[uiLang()]).map(([k, v]) => `
-                <option value="${k}" ${task.category === k ? "selected" : ""}>${v}</option>
-              `).join("")}
-            </select>
+            <label>${t("dueDate")}</label>
+            <input class="tm-modal-input" name="dueDate" type="date" value="${esc(task.dueDate || "")}">
+          </div>
+          <div class="tm-form-group">
+            <label>${t("dueTimeOptional")}</label>
+            <input class="tm-modal-input" name="dueTime" type="time" value="${esc(task.dueTime ? String(task.dueTime).slice(0, 5) : "")}">
+          </div>
+        </div>
+
+        <!-- Start Date & Reminder -->
+        <div class="tm-modal-grid-2">
+          <div class="tm-form-group">
+            <label>${t("startDateOptional")}</label>
+            <input class="tm-modal-input" name="startDate" type="date" value="${esc(task.startDate || "")}">
           </div>
           <div class="tm-form-group">
             <label>${t("reminder")}</label>
             <select class="tm-modal-select" name="reminderMinutesBefore">
               <option value="">${t("noReminder")}</option>
-              <option value="1440" ${task.reminderMinutesBefore === 1440 ? "selected" : ""}>${t("reminder1Day")}</option>
+              <option value="15" ${task.reminderMinutesBefore === 15 ? "selected" : ""}>${t("reminder15Min")}</option>
+              <option value="30" ${task.reminderMinutesBefore === 30 ? "selected" : ""}>${t("reminder30Min")}</option>
+              <option value="60" ${task.reminderMinutesBefore === 60 ? "selected" : ""}>${t("reminder1Hour")}</option>
               <option value="120" ${task.reminderMinutesBefore === 120 ? "selected" : ""}>${t("reminder2Hours")}</option>
+              <option value="1440" ${task.reminderMinutesBefore === 1440 ? "selected" : ""}>${t("reminder1Day")}</option>
+              <option value="2880" ${task.reminderMinutesBefore === 2880 ? "selected" : ""}>${t("reminder2Days")}</option>
             </select>
           </div>
         </div>
 
-        <!-- Attachment Link -->
+        <!-- Subtasks Checklist -->
         <div class="tm-form-group">
-          <label>${t("attachmentUrl")}</label>
-          <input class="tm-modal-input" name="attachmentUrl" type="url" placeholder="https://drive.google.com/..." value="${esc(task.attachmentUrl || "")}">
-        </div>
-
-        <!-- Subtasks Section -->
-        <div class="tm-form-group" style="border-top:1px solid var(--tm-border-light); padding-top:12px;">
-          <label>${t("subtasks")}</label>
-          <div style="display:flex; gap:6px;">
-            <input id="new-subtask-title" class="tm-modal-input" placeholder="${t("subtaskPlaceholder")}">
-            <button type="button" id="btn-add-sub" class="tm-btn-secondary" style="white-space:nowrap;">${t("addSubtask")}</button>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <label style="margin:0;">${t("subtasks")}</label>
+            <span style="font-size:0.75rem; color:var(--tm-text-muted);" id="subtasks-count-badge">
+              ${isEdit ? (task.subtasks?.length || 0) : 0} ${t("tasksShort")}
+            </span>
           </div>
+
+          <div style="display:flex; gap:8px;">
+            <input id="new-subtask-title" class="tm-modal-input" placeholder="${t("subtaskPlaceholder")}">
+            <button type="button" id="btn-add-sub" class="tm-btn-secondary" style="white-space:nowrap; padding:8px 14px;">+ ${t("addSubtask")}</button>
+          </div>
+
           <div class="tm-subtasks-list-modal" id="subtasks-container" style="margin-top:6px;">
             ${isEdit ? (task.subtasks || []).map(s => `
               <div class="tm-subtask-modal-item ${s.isCompleted ? "completed" : ""}">
-                <input type="checkbox" data-sub-toggle="${s.id}" ${s.isCompleted ? "checked" : ""}>
-                <span>${esc(s.title)}</span>
-                <button type="button" data-sub-del="${s.id}">×</button>
+                <div class="tm-subtask-left">
+                  <input type="checkbox" data-sub-toggle="${s.id}" ${s.isCompleted ? "checked" : ""}>
+                  <span>${esc(s.title)}</span>
+                </div>
+                <button type="button" class="tm-subtask-del-btn" data-sub-del="${s.id}" title="${state.lang === 'ar' ? 'حذف' : 'Delete'}">✕</button>
               </div>
             `).join("") : ""}
           </div>
         </div>
 
+        <!-- Notes & Attachment -->
+        <div class="tm-form-group">
+          <label>${t("notes")}</label>
+          <textarea class="tm-modal-textarea" name="description" rows="2" placeholder="${t("taskDescPlaceholder")}">${esc(task.description || "")}</textarea>
+        </div>
+
+        <div class="tm-form-group">
+          <label>${t("attachmentUrl")}</label>
+          <input class="tm-modal-input" name="attachmentUrl" type="url" placeholder="${t("attachmentUrlPlaceholder")}" value="${esc(task.attachmentUrl || "")}">
+        </div>
+
+        <!-- Footer -->
         <div class="tm-modal-footer">
           <button type="button" class="tm-btn-secondary" id="modal-cancel">${t("cancel")}</button>
-          <button class="tm-btn-primary" type="submit">${t("saveTask")}</button>
+          <button class="tm-btn-primary" type="submit">${isEdit ? t("saveChanges") : t("saveTask")}</button>
         </div>
       </form>
     </div>
@@ -2542,16 +2680,47 @@ function taskModal(task = {}) {
   const form = modal.querySelector("#task-modal-form");
   bindLiveValidation(form);
 
+  // Priority segment selector
+  modal.querySelectorAll("#task-priority-segments .tm-segment-btn").forEach(btn => {
+    btn.onclick = () => {
+      modal.querySelectorAll("#task-priority-segments .tm-segment-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      modal.querySelector("#task-priority-val").value = btn.dataset.priority;
+    };
+  });
+
+  // Status segment selector
+  modal.querySelectorAll("#task-status-segments .tm-segment-btn").forEach(btn => {
+    btn.onclick = () => {
+      modal.querySelectorAll("#task-status-segments .tm-segment-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      modal.querySelector("#task-status-val").value = btn.dataset.status;
+    };
+  });
+
   // Subtask handlers
   const addSubBtn = modal.querySelector("#btn-add-sub");
   const subInput = modal.querySelector("#new-subtask-title");
 
+  const updateSubBadge = (count) => {
+    const badge = modal.querySelector("#subtasks-count-badge");
+    if (badge) badge.textContent = count;
+  };
+
   const renderDraftSubtasks = () => {
     const container = modal.querySelector("#subtasks-container");
+    updateSubBadge(draftSubtasks.length);
+    if (!draftSubtasks.length) {
+      container.innerHTML = "";
+      return;
+    }
     container.innerHTML = draftSubtasks.map((s, idx) => `
       <div class="tm-draft-subtask-item">
-        <span>✓ ${esc(s.title)}</span>
-        <button type="button" class="tm-draft-subtask-del" data-draft-del="${idx}">×</button>
+        <div class="tm-subtask-left">
+          <span class="tm-subtask-bullet">○</span>
+          <span>${esc(s.title)}</span>
+        </div>
+        <button type="button" class="tm-subtask-del-btn" data-draft-del="${idx}" title="${state.lang === 'ar' ? 'حذف' : 'Delete'}">×</button>
       </div>
     `).join("");
     container.querySelectorAll("[data-draft-del]").forEach(btn => {
@@ -2709,11 +2878,15 @@ function taskModal(task = {}) {
 function renderSubtasksInModal(modal, task) {
   const container = modal.querySelector("#subtasks-container");
   if (!container) return;
+  const badge = modal.querySelector("#subtasks-count-badge");
+  if (badge) badge.textContent = task.subtasks?.length || 0;
   container.innerHTML = (task.subtasks || []).map(s => `
     <div class="tm-subtask-modal-item ${s.isCompleted ? "completed" : ""}">
-      <input type="checkbox" data-sub-toggle="${s.id}" ${s.isCompleted ? "checked" : ""}>
-      <span>${esc(s.title)}</span>
-      <button type="button" data-sub-del="${s.id}">×</button>
+      <div class="tm-subtask-left">
+        <input type="checkbox" data-sub-toggle="${s.id}" ${s.isCompleted ? "checked" : ""}>
+        <span>${esc(s.title)}</span>
+      </div>
+      <button type="button" class="tm-subtask-del-btn" data-sub-del="${s.id}" title="${state.lang === 'ar' ? 'حذف' : 'Delete'}">×</button>
     </div>
   `).join("");
   bindModalSubtasks(modal, task);
@@ -2760,51 +2933,61 @@ function courseModal(course = {}) {
   const modal = document.createElement("div");
   modal.className = "tm-modal-backdrop";
 
-  const presetColors = ["#6355ee", "#10b981", "#3b82f6", "#f59e0b", "#ec4899", "#8b5cf6", "#14b8a6", "#ef4444"];
+  const palette = [
+    "#4f46e5", "#2563eb", "#0d9488", "#16a34a",
+    "#d97706", "#dc2626", "#9333ea", "#475569"
+  ];
+  let selectedColor = course.color || palette[0];
 
   modal.innerHTML = `
     <div class="tm-modal-card" style="max-width:480px;">
       <form id="course-form">
         <div class="tm-modal-header">
           <div>
-            <span class="tm-stat-meta">${isEdit ? "UPDATE COURSE" : "NEW COURSE"}</span>
             <h2>${isEdit ? t("editCourse") : t("addCourse")}</h2>
+            <div class="tm-modal-subtitle">
+              ${isEdit 
+                ? (state.lang === "ar" ? "تعديل تفاصيل المادة ولونها" : "Update course info and badge color.") 
+                : (state.lang === "ar" ? "أدخل بيانات المادة لتنظيم مهامك ومحاضراتك" : "Add a course to organize tasks, grades, and lectures.")}
+            </div>
           </div>
-          <button type="button" class="tm-modal-close-btn">×</button>
+          <button type="button" class="tm-modal-close-btn" title="${t("cancel")}">✕</button>
         </div>
 
         <div id="course-error" class="tm-alert error" hidden></div>
 
-        <div class="tm-form-group">
-          <label>${t("courseName")}</label>
-          <input class="tm-modal-input" name="name" required value="${esc(course.name || "")}" placeholder="e.g. Data Structures">
-        </div>
-
-        <div class="tm-form-group">
-          <label>${t("courseCode")}</label>
-          <input class="tm-modal-input" name="code" required value="${esc(course.code || "")}" placeholder="e.g. CS201">
-        </div>
-
-        <div class="tm-form-group">
-          <label>${t("courseColor")}</label>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <input type="color" name="color" value="${esc(course.color || "#6355ee")}" style="width:48px; height:38px; padding:0; border:none; border-radius:6px; cursor:pointer;">
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              ${presetColors.map(c => `
-                <div data-color="${c}" style="width:24px; height:24px; border-radius:50%; background:${c}; cursor:pointer;"></div>
-              `).join("")}
-            </div>
+        <div class="tm-modal-grid-2">
+          <div class="tm-form-group">
+            <label>${t("courseName")} *</label>
+            <input class="tm-modal-input" name="name" required value="${esc(course.name || "")}" placeholder="${state.lang === 'ar' ? 'مثال: هياكل البيانات' : 'e.g. Data Structures'}" autofocus>
+          </div>
+          <div class="tm-form-group">
+            <label>${t("courseCode")} *</label>
+            <input class="tm-modal-input" name="code" required value="${esc(course.code || "")}" placeholder="${state.lang === 'ar' ? 'مثال: CS201' : 'e.g. CS201'}">
           </div>
         </div>
 
         <div class="tm-form-group">
           <label>${t("instructorName")}</label>
-          <input class="tm-modal-input" name="instructorName" value="${esc(course.instructorName || "")}" placeholder="e.g. Dr. Turing">
+          <input class="tm-modal-input" name="instructorName" value="${esc(course.instructorName || "")}" placeholder="${state.lang === 'ar' ? 'مثال: د. أحمد خالد (اختياري)' : 'e.g. Dr. Turing (Optional)'}">
+        </div>
+
+        <div class="tm-form-group">
+          <label>${t("courseColor")}</label>
+          <div class="tm-color-palette" id="course-color-palette">
+            ${palette.map(c => `
+              <div class="tm-color-swatch ${c.toLowerCase() === selectedColor.toLowerCase() ? "active" : ""}" data-color="${c}" style="background:${c};" title="${c}"></div>
+            `).join("")}
+            <div class="tm-color-picker-custom" title="${state.lang === 'ar' ? 'اختر لون مخصص' : 'Custom color'}" style="background:${selectedColor};">
+              <input type="color" id="course-custom-color" value="${selectedColor}">
+            </div>
+          </div>
+          <input type="hidden" name="color" id="course-color-val" value="${selectedColor}">
         </div>
 
         <div class="tm-modal-footer">
           <button type="button" class="tm-btn-secondary" id="course-cancel">${t("cancel")}</button>
-          <button class="tm-btn-primary" type="submit">${t("saveChanges")}</button>
+          <button class="tm-btn-primary" type="submit">${isEdit ? t("saveChanges") : t("addCourse")}</button>
         </div>
       </form>
     </div>
@@ -2816,11 +2999,26 @@ function courseModal(course = {}) {
   modal.querySelector(".tm-modal-close-btn").onclick = close;
   modal.querySelector("#course-cancel").onclick = close;
 
-  modal.querySelectorAll("[data-color]").forEach(dot => {
-    dot.onclick = () => {
-      modal.querySelector("input[name='color']").value = dot.dataset.color;
+  const colorInput = modal.querySelector("#course-color-val");
+  const customColorInput = modal.querySelector("#course-custom-color");
+  const customSwatch = modal.querySelector(".tm-color-picker-custom");
+
+  modal.querySelectorAll(".tm-color-swatch").forEach(swatch => {
+    swatch.onclick = () => {
+      modal.querySelectorAll(".tm-color-swatch").forEach(s => s.classList.remove("active"));
+      swatch.classList.add("active");
+      colorInput.value = swatch.dataset.color;
+      customSwatch.style.background = swatch.dataset.color;
     };
   });
+
+  if (customColorInput) {
+    customColorInput.oninput = (e) => {
+      modal.querySelectorAll(".tm-color-swatch").forEach(s => s.classList.remove("active"));
+      colorInput.value = e.target.value;
+      customSwatch.style.background = e.target.value;
+    };
+  }
 
   const form = modal.querySelector("#course-form");
   bindLiveValidation(form);

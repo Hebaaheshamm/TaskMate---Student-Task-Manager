@@ -2003,10 +2003,15 @@ button {
   color: var(--tm-text-primary);
   background: #f3f4f8;
   border-left: 3px solid #94a3b8;
+  border-inline-start: 3px solid #94a3b8;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   transition: transform 0.12s ease;
+}
+
+[dir="rtl"] .tm-cal-task-pill {
+  border-left: none;
 }
 
 .tm-cal-task-pill:hover {
@@ -2016,24 +2021,57 @@ button {
 .tm-cal-task-pill.priority-high {
   background: #ffe4e6;
   border-left-color: #f43f5e;
+  border-inline-start-color: #f43f5e;
   color: #9f1239;
 }
 
 .tm-cal-task-pill.priority-medium {
   background: #fef3c7;
   border-left-color: #f59e0b;
+  border-inline-start-color: #f59e0b;
   color: #92400e;
 }
 
 .tm-cal-task-pill.priority-low {
   background: #ecfdf5;
   border-left-color: #10b981;
+  border-inline-start-color: #10b981;
   color: #065f46;
 }
 
 .tm-cal-task-pill.completed {
-  opacity: 0.6;
+  opacity: 0.75;
+  background: #f1f5f9 !important;
+  color: #64748b !important;
+  border-left-color: #10b981 !important;
+  border-inline-start-color: #10b981 !important;
+}
+
+.tm-cal-task-pill.completed .tm-cal-pill-title {
   text-decoration: line-through;
+}
+
+:root[data-theme="dark"] .tm-cal-task-pill.completed {
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+  border-left-color: #10b981 !important;
+  border-inline-start-color: #10b981 !important;
+}
+
+.tm-cal-check-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #10b981;
+  color: #ffffff;
+  font-size: 8px;
+  font-weight: 900;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-inline-end: 2px;
 }
 
 .tm-cal-priority-dot {
