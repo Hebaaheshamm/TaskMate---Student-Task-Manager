@@ -9,6 +9,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\TaskMate.Api\TaskMate.Api.csproj" />
+    <!-- The test fixture intentionally uses an isolated in-memory SQLite database. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.13" />
   </ItemGroup>
 
 </Project>

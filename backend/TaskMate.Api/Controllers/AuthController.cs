@@ -1,7 +1,13 @@
 using System.Security.Claims;
+using System.Security.Cryptography;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.Extensions.Caching.Memory;
 using TaskMate.Api.Contracts;
 using TaskMate.Api.Services;
 
@@ -9,8 +15,12 @@ namespace TaskMate.Api.Controllers;
 
 [ApiController]
 [Route("api/auth")]
-public sealed class AuthController(IAuthService authService) : ControllerBase
+public sealed class AuthController(
+    IAuthService authService,
+    IAuthenticationSchemeProvider schemeProvider,
+    IMemoryCache cache) : ControllerBase
 {
+    private const string GoogleExchangeCachePrefix = "google-exchange:";
     [HttpPost("register")]
     [AllowAnonymous]
     [EnableRateLimiting("auth")]
@@ -24,7 +34,7 @@ public sealed class AuthController(IAuthService authService) : ControllerBase
         {
             return Conflict(new ProblemDetails
             {
-                Title = "An account already exists for this email address.",
+                Title = result.ErrorMessage ?? "An account already exists for this email address.",
                 Status = StatusCodes.Status409Conflict
             });
         }
@@ -77,12 +87,104 @@ public sealed class AuthController(IAuthService authService) : ControllerBase
                 {
                     LoginFailureReason.AccountNotFound => "No account was found with this email. Please create an account first.",
                     LoginFailureReason.IncorrectPassword => "The password is incorrect. Please try again.",
+                    LoginFailureReason.ExternalLoginOnly => "This account uses Google Sign-In. Please continue with Google.",
                     _ => "We couldn't sign you in. Please try again."
                 },
                 Status = StatusCodes.Status401Unauthorized
             });
         }
         return Ok(result.Response);
+    }
+
+    [HttpGet("providers")]
+    [AllowAnonymous]
+    public async Task<ActionResult<object>> GetProviders()
+    {
+        var googleEnabled = await schemeProvider.GetSchemeAsync(GoogleDefaults.AuthenticationScheme) is not null;
+        return Ok(new { googleEnabled });
+    }
+
+    [HttpGet("google-login")]
+    [AllowAnonymous]
+    [EnableRateLimiting("auth")]
+    public async Task<IActionResult> GoogleLogin([FromQuery] string? returnUrl = null)
+    {
+        var safeReturnUrl = Url.IsLocalUrl(returnUrl) ? returnUrl! : "/";
+        if (await schemeProvider.GetSchemeAsync(GoogleDefaults.AuthenticationScheme) is null)
+        {
+            return Redirect($"{safeReturnUrl}?authError=google_not_configured");
+        }
+
+        var callbackUrl = Url.Action(nameof(GoogleCallback), new { returnUrl = safeReturnUrl });
+        var properties = new AuthenticationProperties { RedirectUri = callbackUrl };
+        return Challenge(properties, GoogleDefaults.AuthenticationScheme);
+    }
+
+    [HttpGet("google-callback")]
+    [AllowAnonymous]
+    public async Task<IActionResult> GoogleCallback([FromQuery] string? returnUrl = null, CancellationToken cancellationToken = default)
+    {
+        var safeReturnUrl = Url.IsLocalUrl(returnUrl) ? returnUrl! : "/";
+        var authResult = await HttpContext.AuthenticateAsync(IdentityConstants.ExternalScheme);
+        try
+        {
+            if (!authResult.Succeeded || authResult.Principal is null)
+            {
+                return Redirect($"{safeReturnUrl}?authError=google_auth_failed");
+            }
+
+            var principal = authResult.Principal;
+            var providerKey = principal.FindFirstValue(ClaimTypes.NameIdentifier);
+            var email = principal.FindFirstValue(ClaimTypes.Email);
+            var name = principal.FindFirstValue(ClaimTypes.Name);
+            var emailVerifiedClaim = principal.FindFirstValue("email_verified")
+                ?? principal.FindFirstValue("verified_email");
+            var emailVerified = bool.TryParse(emailVerifiedClaim, out var parsedVerified) && parsedVerified;
+
+            var result = await authService.SignInWithExternalAsync(
+                new ExternalLoginRequest(
+                    GoogleDefaults.AuthenticationScheme,
+                    providerKey ?? string.Empty,
+                    email,
+                    emailVerified,
+                    name),
+                cancellationToken);
+
+            if (result.Response is null)
+            {
+                var errorCode = Uri.EscapeDataString(result.ErrorCode ?? "google_auth_failed");
+                return Redirect($"{safeReturnUrl}?authError={errorCode}");
+            }
+
+            var code = WebEncoders.Base64UrlEncode(RandomNumberGenerator.GetBytes(32));
+            cache.Set($"{GoogleExchangeCachePrefix}{code}", result.Response, TimeSpan.FromMinutes(2));
+            return Redirect($"{safeReturnUrl}?googleCode={Uri.EscapeDataString(code)}");
+        }
+        finally
+        {
+            await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
+        }
+    }
+
+    [HttpPost("google-exchange")]
+    [AllowAnonymous]
+    [EnableRateLimiting("auth")]
+    [ProducesResponseType<AuthResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
+    public ActionResult<AuthResponse> GoogleExchange(GoogleExchangeRequest request)
+    {
+        var cacheKey = $"{GoogleExchangeCachePrefix}{request.Code.Trim()}";
+        if (!cache.TryGetValue<AuthResponse>(cacheKey, out var authResponse) || authResponse is null)
+        {
+            return BadRequest(new ProblemDetails
+            {
+                Title = "Your Google sign-in session expired. Please try again.",
+                Status = StatusCodes.Status400BadRequest
+            });
+        }
+
+        cache.Remove(cacheKey);
+        return Ok(authResponse);
     }
 
     [HttpGet("me")]
@@ -133,5 +235,19 @@ public sealed class AuthController(IAuthService authService) : ControllerBase
         return await authService.ChangePasswordAsync(userId, request, cancellationToken)
             ? NoContent()
             : BadRequest(new ProblemDetails { Title = "Your current password is incorrect.", Status = StatusCodes.Status400BadRequest });
+    }
+
+    [HttpPost("set-password")]
+    [Authorize]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> SetPassword(SetPasswordRequest request, CancellationToken cancellationToken)
+    {
+        var sub = User.FindFirstValue("sub") ?? User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (!Guid.TryParse(sub, out var userId)) return Unauthorized();
+        return await authService.SetPasswordAsync(userId, request, cancellationToken)
+            ? NoContent()
+            : BadRequest(new ProblemDetails { Title = "A password is already set for this account, or the new password is invalid.", Status = StatusCodes.Status400BadRequest });
     }
 }

@@ -17,6 +17,11 @@ const i18n = {
     fullName: "Full Name",
     email: "Email Address",
     password: "Password",
+    continueWithGoogle: "Continue with Google",
+    orDivider: "or",
+    googleAuthFailed: "Google sign-in failed. Please try again.",
+    googleEmailUnverified: "Your Google account must have a verified email address.",
+    googleNotConfigured: "Google Sign-In is not configured on the server yet.",
     verifyEmail: "Verify your email",
     verifyDesc: "Enter the six-digit code sent to your email to activate your account.",
     verifyBtn: "Verify & Start Studying",
@@ -41,6 +46,16 @@ const i18n = {
     thisWeekTasks: "This Week",
     overallCompletion: "Overall Completion",
     incompleteByPriority: "Incomplete Tasks by Priority",
+    weeklyActivity: "Weekly Activity",
+    weeklyActivityDesc: "Tasks completed during past 7 days",
+    emailReminders: "Email Deadline Reminders",
+    emailRemindersDesc: "Automatically receive an email when your tasks are due soon or overdue.",
+    remindBefore: "Remind me",
+    sendEmailNow: "Send Reminder Email Now",
+    emailRemindersSaved: "Email reminder preferences saved.",
+    emailSentSuccess: "Reminder email sent",
+    emailNoDueTasks: "No upcoming or overdue tasks to remind right now.",
+    smtpNotConfiguredNote: "SMTP is not configured in appsettings.json yet — emails are logged in the server console (Dev Mode).",
     highPriority: "High Priority",
     mediumPriority: "Medium Priority",
     lowPriority: "Low Priority",
@@ -88,11 +103,39 @@ const i18n = {
     noCourseOption: "None (General Task)",
     newTaskSubtitle: "Add an assignment, exam, or study item to your semester schedule.",
     editTaskSubtitle: "Update details, deadlines, status, or breakdown subtasks.",
-    dueTimeOptional: "Due Time (Optional)",
+    dueTimeOptional: "Deadline Time (Optional)",
     startDateOptional: "Start Date (Optional)",
     taskTitlePlaceholder: "e.g. Complete Chemistry Lab Report",
     taskDescPlaceholder: "Add instructions, lecture references, or notes...",
     attachmentUrlPlaceholder: "https://drive.google.com/... or OneDrive link",
+    attachmentFile: "File Attachment (PDF or Image)",
+    uploadPdfOrImage: "Upload PDF or Image (max 10 MB)",
+    removeFile: "Remove file",
+    viewAttachment: "Open File",
+    estimatedTime: "Estimated Study Time",
+    noEstimate: "No estimate",
+    dailyWorkload: "Today's Load",
+    weeklyWorkload: "This Week's Load",
+    planMyDay: "Plan My Day",
+    smartPlanTitle: "Smart Daily Study Plan",
+    smartPlanDesc: "Your pending tasks ordered by deadline urgency, priority, and estimated study time.",
+    startFocus: "Start Focus",
+    noTasksToPlan: "All caught up! You have no pending tasks to schedule.",
+    exams: "Exam Mode",
+    examMode: "Exam Mode",
+    examModeDesc: "Track upcoming exams, readiness percentage, and suggested daily study steps.",
+    readiness: "Readiness",
+    suggestedPlan: "Suggested Study Plan",
+    noExamsYet: "No upcoming exams yet. Add a task with category 'Exam' to track it here.",
+    addExam: "Add Exam",
+    achievements: "Achievements & Streak",
+    studyStreak: "Study Streak",
+    daysStreak: "day streak",
+    badgesEarned: "Badges",
+    enableNotifications: "Enable Browser Alerts",
+    notificationsOn: "Browser Alerts Active",
+    notificationsBlocked: "Notifications Blocked in Browser",
+    notifyDesc: "Receive desktop/browser alerts for Pomodoro timers and upcoming deadlines even in another tab.",
     deadlineSection: "Deadline & Schedule",
     subtasksChecklist: "Checklist / Steps",
     remindersList: "Upcoming & Due Reminders",
@@ -157,7 +200,7 @@ const i18n = {
     taskTitle: "Task Title",
     notes: "Notes & Instructions",
     startDate: "Start Date",
-    dueDate: "Due Date",
+    dueDate: "Deadline (Due Date)",
     priority: "Priority",
     status: "Status",
     category: "Category",
@@ -227,6 +270,11 @@ const i18n = {
     fullName: "الاسم الكامل",
     email: "البريد الإلكتروني",
     password: "كلمة المرور",
+    continueWithGoogle: "المتابعة باستخدام Google",
+    orDivider: "أو",
+    googleAuthFailed: "تعذر تسجيل الدخول عبر Google. يرجى المحاولة مرة أخرى.",
+    googleEmailUnverified: "يجب أن يكون البريد الإلكتروني في حساب Google مفعّلاً.",
+    googleNotConfigured: "تسجيل الدخول عبر Google غير مُعد على السيرفر بعد.",
     verifyEmail: "تأكيد البريد الإلكتروني",
     verifyDesc: "أدخل الرمز المكون من 6 أرقام المرسل إلى بريدك لتفعيل حسابك.",
     verifyBtn: "تأكيد وبدء الدراسة",
@@ -251,6 +299,16 @@ const i18n = {
     thisWeekTasks: "مهام هذا الأسبوع",
     overallCompletion: "نسبة الإنجاز العامة",
     incompleteByPriority: "المهام المتبقية حسب الأولوية",
+    weeklyActivity: "النشاط الأسبوعي",
+    weeklyActivityDesc: "المهام المكتملة خلال آخر 7 أيام",
+    emailReminders: "تذكيرات المهام عبر البريد الإلكتروني",
+    emailRemindersDesc: "استلام بريد إلكتروني تلقائياً عند اقتراب موعد تسليم المهام أو تأخرها.",
+    remindBefore: "التذكير قبل الموعد بـ",
+    sendEmailNow: "إرسال تذكير بالبريد الآن",
+    emailRemindersSaved: "تم حفظ إعدادات التذكير بالبريد.",
+    emailSentSuccess: "تم إرسال البريد التذكيري",
+    emailNoDueTasks: "لا توجد مهام قريبة أو متأخرة لإرسال تذكير بها حالياً.",
+    smtpNotConfiguredNote: "إعدادات SMTP غير مفعلة في appsettings.json بعد — يتم تسجيل الرسائل في الـ Console (وضع التطوير).",
     highPriority: "أولوية عالية",
     mediumPriority: "أولوية متوسطة",
     lowPriority: "أولوية منخفضة",
@@ -298,11 +356,39 @@ const i18n = {
     noCourseOption: "بدون مادة (مهمة عامة)",
     newTaskSubtitle: "أضف واجباً، امتحاناً، أو مهمة دراسية إلى جدولك الأكاديمي.",
     editTaskSubtitle: "تحديث تفاصيل المهمة، الموعد، الحالة، أو المهام الفرعية.",
-    dueTimeOptional: "وقت التسليم (اختياري)",
+    dueTimeOptional: "وقت النهاية (اختياري)",
     startDateOptional: "تاريخ البدء (اختياري)",
     taskTitlePlaceholder: "مثال: تسليم تقرير معمل الكيمياء",
     taskDescPlaceholder: "أضف تعليمات التسليم، صفحات المرجع، أو ملاحظاتك...",
     attachmentUrlPlaceholder: "https://drive.google.com/... أو رابط OneDrive",
+    attachmentFile: "ملف مرفق (PDF أو صورة)",
+    uploadPdfOrImage: "ارفع ملف PDF أو صورة (بحد أقصى 10 ميجا)",
+    removeFile: "حذف الملف",
+    viewAttachment: "عرض الملف",
+    estimatedTime: "الوقت المتوقع للمهمة",
+    noEstimate: "بدون تحديد",
+    dailyWorkload: "حمل اليوم",
+    weeklyWorkload: "حمل الأسبوع",
+    planMyDay: "رتّب يومي",
+    smartPlanTitle: "خطة المذاكرة الذكية لليوم",
+    smartPlanDesc: "ترتيب مهامك المتبقية حسب قرب الموعد، الأولوية، والوقت المتوقع.",
+    startFocus: "ابدأ التركيز",
+    noTasksToPlan: "عاش! معندكش مهام متبقية لترتيبها دلوقتي.",
+    exams: "وضع الامتحانات",
+    examMode: "وضع الامتحانات",
+    examModeDesc: "تابع امتحاناتك القادمة، نسبة الجاهزية لكل مادة، وخطة المذاكرة المقترحة.",
+    readiness: "نسبة الجاهزية",
+    suggestedPlan: "خطة المذاكرة المقترحة",
+    noExamsYet: "مفيش امتحانات مضافة حالياً. أضف مهمة بتصنيف 'امتحان' لمتابعتها هنا.",
+    addExam: "إضافة امتحان",
+    achievements: "الإنجازات والاستمرارية",
+    studyStreak: "سلسلة المذاكرة",
+    daysStreak: "أيام متتالية",
+    badgesEarned: "الأوسمة",
+    enableNotifications: "تفعيل تنبيهات المتصفح",
+    notificationsOn: "تنبيهات المتصفح مفعّلة",
+    notificationsBlocked: "التنبيهات محظورة من المتصفح",
+    notifyDesc: "استقبل تنبيهات حقيقية لانتهاء بومودورو ومواعيد المهام حتى لو فاتح Tab تانية.",
     deadlineSection: "الموعد والجدول",
     subtasksChecklist: "قائمة الخطوات الفرعية",
     remindersList: "التنبيهات والتذكيرات",
@@ -367,7 +453,7 @@ const i18n = {
     taskTitle: "عنوان المهمة",
     notes: "ملاحظات وتعليمات",
     startDate: "تاريخ البدء",
-    dueDate: "تاريخ التسليم",
+    dueDate: "الموعد النهائي (تاريخ التسليم)",
     priority: "الأولوية",
     status: "الحالة",
     category: "التصنيف",
@@ -482,6 +568,7 @@ const state = {
   lang: localStorage.getItem("taskmate.lang") || "en",
   theme: localStorage.getItem("taskmate.theme") || "light",
   showRemindersMenu: false,
+  notificationSoundEnabled: localStorage.getItem("taskmate.reminderSound") !== "off",
   pomodoro: (() => {
     const prefs = readPomoPrefs();
     return {
@@ -534,6 +621,12 @@ const icon = (name) => {
     calendar: svgIcon('<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>'),
     schedule: svgIcon('<path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><circle cx="16" cy="16" r="6"/><path d="M16 14v2l1 1"/>'),
     pomodoro: svgIcon('<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>'),
+    exams: svgIcon('<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>'),
+    paperclip: svgIcon('<path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>'),
+    flame: svgIcon('<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>'),
+    award: svgIcon('<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>'),
+    wand: svgIcon('<path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8 19 13"/><path d="M15 9h.01"/><path d="M17.8 6.2 19 5"/><path d="m3 21 9-9"/><path d="M12.2 6.2 11 5"/>'),
+    clock: svgIcon('<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'),
     settings: svgIcon('<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>'),
     profile: svgIcon('<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'),
     logout: svgIcon('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>'),
@@ -662,7 +755,9 @@ function showFormError(form, error, bannerEl) {
 async function api(path, options = {}) {
   const { token = getToken(), ...fetchOptions } = options;
   const headers = new Headers(fetchOptions.headers || {});
-  if (fetchOptions.body !== undefined) headers.set("Content-Type", "application/json");
+  if (fetchOptions.body !== undefined && !(fetchOptions.body instanceof FormData)) {
+    headers.set("Content-Type", "application/json");
+  }
   if (token) headers.set("Authorization", `Bearer ${token}`);
   let response;
   try {
@@ -673,7 +768,7 @@ async function api(path, options = {}) {
   if (response.status === 204) return null;
   const body = (response.headers.get("content-type") || "").includes("json") ? await response.json() : null;
   if (!response.ok) {
-    const message = Object.values(body?.errors || {}).flat().join(" ") || body?.detail || body?.title || (state.lang === "ar" ? "حدث خطأ ما. يرجى المحاولة مرة أخرى." : "Something went wrong. Please try again.");
+    const message = Object.values(body?.errors || {}).flat().join(" ") || body?.message || body?.detail || body?.title || (state.lang === "ar" ? "حدث خطأ ما. يرجى المحاولة مرة أخرى." : "Something went wrong. Please try again.");
     const err = new Error(message);
     err.status = response.status;
     err.body = body;
@@ -697,9 +792,248 @@ function updateThemeAndLang() {
 }
 
 // -------------------------------------------------------------
+// Browser Notifications, Countdown, Workload & Achievements
+// -------------------------------------------------------------
+function notificationStatus() {
+  if (typeof Notification === "undefined") return "unsupported";
+  return Notification.permission;
+}
+
+async function requestBrowserNotifications() {
+  if (typeof Notification === "undefined") {
+    showToast(state.lang === "ar" ? "المتصفح لا يدعم التنبيهات." : "Browser does not support notifications.", "error");
+    return false;
+  }
+  const perm = await Notification.requestPermission();
+  if (perm === "granted") {
+    sendBrowserNotification("TaskMate", state.lang === "ar" ? "تم تفعيل تنبيهات المتصفح بنجاح!" : "Browser alerts are now active!", "tm-notify-test");
+    renderCurrent();
+    return true;
+  }
+  renderCurrent();
+  return false;
+}
+
+function sendBrowserNotification(title, body, tag = undefined) {
+  if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
+  try {
+    const n = new Notification(title, {
+      body,
+      tag,
+      renotify: true
+    });
+    n.onclick = () => {
+      window.focus();
+      n.close();
+    };
+  } catch {
+    // Ignore notification errors in restricted contexts.
+  }
+}
+
+let reminderWatcherId = null;
+function startReminderWatcher() {
+  if (reminderWatcherId) return;
+  const check = () => {
+    if (!state.user || typeof Notification === "undefined" || Notification.permission !== "granted") return;
+    const now = Date.now();
+    let fired = {};
+    try { fired = JSON.parse(localStorage.getItem("taskmate.firedAlerts") || "{}"); } catch { fired = {}; }
+
+    for (const task of state.tasks) {
+      if (task.status === "Completed" || !task.dueDate) continue;
+      const dueTs = getTaskDueTimestamp(task);
+      if (!dueTs) continue;
+      const remindMins = task.reminderMinutesBefore ?? 60;
+      const alertAt = dueTs - remindMins * 60 * 1000;
+      const key = `${task.id}:${task.dueDate}:${task.dueTime || ""}:${remindMins}`;
+      if (now >= alertAt && now <= dueTs + 15 * 60 * 1000 && !fired[key]) {
+        fired[key] = now;
+        const cd = formatDeadlineCountdown(task);
+        sendBrowserNotification(
+          state.lang === "ar" ? `تذكير مهمة: ${task.title}` : `Task Reminder: ${task.title}`,
+          cd ? cd.text : (state.lang === "ar" ? "اقترب موعد تسليم المهمة" : "Deadline is approaching"),
+          `task-${task.id}`
+        );
+      }
+    }
+    try { localStorage.setItem("taskmate.firedAlerts", JSON.stringify(fired)); } catch {}
+  };
+  check();
+  reminderWatcherId = setInterval(check, 30000);
+}
+
+function getTaskDueTimestamp(task) {
+  if (!task?.dueDate) return null;
+  const timePart = task.dueTime ? String(task.dueTime).slice(0, 5) : "23:59";
+  const dt = new Date(`${task.dueDate}T${timePart}:00`);
+  return Number.isNaN(dt.getTime()) ? null : dt.getTime();
+}
+
+function isTaskOverdue(task) {
+  if (!task?.dueDate || task.status === "Completed") return false;
+  const dueTs = getTaskDueTimestamp(task);
+  return dueTs !== null ? dueTs < Date.now() : task.dueDate < today();
+}
+
+function formatDeadlineCountdown(task) {
+  if (!task?.dueDate || task.status === "Completed") return null;
+  const dueTs = getTaskDueTimestamp(task);
+  if (!dueTs) return null;
+  const diffMs = dueTs - Date.now();
+  const isAr = state.lang === "ar";
+  const absMins = Math.floor(Math.abs(diffMs) / 60000);
+  const days = Math.floor(absMins / (60 * 24));
+  const hours = Math.floor((absMins % (60 * 24)) / 60);
+  const mins = absMins % 60;
+
+  let spanText = "";
+  if (days > 0) {
+    spanText = isAr ? `${days} يوم${hours > 0 ? ` و${hours} س` : ""}` : `${days}d ${hours > 0 ? `${hours}h` : ""}`.trim();
+  } else if (hours > 0) {
+    spanText = isAr ? `${hours} س${mins > 0 ? ` و${mins} د` : ""}` : `${hours}h ${mins > 0 ? `${mins}m` : ""}`.trim();
+  } else {
+    spanText = isAr ? `${Math.max(1, mins)} دقيقة` : `${Math.max(1, mins)}m`;
+  }
+
+  if (diffMs < 0) {
+    return {
+      text: isAr ? `متأخرة ${spanText}` : `Overdue ${spanText}`,
+      tier: "overdue",
+      diffMs
+    };
+  }
+  const hoursLeft = diffMs / 3600000;
+  const tier = hoursLeft <= 12 ? "urgent" : hoursLeft <= 48 ? "soon" : "calm";
+  return {
+    text: isAr ? `باقي ${spanText}` : `${spanText} left`,
+    tier,
+    diffMs
+  };
+}
+
+function formatDurationLabel(minutes) {
+  if (!minutes || minutes <= 0) return "";
+  const isAr = state.lang === "ar";
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  if (h > 0 && m > 0) return isAr ? `${h} س ${m} د` : `${h}h ${m}m`;
+  if (h > 0) return isAr ? `${h} ساعة` : `${h}h`;
+  return isAr ? `${m} دقيقة` : `${m}m`;
+}
+
+function computeWorkloadStats() {
+  const todayStr = today();
+  const nowDate = new Date(`${todayStr}T00:00:00`);
+  const weekEnd = new Date(nowDate);
+  weekEnd.setDate(weekEnd.getDate() + 7);
+  const weekEndStr = weekEnd.toISOString().slice(0, 10);
+
+  let todayMinutes = 0;
+  let weekMinutes = 0;
+
+  for (const task of state.tasks) {
+    if (task.status === "Completed") continue;
+    const est = task.EstimatedMinutes ?? task.estimatedMinutes ?? 0;
+    if (!est) continue;
+    if (!task.dueDate || task.dueDate <= todayStr) {
+      todayMinutes += est;
+    }
+    if (!task.dueDate || task.dueDate <= weekEndStr) {
+      weekMinutes += est;
+    }
+  }
+  return { todayMinutes, weekMinutes };
+}
+
+function computeAchievements() {
+  const completedTasks = state.tasks.filter(t => t.status === "Completed");
+  const totalPomoMinutes = state.tasks.reduce((sum, t) => sum + (t.pomodoroMinutesSpent || 0), 0);
+  const totalPomoSessions = state.tasks.reduce((sum, t) => sum + (t.pomodoroSessionsCount || 0), 0);
+
+  const activeDays = new Set();
+  for (const t of completedTasks) {
+    const d = (t.updatedAtUtc || t.dueDate || "").slice(0, 10);
+    if (d) activeDays.add(d);
+  }
+  let streakDays = 0;
+  const cursor = new Date(`${today()}T00:00:00`);
+  if (!activeDays.has(today())) {
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  while (activeDays.has(cursor.toISOString().slice(0, 10))) {
+    streakDays += 1;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+
+  const coursesDone = state.courses.filter(c => {
+    const cTasks = state.tasks.filter(t => t.courseId === c.id);
+    return cTasks.length > 0 && cTasks.every(t => t.status === "Completed");
+  }).length;
+
+  const isAr = state.lang === "ar";
+  const badges = [
+    {
+      id: "first-step",
+      unlocked: completedTasks.length >= 1,
+      title: isAr ? "البداية القوية" : "First Step",
+      desc: isAr ? "إكمال أول مهمة" : "Complete 1 task"
+    },
+    {
+      id: "five-done",
+      unlocked: completedTasks.length >= 5,
+      title: isAr ? "منجز نشيط" : "Task Sprinter",
+      desc: isAr ? "إكمال 5 مهام" : "Complete 5 tasks"
+    },
+    {
+      id: "streak-3",
+      unlocked: streakDays >= 3,
+      title: isAr ? "استمرارية 3 أيام" : "3-Day Streak",
+      desc: isAr ? "مذاكرة 3 أيام متتالية" : "3 consecutive active days"
+    },
+    {
+      id: "pomo-pro",
+      unlocked: totalPomoSessions >= 4 || totalPomoMinutes >= 60,
+      title: isAr ? "تركيز عميق" : "Deep Focus",
+      desc: isAr ? "60 دقيقة بومودورو" : "60+ Pomodoro minutes"
+    },
+    {
+      id: "course-master",
+      unlocked: coursesDone >= 1,
+      title: isAr ? "بطل المادة" : "Course Finisher",
+      desc: isAr ? "إنهاء كل مهام مادة" : "Finish all tasks in a course"
+    }
+  ];
+
+  return { streakDays, completedCount: completedTasks.length, totalPomoMinutes, badges };
+}
+
+async function openTaskAttachment(taskId, fileName) {
+  try {
+    const token = getToken();
+    const res = await fetch(`/api/tasks/${taskId}/attachment`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {}
+    });
+    if (!res.ok) throw new Error(state.lang === "ar" ? "تعذر فتح الملف." : "Could not open file.");
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const win = window.open(url, "_blank", "noopener");
+    if (!win) {
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName || "attachment";
+      a.click();
+    }
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch (err) {
+    showToast(err.message, "error");
+  }
+}
+
+// -------------------------------------------------------------
 // Authentication Views
 // -------------------------------------------------------------
-function authView(register = false) {
+function authView(register = false, initialError = "") {
   updateThemeAndLang();
   root.innerHTML = `
     <div class="tm-auth-container">
@@ -733,6 +1067,16 @@ function authView(register = false) {
             <button class="tm-auth-switch-btn ${register ? "active" : ""}" data-auth="register">${t("createAccount")}</button>
           </div>
           <div id="tm-message" class="tm-alert error" hidden></div>
+          <button type="button" id="google-auth-btn" class="tm-btn-google">
+            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+            <span>${t("continueWithGoogle")}</span>
+          </button>
+          <div class="tm-auth-divider"><span>${t("orDivider")}</span></div>
           <form id="auth-form" class="tm-auth-form">
             ${register ? `
               <div class="tm-form-group">
@@ -761,6 +1105,21 @@ function authView(register = false) {
   };
 
   root.querySelectorAll("[data-auth]").forEach(button => button.onclick = () => authView(button.dataset.auth === "register"));
+
+  const msgBox = root.querySelector("#tm-message");
+  if (initialError && msgBox) {
+    msgBox.textContent = initialError;
+    msgBox.hidden = false;
+  }
+
+  const googleBtn = root.querySelector("#google-auth-btn");
+  if (googleBtn) {
+    googleBtn.onclick = () => {
+      googleBtn.disabled = true;
+      const returnUrl = encodeURIComponent(window.location.pathname || "/");
+      window.location.assign(`/api/auth/google-login?returnUrl=${returnUrl}`);
+    };
+  }
 
   const authForm = root.querySelector("#auth-form");
   bindLiveValidation(authForm);
@@ -794,7 +1153,7 @@ function authView(register = false) {
         token: null
       });
       localStorage.setItem("taskmate.lastEmail", values.email);
-      if (register) return verificationView(data.email || values.email, data.message);
+      if (register && !data.accessToken) return verificationView(data.email || values.email, data.message);
       sessionStorage.setItem(tokenKey, data.accessToken);
       state.user = data.user;
       await loadData();
@@ -899,6 +1258,7 @@ async function loadData() {
     state.schedule = scheduleRes || [];
     state.reminders = remindersRes || [];
     state.dashboardData = dashRes || null;
+    notifyDueReminders(state.reminders);
     appView();
   } catch (err) {
     if (err?.status === 401 || !getToken()) {
@@ -945,6 +1305,7 @@ function appView() {
           ${navButton("courses", t("courses"), icon("courses"), `<span class="tm-nav-badge">${state.courses.length}</span>`)}
           ${navButton("calendar", t("calendar"), icon("calendar"))}
           ${navButton("schedule", t("schedule"), icon("schedule"))}
+          ${navButton("exams", t("exams"), icon("exams"), `<span class="tm-nav-badge">${state.tasks.filter(x => x.category === "Exam" && x.status !== "Completed").length}</span>`)}
           ${navButton("pomodoro", t("pomodoro"), icon("pomodoro"))}
           <span class="tm-nav-section-title">${t("settings")}</span>
           ${navButton("settings", t("settings"), icon("settings"))}
@@ -1045,6 +1406,7 @@ function appView() {
   };
 
   renderCurrent();
+  startReminderWatcher();
 }
 
 function renderRemindersDropdown() {
@@ -1053,7 +1415,11 @@ function renderRemindersDropdown() {
     <div class="tm-reminders-dropdown" onclick="event.stopPropagation()">
       <div class="tm-reminders-dropdown-header">
         <h4>${t("remindersList")}</h4>
-        <span class="tm-badge">${items.length}</span>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button type="button" class="tm-btn-secondary" data-action="test-reminder-sound" title="Test reminder sound" style="padding:4px 8px; font-size:0.75rem;">🔔</button>
+          <button type="button" class="tm-btn-secondary" data-action="toggle-reminder-sound" title="${state.notificationSoundEnabled ? "Mute reminder sound" : "Enable reminder sound"}" style="padding:4px 8px; font-size:0.75rem;">${state.notificationSoundEnabled ? "🔊" : "🔇"}</button>
+          <span class="tm-badge">${items.length}</span>
+        </div>
       </div>
       <div style="display:flex; flex-direction:column; gap:8px; max-height:280px; overflow-y:auto; padding-right:2px;">
         ${items.length === 0 ? `<p style="font-size:0.85rem; color:var(--tm-text-muted); padding:10px 0;">${t("noReminders")}</p>` : ""}
@@ -1084,6 +1450,7 @@ function renderCurrent() {
     case "courses": coursesView(page); break;
     case "calendar": calendarView(page); break;
     case "schedule": scheduleView(page); break;
+    case "exams": examModeView(page); break;
     case "pomodoro": pomodoroView(page); break;
     case "settings": settingsView(page); break;
     default: dashboardView(page);
@@ -1098,7 +1465,7 @@ function dashboardView(page) {
   const d = state.dashboardData || {
     totalTasks: all.length,
     completedTasks: all.filter(t => t.status === "Completed").length,
-    overdueTasks: all.filter(t => t.status !== "Completed" && t.dueDate && t.dueDate < today()).length,
+    overdueTasks: all.filter(isTaskOverdue).length,
     todayTasks: all.filter(t => t.dueDate === today() || t.startDate === today()).length,
     completionPercent: all.length ? Math.round(all.filter(t => t.status === "Completed").length / all.length * 100) : 0,
     coursesStats: [],
@@ -1110,8 +1477,35 @@ function dashboardView(page) {
 
   const goal = d.currentWeeklyGoal;
   const grades = d.gradesSummary;
+  const workload = computeWorkloadStats();
+  const achievements = computeAchievements();
 
   page.innerHTML = `
+    <!-- Smart Study Plan & Workload Banner -->
+    <div class="tm-card tm-dash-planner-bar">
+      <div class="tm-dash-planner-info">
+        <div class="tm-dash-workload-pills">
+          <div class="tm-workload-pill">
+            ${icon("clock")}
+            <span>${t("dailyWorkload")}: <strong>${formatDurationLabel(workload.todayMinutes) || (state.lang === "ar" ? "0 د" : "0m")}</strong></span>
+          </div>
+          <div class="tm-workload-pill">
+            ${icon("calendar")}
+            <span>${t("weeklyWorkload")}: <strong>${formatDurationLabel(workload.weekMinutes) || (state.lang === "ar" ? "0 د" : "0m")}</strong></span>
+          </div>
+          <div class="tm-workload-pill streak">
+            ${icon("flame")}
+            <span><strong>${achievements.streakDays}</strong> ${t("daysStreak")}</span>
+          </div>
+        </div>
+      </div>
+      <div class="tm-dash-planner-actions">
+        <button type="button" class="tm-btn-primary tm-plan-day-btn" id="btn-plan-day">
+          ${icon("wand")} <span>${t("planMyDay")}</span>
+        </button>
+      </div>
+    </div>
+
     <!-- Top Stats Grid -->
     <div class="tm-stats-grid">
       <div class="tm-card tm-stat-card clickable" data-stat-filter="all" title="${t("totalTasks")}">
@@ -1131,7 +1525,7 @@ function dashboardView(page) {
       </div>
       <div class="tm-card tm-stat-card clickable" data-stat-filter="overdue" title="${t("overdueTasks")}">
         <div class="tm-stat-header"><span class="tm-stat-label">${t("overdueTasks")}</span><div class="tm-stat-icon-wrapper rose">${icon("alert")}</div></div>
-        <strong class="tm-stat-value">${d.overdueTasks}</strong>
+        <strong class="tm-stat-value">${all.length ? all.filter(isTaskOverdue).length : (d.overdueTasks || 0)}</strong>
         <span class="tm-stat-meta">${t("overdueTasks")}</span>
       </div>
     </div>
@@ -1160,6 +1554,31 @@ function dashboardView(page) {
       </div>
     </div>
 
+    <!-- Achievement System & Streak -->
+    <section class="tm-card tm-achievements-card">
+      <div class="tm-achievements-header">
+        <div>
+          <h3 style="margin:0 0 4px 0; font-size:1.05rem; display:flex; align-items:center; gap:8px;">
+            ${icon("award")} ${t("achievements")}
+          </h3>
+          <p style="margin:0; font-size:0.83rem; color:var(--tm-text-secondary);">
+            ${t("studyStreak")}: <strong>${achievements.streakDays} ${t("daysStreak")}</strong> · ${achievements.badges.filter(b => b.unlocked).length}/${achievements.badges.length} ${t("badgesEarned")}
+          </p>
+        </div>
+      </div>
+      <div class="tm-badges-grid">
+        ${achievements.badges.map(b => `
+          <div class="tm-badge-card ${b.unlocked ? "unlocked" : "locked"}">
+            <div class="tm-badge-icon">${b.unlocked ? icon("award") : icon("star")}</div>
+            <div class="tm-badge-meta">
+              <strong>${esc(b.title)}</strong>
+              <span>${esc(b.desc)}</span>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    </section>
+
     <!-- Analytics Grid (Chart & Priorities) -->
     <div class="tm-analytics-grid">
       <!-- Incomplete Tasks by Priority -->
@@ -1183,21 +1602,38 @@ function dashboardView(page) {
 
       <!-- Weekly Completed Tasks Chart -->
       <div class="tm-card tm-analytics-card">
-        <h2>Weekly Activity</h2>
-        <p style="color:var(--tm-text-muted); font-size:0.85rem; margin-bottom:14px;">Tasks completed during past 7 days</p>
-        <div style="display:flex; align-items:flex-end; justify-content:space-between; height:140px; padding-top:20px; gap:8px;">
-          ${(d.weeklyCompletions || []).map(day => {
-            const maxC = Math.max(1, ...(d.weeklyCompletions || []).map(x => x.completedCount));
-            const h = Math.round((day.completedCount / maxC) * 100);
-            return `
-              <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;">
-                <span style="font-size:0.75rem; font-weight:700; color:var(--tm-primary);">${day.completedCount}</span>
-                <div style="width:100%; max-width:24px; height:${Math.max(8, h)}px; background:var(--tm-primary); border-radius:4px;"></div>
-                <span style="font-size:0.75rem; color:var(--tm-text-muted);">${esc(day.dayName)}</span>
-              </div>
-            `;
-          }).join("")}
-        </div>
+        <h2>${t("weeklyActivity")}</h2>
+        <p>${t("weeklyActivityDesc")}</p>
+        ${(() => {
+          const fallbackDays = Array.from({ length: 7 }, (_, idx) => {
+            const dt = new Date();
+            dt.setDate(dt.getDate() - (6 - idx));
+            const key = dateKey(dt);
+            const count = all.filter(task => task.status === "Completed" && toDateKey(task.updatedAtUtc || task.dueDate) === key).length;
+            return { date: key, dayName: DAY_NAMES[dt.getDay()].slice(0, 3), completedCount: count };
+          });
+          const weeklyDays = (d.weeklyCompletions && d.weeklyCompletions.length) ? d.weeklyCompletions : fallbackDays;
+          const maxC = Math.max(1, ...weeklyDays.map(x => Number(x.completedCount) || 0));
+          const todayStr = today();
+          return `
+            <div class="tm-weekly-chart" dir="ltr">
+              ${weeklyDays.map((day, idx) => {
+                const count = Number(day.completedCount) || 0;
+                const barPx = count === 0 ? 4 : Math.max(24, Math.round((count / maxC) * 108));
+                const isToday = toDateKey(day.date) === todayStr || (!day.date && idx === weeklyDays.length - 1);
+                return `
+                  <div class="tm-weekly-bar-col${count > 0 ? " has-activity" : ""}${isToday ? " is-today" : ""}" title="${esc(day.dayName)}: ${count}">
+                    <span class="tm-weekly-bar-count${count === 0 ? " is-zero" : ""}">${count}</span>
+                    <div class="tm-weekly-bar-track">
+                      <div class="tm-weekly-bar-fill${count === 0 ? " is-zero" : ""}" style="height:${barPx}px"></div>
+                    </div>
+                    <span class="tm-weekly-bar-label">${esc(day.dayName)}</span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+        })()}
       </div>
     </div>
 
@@ -1243,6 +1679,8 @@ function dashboardView(page) {
       `}
     </section>
   `;
+
+  page.querySelector("#btn-plan-day")?.addEventListener("click", () => openSmartStudyPlanModal());
 
   page.querySelectorAll("[data-stat-filter]").forEach(card => {
     card.onclick = () => {
@@ -1290,7 +1728,7 @@ function tasksView(page) {
     if (state.filterView === "today" && t.dueDate !== today() && t.startDate !== today()) return false;
     if (state.filterView === "week" && (!t.dueDate || t.dueDate < today() || t.dueDate > getWeekEnd())) return false;
     if (state.filterView === "weekgoal" && !isCompletedThisWeek(t)) return false;
-    if (state.filterView === "overdue" && (t.status === "Completed" || !t.dueDate || t.dueDate >= today())) return false;
+    if (state.filterView === "overdue" && !isTaskOverdue(t)) return false;
     if (state.filterView === "completed" && t.status !== "Completed") return false;
     if (state.filterView === "nodate" && (t.dueDate || t.startDate)) return false;
 
@@ -1371,7 +1809,7 @@ function tasksView(page) {
       <div class="tm-tasks-header">
         <div>
           <h2>${t("myTasks")} (${filtered.length})</h2>
-          <p>${t("appName")}</p>
+          <p>${state.lang === "ar" ? "أدر مهامك الدراسية ومواعيد التسليم والأولويات." : "Manage your assignments, deadlines, and priorities."}</p>
         </div>
         <button type="button" class="tm-btn-primary" data-action="new-task">+ ${t("addTask")}</button>
       </div>
@@ -1445,42 +1883,62 @@ function renderTaskRow(tItem) {
         ` : ""}
       </div>
 
-      <!-- Attachment Button -->
-      ${tItem.attachmentUrl ? `
-        <a href="${esc(tItem.attachmentUrl)}" target="_blank" rel="noopener noreferrer" class="tm-attachment-link">
-          ${icon("link")} ${t("openAttachment")}
-        </a>
-      ` : ""}
+      <div class="tm-task-right">
+        <!-- Attachment Buttons -->
+        ${tItem.attachmentFileName ? `
+          <button type="button" class="tm-attachment-link" data-open-file="${tItem.id}" data-file-name="${esc(tItem.attachmentFileName)}">
+            ${icon("paperclip")} <span>${esc(tItem.attachmentFileName)}</span>
+          </button>
+        ` : ""}
+        ${tItem.attachmentUrl ? `
+          <a href="${esc(tItem.attachmentUrl)}" target="_blank" rel="noopener noreferrer" class="tm-attachment-link">
+            ${icon("link")} ${t("openAttachment")}
+          </a>
+        ` : ""}
 
-      <!-- Grade Badge -->
-      ${tItem.actualGrade != null ? `
-        <span class="tm-grade-badge">
-          ${tItem.actualGrade}%
+        <!-- Estimated Time Badge -->
+        ${tItem.estimatedMinutes ? `
+          <span class="tm-est-badge" title="${t("estimatedTime")}">
+            ${icon("clock")} <span>${formatDurationLabel(tItem.estimatedMinutes)}</span>
+          </span>
+        ` : ""}
+
+        <!-- Deadline Countdown -->
+        ${(() => {
+          const cd = formatDeadlineCountdown(tItem);
+          return cd ? `<span class="tm-countdown-pill ${cd.tier}">${esc(cd.text)}</span>` : "";
+        })()}
+
+        <!-- Grade Badge -->
+        ${tItem.actualGrade != null ? `
+          <span class="tm-grade-badge">
+            ${tItem.actualGrade}%
+          </span>
+        ` : ""}
+
+        <!-- Priority Badge -->
+        <span class="tm-badge ${priorityClass(tItem.priority)}">
+          ${priorityLabels[uiLang()][tItem.priority] || tItem.priority}
         </span>
-      ` : ""}
 
-      <!-- Priority Badge -->
-      <span class="tm-badge ${priorityClass(tItem.priority)}">
-        ${priorityLabels[uiLang()][tItem.priority] || tItem.priority}
-      </span>
+        <!-- Date with Calendar/Schedule Link -->
+        ${(tItem.dueDate || tItem.startDate) ? `
+          <button type="button" class="tm-task-date-btn" data-jump-cal="${tItem.dueDate || tItem.startDate}" title="${state.lang === 'ar' ? 'عرض هذا اليوم في التقويم والجدول' : 'View this day in Calendar & Schedule'}">
+            ${icon("calendar")} <span>${esc(taskDates(tItem))}</span>
+          </button>
+        ` : `<span class="tm-task-date">${esc(taskDates(tItem))}</span>`}
 
-      <!-- Date with Calendar/Schedule Link -->
-      ${(tItem.dueDate || tItem.startDate) ? `
-        <button type="button" class="tm-task-date-btn" data-jump-cal="${tItem.dueDate || tItem.startDate}" title="${state.lang === 'ar' ? 'عرض هذا اليوم في التقويم والجدول' : 'View this day in Calendar & Schedule'}">
-          ${icon("calendar")} <span>${esc(taskDates(tItem))}</span>
-        </button>
-      ` : `<span class="tm-task-date">${esc(taskDates(tItem))}</span>`}
+        <!-- Status Badge -->
+        <span class="tm-badge status-${tItem.status === "InProgress" ? "in-progress" : String(tItem.status || "todo").toLowerCase()}">
+          ${statusLabels[uiLang()][tItem.status] || esc(tItem.status)}
+        </span>
 
-      <!-- Status Badge -->
-      <span class="tm-badge status-${tItem.status === "InProgress" ? "in-progress" : String(tItem.status || "todo").toLowerCase()}">
-        ${statusLabels[uiLang()][tItem.status] || esc(tItem.status)}
-      </span>
-
-      <!-- Action Buttons -->
-      <div class="tm-task-actions">
-        <button class="tm-task-action-btn" data-pomo="${tItem.id}" title="${t("pomodoro")}">${icon("pomodoro")}</button>
-        <button class="tm-task-action-btn" data-edit="${tItem.id}" title="${t("editTask")}">${icon("edit")}</button>
-        <button class="tm-task-action-btn delete" data-delete="${tItem.id}" title="Delete">${icon("trash")}</button>
+        <!-- Action Buttons -->
+        <div class="tm-task-actions">
+          <button class="tm-task-action-btn" data-pomo="${tItem.id}" title="${t("pomodoro")}">${icon("pomodoro")}</button>
+          <button class="tm-task-action-btn" data-edit="${tItem.id}" title="${t("editTask")}">${icon("edit")}</button>
+          <button class="tm-task-action-btn delete" data-delete="${tItem.id}" title="Delete">${icon("trash")}</button>
+        </div>
       </div>
     </div>
   `;
@@ -1659,7 +2117,102 @@ function calendarView(page) {
     };
   });
 
+  bindDragAndDrop(page);
   bindTaskActions(page);
+}
+
+async function moveTaskToDate(taskId, newDate) {
+  const task = state.tasks.find(tItem => String(tItem.id) === String(taskId));
+  if (!task || !newDate || task.dueDate === newDate) return;
+  const startDate = task.startDate && task.startDate > newDate ? newDate : task.startDate;
+  try {
+    await api(`/api/tasks/${task.id}`, {
+      method: "PUT",
+      body: JSON.stringify({
+        title: task.title,
+        description: task.description,
+        startDate: startDate || null,
+        dueDate: newDate,
+        dueTime: task.dueTime || null,
+        priority: task.priority,
+        status: task.status,
+        category: task.category,
+        courseId: task.courseId || null,
+        attachmentUrl: task.attachmentUrl || null,
+        estimatedMinutes: task.estimatedMinutes || null,
+        reminderMinutesBefore: task.reminderMinutesBefore ?? null,
+        reminderDateTime: task.reminderDateTime || null,
+        expectedGrade: task.expectedGrade ?? null,
+        actualGrade: task.actualGrade ?? null
+      })
+    });
+    showToast(state.lang === "ar" ? `تم نقل المهمة إلى ${newDate}` : `Moved task to ${newDate}`);
+    await loadData();
+  } catch (err) {
+    showToast(err.message, "error");
+  }
+}
+
+async function moveScheduleItemToDay(scheduleId, newDayInt) {
+  const item = state.schedule.find(s => String(s.id) === String(scheduleId));
+  if (!item || Number.isNaN(newDayInt) || dayIndex(item.dayOfWeek) === newDayInt) return;
+  try {
+    await api(`/api/schedule/${item.id}`, {
+      method: "PUT",
+      body: JSON.stringify({
+        title: item.title,
+        courseId: item.courseId || null,
+        dayOfWeek: newDayInt,
+        startTime: item.startTime,
+        endTime: item.endTime,
+        locationOrLink: item.locationOrLink || null
+      })
+    });
+    showToast(state.lang === "ar" ? "تم نقل المحاضرة لليوم الجديد" : "Moved class to new day");
+    await loadData();
+  } catch (err) {
+    showToast(err.message, "error");
+  }
+}
+
+function bindDragAndDrop(scope) {
+  scope.querySelectorAll("[data-drag-task]").forEach(el => {
+    el.addEventListener("dragstart", e => {
+      e.dataTransfer.setData("text/tm-task", el.dataset.dragTask);
+      e.dataTransfer.effectAllowed = "move";
+      el.classList.add("is-dragging");
+    });
+    el.addEventListener("dragend", () => el.classList.remove("is-dragging"));
+  });
+
+  scope.querySelectorAll("[data-drag-sched]").forEach(el => {
+    el.addEventListener("dragstart", e => {
+      e.dataTransfer.setData("text/tm-sched", el.dataset.dragSched);
+      e.dataTransfer.effectAllowed = "move";
+      el.classList.add("is-dragging");
+    });
+    el.addEventListener("dragend", () => el.classList.remove("is-dragging"));
+  });
+
+  scope.querySelectorAll(".tm-cal-day-cell[data-day], .tm-cal-week-day-col[data-day], .tm-schedule-day-column[data-sched-date]").forEach(zone => {
+    zone.addEventListener("dragover", e => {
+      e.preventDefault();
+      zone.classList.add("is-drag-over");
+    });
+    zone.addEventListener("dragleave", () => zone.classList.remove("is-drag-over"));
+    zone.addEventListener("drop", e => {
+      e.preventDefault();
+      zone.classList.remove("is-drag-over");
+      const taskId = e.dataTransfer.getData("text/tm-task");
+      const schedId = e.dataTransfer.getData("text/tm-sched");
+      if (taskId) {
+        const targetDate = zone.dataset.day || zone.dataset.schedDate;
+        if (targetDate) moveTaskToDate(taskId, targetDate);
+      } else if (schedId && zone.dataset.schedDayInt !== undefined) {
+        moveScheduleItemToDay(schedId, Number(zone.dataset.schedDayInt));
+      }
+    });
+  });
 }
 
 function renderMonthCalendar(cursor) {
@@ -1701,7 +2254,7 @@ function renderMonthCalendar(cursor) {
                 ${list.slice(0, 3).map(taskItem => {
                   const isDone = taskItem.status === "Completed";
                   return `
-                    <button type="button" class="tm-cal-task-pill priority-${priorityClass(taskItem.priority)} ${isDone ? "completed" : ""}" data-edit="${taskItem.id}" style="${taskItem.courseColor && !isDone ? `border-inline-start: 3px solid ${esc(taskItem.courseColor)};` : ""}" title="${esc(taskItem.title)} ${isDone ? `(${state.lang === 'ar' ? 'مكتملة' : 'Completed'})` : ''}">
+                    <button type="button" draggable="true" data-drag-task="${taskItem.id}" class="tm-cal-task-pill priority-${priorityClass(taskItem.priority)} ${isDone ? "completed" : ""}" data-edit="${taskItem.id}" style="${taskItem.courseColor && !isDone ? `border-inline-start: 3px solid ${esc(taskItem.courseColor)};` : ""}" title="${esc(taskItem.title)} ${isDone ? `(${state.lang === 'ar' ? 'مكتملة' : 'Completed'})` : ''}">
                       ${isDone ? `<span class="tm-cal-check-badge">✓</span>` : ""}${taskItem.dueTime ? `<span style="font-size:0.7em; opacity:0.8; margin-inline-end:2px;">${formatTime(taskItem.dueTime)}</span> ` : ""}<span class="tm-cal-pill-title">${esc(taskItem.title)}</span>
                     </button>
                   `;
@@ -1754,7 +2307,7 @@ function renderWeekCalendar(cursor) {
                 ${list.map(taskItem => {
                   const isDone = taskItem.status === "Completed";
                   return `
-                    <button type="button" class="tm-cal-task-pill priority-${priorityClass(taskItem.priority)} ${isDone ? "completed" : ""}" data-edit="${taskItem.id}" style="width:100%; text-align:start; ${taskItem.courseColor && !isDone ? `border-inline-start: 3px solid ${esc(taskItem.courseColor)};` : ""}" title="${esc(taskItem.title)} ${isDone ? `(${state.lang === 'ar' ? 'مكتملة' : 'Completed'})` : ''}">
+                    <button type="button" draggable="true" data-drag-task="${taskItem.id}" class="tm-cal-task-pill priority-${priorityClass(taskItem.priority)} ${isDone ? "completed" : ""}" data-edit="${taskItem.id}" style="width:100%; text-align:start; ${taskItem.courseColor && !isDone ? `border-inline-start: 3px solid ${esc(taskItem.courseColor)};` : ""}" title="${esc(taskItem.title)} ${isDone ? `(${state.lang === 'ar' ? 'مكتملة' : 'Completed'})` : ''}">
                       ${isDone ? `<span class="tm-cal-check-badge">✓</span>` : ""}${taskItem.dueTime ? `<span style="font-size:0.75em; opacity:0.8; margin-inline-end:3px;">${formatTime(taskItem.dueTime)}</span> ` : ""}<span class="tm-cal-pill-title">${esc(taskItem.title)}</span>
                     </button>
                   `;
@@ -1838,25 +2391,25 @@ function scheduleView(page) {
       <div class="tm-tasks-header">
         <div>
           <h2>${t("schedule")}</h2>
-          <p>${t("appName")}</p>
+          <p>${state.lang === "ar" ? "محاضراتك الأسبوعية والمهام المستحقة لكل يوم." : "Your weekly classes, study blocks, and due tasks."}</p>
         </div>
         <button class="tm-btn-primary" id="btn-add-schedule">+ ${t("addScheduleItem")}</button>
       </div>
 
       <!-- Week Navigation Bar -->
-      <div class="tm-schedule-nav-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <div style="display:flex; align-items:center; gap:8px;">
+      <div class="tm-schedule-nav-bar">
+        <div class="tm-schedule-nav-controls">
           <button class="tm-cal-nav-btn" id="sched-prev-week" title="${t("prevWeek")}">‹</button>
           <button class="tm-btn-secondary" id="sched-current-week">${t("currentWeek")}</button>
           <button class="tm-cal-nav-btn" id="sched-next-week" title="${t("nextWeek")}">›</button>
-          <strong style="margin-inline-start:8px; font-size:1rem; color:var(--tm-text-primary);">${weekTitle}</strong>
+          <strong class="tm-schedule-week-title">${weekTitle}</strong>
         </div>
-        <button type="button" class="tm-btn-secondary" id="sched-to-cal-btn" style="padding:6px 14px; font-size:0.85rem; display:inline-flex; align-items:center; gap:6px;" title="${t("calendar")}">
+        <button type="button" class="tm-btn-secondary tm-schedule-cal-btn" id="sched-to-cal-btn" title="${t("calendar")}">
           ${icon("calendar")} <span>${t("calendar")}</span>
         </button>
       </div>
 
-      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:14px; margin-top:16px;">
+      <div class="tm-week-grid">
         ${weekDays.map(dayDate => {
           const dayInt = dayDate.getDay();
           const dateKey = dateToKey(dayDate);
@@ -1865,74 +2418,78 @@ function scheduleView(page) {
           const dayTasks = state.tasks.filter(task => taskFallsOnDate(task, dateKey));
 
           return `
-            <div class="tm-schedule-day-column ${isToday ? "today" : ""}">
-              <div class="tm-schedule-day-title" style="display:flex; justify-content:space-between; align-items:center;">
-                <span>${daysOfWeekNames[uiLang()][dayInt]}</span>
-                <button type="button" class="tm-btn-subtle" data-sched-jump-day="${dateKey}" title="${state.lang === 'ar' ? 'عرض هذا اليوم في التقويم' : 'View this day in Calendar'}" style="font-weight:700; ${isToday ? "color:var(--tm-primary);" : "color:var(--tm-text-secondary);"} cursor:pointer; background:none; border:none; padding:0; font:inherit;">
+            <div class="tm-schedule-day-column ${isToday ? "today" : ""}" data-sched-day-int="${dayInt}" data-sched-date="${dateKey}">
+              <div class="tm-schedule-day-title">
+                <div class="tm-schedule-day-name-row">
+                  <span>${daysOfWeekNames[uiLang()][dayInt]}</span>
+                  ${isToday ? `<span class="tm-schedule-today-pill">${t("today")}</span>` : ""}
+                </div>
+                <button type="button" class="tm-btn-subtle tm-schedule-day-jump" data-sched-jump-day="${dateKey}" title="${state.lang === 'ar' ? 'عرض هذا اليوم في التقويم' : 'View this day in Calendar'}">
                   ${dateLabel(dateKey)} ↗
                 </button>
               </div>
 
               <!-- Classes -->
-              <div style="display:flex; flex-direction:column; gap:8px;">
+              <div class="tm-schedule-classes-list">
                 ${dayClasses.map(item => {
                   const cTasks = item.courseId ? state.tasks.filter(t => t.courseId === item.courseId && t.status !== "Completed") : [];
+                  const accent = esc(item.courseColor || "var(--tm-primary)");
                   return `
-                  <div class="tm-schedule-card" style="border-inline-start: 3px solid ${esc(item.courseColor || "var(--tm-primary)")}">
-                    <span class="tm-schedule-card-time">${esc(item.startTime)} - ${esc(item.endTime)}</span>
+                  <div class="tm-schedule-card" draggable="true" data-drag-sched="${item.id}" style="border-inline-start: 3px solid ${accent}">
+                    <div class="tm-schedule-card-top">
+                      <span class="tm-schedule-card-time">${esc(item.startTime)} - ${esc(item.endTime)}</span>
+                      <div class="tm-schedule-card-actions">
+                        <button class="tm-task-action-btn" data-edit-schedule="${item.id}" title="${t("editScheduleItem")}">${icon("edit")}</button>
+                        <button class="tm-task-action-btn delete" data-delete-schedule="${item.id}" title="Delete">${icon("trash")}</button>
+                      </div>
+                    </div>
                     <span class="tm-schedule-card-title">${esc(item.title)}</span>
-                    ${item.courseName ? `<span style="font-size:0.75rem; color:${esc(item.courseColor || "inherit")}">${esc(item.courseName)}</span>` : ""}
+                    ${item.courseName ? `<span class="tm-schedule-card-course" style="color:${accent}; background:${item.courseColor ? `${esc(item.courseColor)}18` : "var(--tm-primary-light)"}">${esc(item.courseName)}</span>` : ""}
                     ${item.locationOrLink ? `<span class="tm-schedule-card-loc">${icon("mapPin")} ${esc(item.locationOrLink)}</span>` : ""}
                     ${cTasks.length > 0 ? `
-                      <div style="margin-top:3px;">
-                        <button type="button" class="tm-btn-subtle" data-filter-course="${item.courseId}" style="font-size:0.7rem; color:var(--tm-primary); padding:1px 5px; border-radius:4px; background:var(--tm-primary-light); cursor:pointer;" title="${state.lang === 'ar' ? 'عرض مهام المادة' : 'View course tasks'}">
-                          ${cTasks.length} ${state.lang === 'ar' ? 'مهام مطلوبة للمادة' : 'active tasks for course'} ↗
-                        </button>
-                      </div>
+                      <button type="button" class="tm-btn-subtle tm-schedule-course-tasks-btn" data-filter-course="${item.courseId}" title="${state.lang === 'ar' ? 'عرض مهام المادة' : 'View course tasks'}">
+                        ${cTasks.length} ${state.lang === 'ar' ? 'مهام نشطة' : 'active tasks'} ↗
+                      </button>
                     ` : ""}
-                    <div style="display:flex; justify-content:flex-end; gap:4px; margin-top:4px;">
-                      <button class="tm-task-action-btn" data-edit-schedule="${item.id}" title="${t("editScheduleItem")}">${icon("edit")}</button>
-                      <button class="tm-task-action-btn delete" data-delete-schedule="${item.id}" title="Delete">${icon("trash")}</button>
-                    </div>
                   </div>
                 `;
-                }).join("") || `<span style="font-size:0.8rem; color:var(--tm-text-muted); padding:4px 0;">${t("noScheduleFound")}</span>`}
+                }).join("") || `<div class="tm-schedule-empty">${t("noScheduleFound")}</div>`}
               </div>
 
               <!-- Tasks Due on this Day -->
-              <div style="margin-top:10px; border-top:1px dashed var(--tm-border-light); padding-top:8px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                  <span style="font-size:0.75rem; font-weight:700; color:var(--tm-text-muted);">
-                    ${t("tasksDue")} (${dayTasks.length})
+              <div class="tm-schedule-tasks-section">
+                <div class="tm-schedule-tasks-header">
+                  <span class="tm-schedule-tasks-label">
+                    ${t("tasksDue")} <span class="tm-schedule-tasks-count">${dayTasks.length}</span>
                   </span>
-                  <button type="button" class="tm-btn-subtle" data-add-task-day="${dateKey}" style="font-size:0.72rem; padding:2px 6px; color:var(--tm-primary); cursor:pointer;" title="${t("addTask")}">
+                  <button type="button" class="tm-btn-subtle tm-schedule-tasks-add" data-add-task-day="${dateKey}" title="${t("addTask")}">
                     + ${t("addTask")}
                   </button>
                 </div>
-                <div style="display:flex; flex-direction:column; gap:5px;">
+                <div class="tm-schedule-tasks-list">
                   ${dayTasks.map(tItem => {
                     const isDone = tItem.status === "Completed";
                     return `
-                    <div class="tm-schedule-task-item ${isDone ? "completed" : ""}" data-edit="${tItem.id}" title="${esc(tItem.title)}" style="cursor:pointer;">
-                      <div style="display:flex; align-items:center; gap:6px; min-width:0; overflow:hidden;">
+                    <div class="tm-schedule-task-item ${isDone ? "completed" : ""}" draggable="true" data-drag-task="${tItem.id}" data-edit="${tItem.id}" title="${esc(tItem.title)}">
+                      <div class="tm-schedule-task-main">
                         <button class="tm-task-check-btn ${isDone ? "done" : ""}" data-toggle="${tItem.id}" style="width:16px; height:16px;" onclick="event.stopPropagation()">${isDone ? icon("check") : ""}</button>
-                        <span style="font-size:0.78rem; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; ${isDone ? "text-decoration:line-through; opacity:0.65;" : ""}">${esc(tItem.title)}</span>
+                        <span class="tm-schedule-task-title">${esc(tItem.title)}</span>
                       </div>
-                      <div style="display:flex; align-items:center; gap:4px; margin-inline-start:auto;">
-                        ${tItem.courseName ? `<span class="tm-course-tag-mini" style="font-size:0.65rem; padding:1px 4px; border-radius:4px; background:${esc(tItem.courseColor || "var(--tm-primary)")}22; color:${esc(tItem.courseColor || "var(--tm-primary)")};">${esc(tItem.courseName)}</span>` : ""}
-                        ${tItem.dueTime ? `<span style="font-size:0.7rem; color:var(--tm-primary); font-weight:600;">${formatTime(tItem.dueTime)}</span>` : ""}
+                      <div class="tm-schedule-task-meta">
+                        ${tItem.courseName ? `<span class="tm-course-tag-mini" style="background:${esc(tItem.courseColor || "var(--tm-primary)")}22; color:${esc(tItem.courseColor || "var(--tm-primary)")};">${esc(tItem.courseName)}</span>` : ""}
+                        ${tItem.dueTime ? `<span class="tm-schedule-task-time">${formatTime(tItem.dueTime)}</span>` : ""}
                       </div>
                     </div>
                   `;
-                  }).join("") || `<span style="font-size:0.75rem; color:var(--tm-text-muted);">-</span>`}
+                  }).join("") || `<span class="tm-schedule-tasks-empty">${state.lang === "ar" ? "لا توجد مهام" : "No tasks"}</span>`}
                 </div>
               </div>
 
-              <div style="display:flex; gap:6px; margin-top:auto; padding-top:10px;">
-                <button class="tm-btn-secondary" data-add-sched-day="${dayInt}" style="flex:1; font-size:0.72rem; padding:4px 6px;" title="${t("addScheduleItem")}">
+              <div class="tm-schedule-col-actions">
+                <button class="tm-btn-secondary tm-schedule-col-btn" data-add-sched-day="${dayInt}" title="${t("addScheduleItem")}">
                   + ${state.lang === "ar" ? "محاضرة" : "Class"}
                 </button>
-                <button class="tm-btn-secondary" data-add-task-day="${dateKey}" style="flex:1; font-size:0.72rem; padding:4px 6px;" title="${t("addTask")}">
+                <button class="tm-btn-secondary tm-schedule-col-btn" data-add-task-day="${dateKey}" title="${t("addTask")}">
                   + ${state.lang === "ar" ? "مهمة" : "Task"}
                 </button>
               </div>
@@ -1995,6 +2552,204 @@ function scheduleView(page) {
     btn.onclick = () => deleteSchedule(btn.dataset.deleteSchedule);
   });
 
+  bindDragAndDrop(page);
+  bindTaskActions(page);
+}
+
+// -------------------------------------------------------------
+// 5b. Smart Study Plan & Exam Mode
+// -------------------------------------------------------------
+function buildSmartStudyPlan() {
+  const priorityScore = { High: 30, Medium: 15, Low: 5 };
+  const todayStr = today();
+  const pending = state.tasks.filter(x => x.status !== "Completed");
+
+  const scored = pending.map(item => {
+    let urgency = 0;
+    if (item.dueDate) {
+      if (item.dueDate < todayStr) urgency = 60;
+      else if (item.dueDate === todayStr) urgency = 45;
+      else {
+        const diffDays = Math.ceil((new Date(`${item.dueDate}T00:00:00`) - new Date(`${todayStr}T00:00:00`)) / 86400000);
+        urgency = Math.max(0, 35 - diffDays * 3);
+      }
+    }
+    const est = item.estimatedMinutes || 45;
+    const score = urgency + (priorityScore[item.priority] || 10) + (item.category === "Exam" ? 12 : 0);
+    return { task: item, score, est };
+  });
+
+  scored.sort((a, b) => b.score - a.score || a.est - b.est);
+
+  const now = new Date();
+  let cursorMins = now.getHours() * 60 + Math.ceil(now.getMinutes() / 15) * 15;
+  const fmtClock = (mins) => {
+    const m = ((mins % 1440) + 1440) % 1440;
+    return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+  };
+
+  return scored.slice(0, 8).map(entry => {
+    const startStr = fmtClock(cursorMins);
+    const endStr = fmtClock(cursorMins + entry.est);
+    cursorMins += entry.est + 10; // 10 min break between sessions
+    return { ...entry, startStr, endStr };
+  });
+}
+
+function openSmartStudyPlanModal() {
+  const plan = buildSmartStudyPlan();
+  const totalMins = plan.reduce((s, p) => s + p.est, 0);
+  const modal = document.createElement("div");
+  modal.className = "tm-modal-backdrop";
+  modal.innerHTML = `
+    <div class="tm-modal-card tm-smart-plan-modal">
+      <div class="tm-modal-header">
+        <div>
+          <h2 class="tm-modal-title">${icon("wand")} <span>${t("smartPlanTitle")}</span></h2>
+          <p class="tm-modal-subtitle">${t("smartPlanDesc")}</p>
+        </div>
+        <button type="button" class="tm-modal-close-btn" aria-label="Close">×</button>
+      </div>
+      <div class="tm-smart-plan-summary">
+        <span>${state.lang === "ar" ? "إجمالي المهام المجدولة:" : "Scheduled Tasks:"} <strong>${plan.length}</strong></span>
+        <span>${state.lang === "ar" ? "الوقت الإجمالي:" : "Total Study Time:"} <strong>${formatDurationLabel(totalMins) || "0m"}</strong></span>
+      </div>
+      <div class="tm-smart-plan-list">
+        ${plan.length ? plan.map((slot, idx) => {
+          const cd = formatDeadlineCountdown(slot.task);
+          return `
+            <div class="tm-smart-plan-item">
+              <div class="tm-smart-plan-time">
+                <span class="tm-smart-plan-step">#${idx + 1}</span>
+                <strong>${slot.startStr} – ${slot.endStr}</strong>
+                <small>${formatDurationLabel(slot.est)}</small>
+              </div>
+              <div class="tm-smart-plan-body">
+                <div class="tm-smart-plan-title-row">
+                  <strong>${esc(slot.task.title)}</strong>
+                  ${slot.task.courseName ? `<span class="tm-course-tag" style="background:${esc(slot.task.courseColor || "var(--tm-primary)")}">${esc(slot.task.courseName)}</span>` : ""}
+                </div>
+                <div class="tm-smart-plan-meta">
+                  <span class="tm-badge ${priorityClass(slot.task.priority)}">${priorityLabels[uiLang()][slot.task.priority] || slot.task.priority}</span>
+                  ${cd ? `<span class="tm-countdown-pill ${cd.tier}">${esc(cd.text)}</span>` : ""}
+                </div>
+              </div>
+              <button type="button" class="tm-btn-primary tm-smart-focus-btn" data-plan-pomo="${slot.task.id}">
+                ${icon("pomodoro")} <span>${t("startFocus")}</span>
+              </button>
+            </div>
+          `;
+        }).join("") : `
+          <div class="tm-empty-state">
+            ${icon("check")}
+            <p>${t("noTasksToPlan")}</p>
+          </div>
+        `}
+      </div>
+    </div>
+  `;
+  document.body.append(modal);
+  const close = () => modal.remove();
+  modal.onclick = e => { if (e.target === modal) close(); };
+  modal.querySelector(".tm-modal-close-btn").onclick = close;
+  modal.querySelectorAll("[data-plan-pomo]").forEach(btn => {
+    btn.onclick = () => {
+      state.pomodoro.selectedTaskId = btn.dataset.planPomo;
+      state.view = "pomodoro";
+      close();
+      appView();
+    };
+  });
+}
+
+function examModeView(page) {
+  const exams = state.tasks
+    .filter(x => x.category === "Exam")
+    .sort((a, b) => (a.dueDate || "9999-12-31").localeCompare(b.dueDate || "9999-12-31"));
+
+  const isAr = state.lang === "ar";
+  const todayStr = today();
+
+  page.innerHTML = `
+    <section class="tm-card tm-tasks-section">
+      <div class="tm-tasks-header">
+        <div>
+          <h2>${t("examMode")}</h2>
+          <p>${t("examModeDesc")}</p>
+        </div>
+        <button type="button" class="tm-btn-primary" id="btn-add-exam">+ ${t("addExam")}</button>
+      </div>
+
+      ${exams.length ? `
+        <div class="tm-exams-grid">
+          ${exams.map(exam => {
+            const subs = exam.subtasks || [];
+            const subDone = subs.filter(s => s.isCompleted).length;
+            const courseTasks = exam.courseId ? state.tasks.filter(tItem => tItem.courseId === exam.courseId && tItem.id !== exam.id) : [];
+            const courseDone = courseTasks.filter(tItem => tItem.status === "Completed").length;
+            const readiness = exam.status === "Completed"
+              ? 100
+              : subs.length > 0
+                ? Math.round((subDone / subs.length) * 100)
+                : courseTasks.length > 0
+                  ? Math.round((courseDone / courseTasks.length) * 100)
+                  : (exam.status === "InProgress" ? 50 : 15);
+
+            const cd = formatDeadlineCountdown(exam);
+            const estTotal = exam.estimatedMinutes || 120;
+            const daysLeft = exam.dueDate
+              ? Math.max(1, Math.ceil((new Date(`${exam.dueDate}T00:00:00`) - new Date(`${todayStr}T00:00:00`)) / 86400000))
+              : 3;
+            const dailyTarget = Math.max(15, Math.ceil(estTotal / daysLeft));
+            const nextSub = subs.find(s => !s.isCompleted);
+
+            return `
+              <article class="tm-card tm-exam-card" style="border-top: 4px solid ${esc(exam.courseColor || "var(--tm-primary)")};">
+                <div class="tm-exam-card-top">
+                  <div>
+                    ${exam.courseName ? `<span class="tm-course-tag" style="background:${esc(exam.courseColor || "var(--tm-primary)")}">${esc(exam.courseName)}</span>` : ""}
+                    <h3 class="tm-exam-title">${esc(exam.title)}</h3>
+                  </div>
+                  ${cd ? `<span class="tm-countdown-pill ${cd.tier}">${esc(cd.text)}</span>` : ""}
+                </div>
+
+                <div class="tm-exam-readiness">
+                  <div class="tm-exam-readiness-row">
+                    <span>${t("readiness")}</span>
+                    <strong>${readiness}%</strong>
+                  </div>
+                  <div class="tm-progress-bar-container" style="max-width:100%; height:8px;">
+                    <div class="tm-progress-bar-fill" style="width:${readiness}%; background:${esc(exam.courseColor || "var(--tm-primary)")};"></div>
+                  </div>
+                </div>
+
+                <div class="tm-exam-plan-box">
+                  <div class="tm-exam-plan-title">${t("suggestedPlan")}</div>
+                  <p class="tm-exam-plan-text">
+                    ${isAr
+                      ? `ذاكر حوالي <strong>${formatDurationLabel(dailyTarget)}</strong> يومياً على مدار <strong>${daysLeft} يوم</strong>${nextSub ? ` — ابدأ بـ: "${esc(nextSub.title)}"` : ""}.`
+                      : `Study ~<strong>${formatDurationLabel(dailyTarget)}</strong>/day over <strong>${daysLeft} day(s)</strong>${nextSub ? ` — Next: "${esc(nextSub.title)}"` : ""}.`}
+                  </p>
+                </div>
+
+                <div class="tm-exam-card-actions">
+                  <button type="button" class="tm-btn-primary" data-pomo="${exam.id}">${icon("pomodoro")} <span>${t("startFocus")}</span></button>
+                  <button type="button" class="tm-btn-secondary" data-edit="${exam.id}">${icon("edit")} <span>${t("editTask")}</span></button>
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      ` : `
+        <div class="tm-empty-state">
+          ${icon("exams")}
+          <p>${t("noExamsYet")}</p>
+        </div>
+      `}
+    </section>
+  `;
+
+  page.querySelector("#btn-add-exam")?.addEventListener("click", () => taskModal({ category: "Exam" }));
   bindTaskActions(page);
 }
 
@@ -2074,6 +2829,58 @@ function pomoChime() {
   }
 }
 
+function playReminderChime() {
+  if (!state.notificationSoundEnabled) return;
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    const ctx = new AudioContextClass();
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.09, ctx.currentTime + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.8);
+    gain.connect(ctx.destination);
+    [740, 988].forEach((frequency, index) => {
+      const oscillator = ctx.createOscillator();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(frequency, ctx.currentTime + index * 0.2);
+      oscillator.connect(gain);
+      oscillator.start(ctx.currentTime + index * 0.2);
+      oscillator.stop(ctx.currentTime + 0.18 + index * 0.2);
+    });
+    setTimeout(() => ctx.close(), 1000);
+  } catch {
+    // Browser audio is optional and can be blocked until the user interacts with the page.
+  }
+}
+
+function notifyDueReminders(reminders) {
+  const due = reminders.filter(reminder => reminder.isDue || reminder.isOverdue);
+  if (!due.length) return;
+  const storageKey = "taskmate.playedReminderIds";
+  let played;
+  try { played = new Set(JSON.parse(sessionStorage.getItem(storageKey) || "[]")); }
+  catch { played = new Set(); }
+  const newItems = due.filter(reminder => !played.has(reminder.taskId));
+  if (!newItems.length) return;
+  newItems.forEach(reminder => played.add(reminder.taskId));
+  sessionStorage.setItem(storageKey, JSON.stringify([...played]));
+  playReminderChime();
+  const names = newItems.slice(0, 2).map(reminder => reminder.title).join(", ");
+  showToast(state.lang === "ar" ? `لديك تذكير مستحق: ${names}` : `Reminder due: ${names}`, "warning");
+}
+
+async function refreshReminderNotifications() {
+  if (!getToken()) return;
+  try {
+    const reminders = await api("/api/reminders");
+    state.reminders = reminders || [];
+    notifyDueReminders(state.reminders);
+  } catch {
+    // The next regular data load will retry.
+  }
+}
+
 function pomoFloatHtml() {
   const p = state.pomodoro;
   const midSession = p.remaining < pomoPhaseSeconds() && p.remaining > 0;
@@ -2145,14 +2952,28 @@ function pomodoroView(page) {
   const clock = formatPomoClock(pomoDisplaySeconds());
   const cycle = p.completedFocus % 4;
   const isBreak = p.mode !== "work";
+  const isPreset = (w, b, l) => p.workMinutes === w && p.breakMinutes === b && p.longBreakMinutes === l;
+  const roundText = state.lang === "ar"
+    ? `الجولة ${cycle + 1} من 4`
+    : `Round ${cycle + 1} of 4`;
 
   page.innerHTML = `
     <div class="tm-pomo-layout">
-      <div class="tm-card tm-pomodoro-panel">
-        <h2 style="margin:0 0 6px 0;">${t("pomodoroTimer")}</h2>
-        <p style="color:var(--tm-text-muted); font-size:0.9rem; margin-bottom:22px;">${t("pomodoroDesc")}</p>
+      <div class="tm-card tm-pomodoro-panel ${isBreak ? "is-break" : "is-work"}">
+        <div class="tm-pomo-header">
+          <div>
+            <h2 class="tm-pomo-title">${t("pomodoroTimer")}</h2>
+            <p class="tm-pomo-subtitle">${t("pomodoroDesc")}</p>
+          </div>
+        </div>
 
-        <div class="tm-pomo-ring-wrap ${isBreak ? "break-mode" : ""}">
+        <div class="tm-pomo-mode-tabs" role="tablist" aria-label="Timer mode">
+          <button type="button" class="tm-pomo-mode-tab ${p.mode === "work" ? "active" : ""}" data-pomo-mode="work">${t("workTime")}</button>
+          <button type="button" class="tm-pomo-mode-tab ${p.mode === "break" ? "active" : ""}" data-pomo-mode="break">${t("breakTime")}</button>
+          <button type="button" class="tm-pomo-mode-tab ${p.mode === "longBreak" ? "active" : ""}" data-pomo-mode="longBreak">${t("longBreakTime")}</button>
+        </div>
+
+        <div class="tm-pomo-ring-wrap ${isBreak ? "break-mode" : ""} ${p.isRunning ? "is-running" : ""}">
           <svg class="tm-pomo-ring" viewBox="0 0 220 220" aria-hidden="true">
             <circle class="tm-pomo-ring-track" cx="110" cy="110" r="96"></circle>
             <circle id="pomo-ring-progress" class="tm-pomo-ring-progress" cx="110" cy="110" r="96"
@@ -2164,45 +2985,50 @@ function pomodoroView(page) {
           </div>
         </div>
 
-        <div class="tm-pomo-dots" title="${t("pomoSessions")}">
-          ${[0, 1, 2, 3].map(i => `<span class="tm-pomo-dot ${i < cycle ? "done" : ""}"></span>`).join("")}
+        <div class="tm-pomo-cycle-row" title="${t("pomoSessions")}">
+          <div class="tm-pomo-dots">
+            ${[0, 1, 2, 3].map(i => `<span class="tm-pomo-dot ${i < cycle ? "done" : ""}"></span>`).join("")}
+          </div>
+          <span class="tm-pomo-cycle-label">${roundText}</span>
         </div>
 
         <div class="tm-pomodoro-controls">
-          <button class="tm-btn-primary" id="pomo-toggle" style="padding:10px 24px; font-size:1.05rem; display:inline-flex; align-items:center; gap:8px;">
+          <button class="tm-btn-primary tm-pomo-play-btn" id="pomo-toggle">
             ${p.isRunning ? icon("pause") : icon("play")} <span>${p.isRunning ? t("pause") : t("start")}</span>
           </button>
-          <button class="tm-btn-secondary" id="pomo-reset" style="padding:10px 18px; display:inline-flex; align-items:center; gap:6px;">
+          <button class="tm-btn-secondary tm-pomo-sec-btn" id="pomo-reset">
             ${icon("reset")} <span>${t("reset")}</span>
           </button>
-          <button class="tm-btn-secondary" id="pomo-skip" style="padding:10px 18px;">
-            ${t("skip")}
+          <button class="tm-btn-secondary tm-pomo-sec-btn" id="pomo-skip">
+            <span>${t("skip")}</span>
           </button>
         </div>
       </div>
 
       <div class="tm-card tm-pomo-side">
-        <h3 style="margin:0 0 12px 0;">${t("customTimes")}</h3>
-        <div class="tm-pomo-presets">
-          <button type="button" class="tm-pomo-preset" data-work="25" data-break="5" data-long="15">${t("presetClassic")}</button>
-          <button type="button" class="tm-pomo-preset" data-work="50" data-break="10" data-long="20">${t("presetDeep")}</button>
-          <button type="button" class="tm-pomo-preset" data-work="15" data-break="5" data-long="10">${t("presetSprint")}</button>
+        <div class="tm-pomo-side-section">
+          <h3 class="tm-pomo-side-heading">${t("customTimes")}</h3>
+          <div class="tm-pomo-presets">
+            <button type="button" class="tm-pomo-preset ${isPreset(25, 5, 15) ? "active" : ""}" data-work="25" data-break="5" data-long="15">${t("presetClassic")}</button>
+            <button type="button" class="tm-pomo-preset ${isPreset(50, 10, 20) ? "active" : ""}" data-work="50" data-break="10" data-long="20">${t("presetDeep")}</button>
+            <button type="button" class="tm-pomo-preset ${isPreset(15, 5, 10) ? "active" : ""}" data-work="15" data-break="5" data-long="10">${t("presetSprint")}</button>
+          </div>
+          <div class="tm-pomo-times">
+            <label>${t("workMinutes")}
+              <input id="pomo-work-min" class="tm-modal-input" type="number" min="1" max="180" value="${p.workMinutes}">
+            </label>
+            <label>${t("breakMinutes")}
+              <input id="pomo-break-min" class="tm-modal-input" type="number" min="1" max="60" value="${p.breakMinutes}">
+            </label>
+            <label>${t("longBreakMinutes")}
+              <input id="pomo-long-min" class="tm-modal-input" type="number" min="1" max="60" value="${p.longBreakMinutes}">
+            </label>
+          </div>
+          <button class="tm-btn-secondary tm-pomo-apply-btn" id="pomo-apply-times">${t("applyTimes")}</button>
         </div>
-        <div class="tm-pomo-times">
-          <label>${t("workMinutes")}
-            <input id="pomo-work-min" class="tm-modal-input" type="number" min="1" max="180" value="${p.workMinutes}">
-          </label>
-          <label>${t("breakMinutes")}
-            <input id="pomo-break-min" class="tm-modal-input" type="number" min="1" max="60" value="${p.breakMinutes}">
-          </label>
-          <label>${t("longBreakMinutes")}
-            <input id="pomo-long-min" class="tm-modal-input" type="number" min="1" max="60" value="${p.longBreakMinutes}">
-          </label>
-        </div>
-        <button class="tm-btn-secondary" id="pomo-apply-times" style="width:100%; margin-top:4px;">${t("applyTimes")}</button>
 
-        <div class="tm-pomodoro-task-picker">
-          <label style="display:block; text-align:start; font-size:0.85rem; font-weight:600; margin-bottom:6px;">
+        <div class="tm-pomo-side-section tm-pomodoro-task-picker">
+          <label class="tm-pomo-task-label" for="pomo-task-select">
             ${t("selectTaskForPomo")}
           </label>
           <select id="pomo-task-select" class="tm-select" style="width:100%;">
@@ -2212,7 +3038,7 @@ function pomodoroView(page) {
             `).join("")}
           </select>
           ${p.selectedTaskId ? `
-            <button class="tm-btn-secondary" id="pomo-log-btn" style="width:100%; margin-top:8px;">
+            <button class="tm-btn-primary tm-pomo-log-btn" id="pomo-log-btn">
               + ${t("logSession")} (${p.workMinutes} ${state.lang === "ar" ? "دقيقة" : "min"})
             </button>
           ` : ""}
@@ -2220,6 +3046,23 @@ function pomodoroView(page) {
       </div>
     </div>
   `;
+
+  page.querySelectorAll("[data-pomo-mode]").forEach(btn => {
+    btn.onclick = () => {
+      const nextMode = btn.dataset.pomoMode;
+      if (state.pomodoro.mode === nextMode) return;
+      if (state.pomodoro.timerId) {
+        clearInterval(state.pomodoro.timerId);
+        state.pomodoro.timerId = null;
+      }
+      state.pomodoro.isRunning = false;
+      state.pomodoro.endsAt = null;
+      state.pomodoro.mode = nextMode;
+      state.pomodoro.remaining = pomoPhaseSeconds(nextMode);
+      renderCurrent();
+      updatePomodoroUI();
+    };
+  });
 
   page.querySelector("#pomo-toggle").onclick = togglePomodoro;
   page.querySelector("#pomo-reset").onclick = resetPomodoro;
@@ -2336,7 +3179,10 @@ function finishPomodoroPhase(skipped) {
   if (state.view === "pomodoro") renderCurrent();
   else appView();
   updatePomodoroUI();
-  if (toast) showToast(toast);
+  if (toast) {
+    showToast(toast);
+    sendBrowserNotification("TaskMate Pomodoro", toast, "tm-pomo-phase");
+  }
 }
 
 async function logCurrentPomodoro(notify = true) {
@@ -2361,71 +3207,99 @@ async function logCurrentPomodoro(notify = true) {
 // -------------------------------------------------------------
 function settingsView(page) {
   const u = state.user;
+  const initials = (u.name || "U")
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map(part => part[0]?.toUpperCase() || "")
+    .join("") || "U";
 
   page.innerHTML = `
-    <div class="tm-profile-page" style="max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px;">
+    <div class="tm-profile-page">
       <!-- 1. Profile Header -->
       <section class="tm-profile-hero">
         <div class="tm-profile-user-left">
-          <div class="tm-profile-avatar-lg">
-            ${esc((u.name || "U")[0].toUpperCase())}
-          </div>
-          <div>
-            <h1 class="tm-profile-name">${esc(u.name)}</h1>
+          <div class="tm-profile-avatar-lg">${esc(initials)}</div>
+          <div class="tm-profile-identity">
+            <div class="tm-profile-name-row">
+              <h1 class="tm-profile-name">${esc(u.name)}</h1>
+              <span class="tm-profile-role-pill">${t("tagline")}</span>
+            </div>
             <p class="tm-profile-email">${icon("profile")} <span>${esc(u.email)}</span></p>
           </div>
         </div>
 
-        <div>
-          <button type="button" class="tm-btn-secondary" data-action="logout" style="display:inline-flex; align-items:center; gap:6px;">
+        <div class="tm-profile-hero-actions">
+          <button type="button" class="tm-btn-secondary tm-profile-signout-btn" data-action="logout">
             ${icon("logout")} <span>${t("signOut")}</span>
           </button>
         </div>
       </section>
 
       <!-- 2. Account Information & Password Security Grid -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+      <div class="tm-settings-grid">
         <!-- Personal Info -->
         <section class="tm-profile-card">
           <div class="tm-profile-card-header">
-            <h2 class="tm-profile-card-title">${t("personalInfoTitle")}</h2>
-            <p class="tm-profile-card-desc">${t("personalInfoDesc")}</p>
+            <div class="tm-profile-card-icon">${icon("profile")}</div>
+            <div>
+              <h2 class="tm-profile-card-title">${t("personalInfoTitle")}</h2>
+              <p class="tm-profile-card-desc">${t("personalInfoDesc")}</p>
+            </div>
           </div>
           <div id="profile-message" hidden></div>
-          <form id="profile-form" class="tm-form">
-            <div class="tm-form-group">
-              <label>${t("fullName")}</label>
-              <input name="name" required minlength="2" maxlength="80" value="${esc(u.name)}">
+          <form id="profile-form" class="tm-form tm-settings-form">
+            <div class="tm-settings-fields">
+              <div class="tm-form-group">
+                <label>${t("fullName")}</label>
+                <input name="name" required minlength="2" maxlength="80" value="${esc(u.name)}">
+              </div>
+              <div class="tm-form-group">
+                <label>${t("email")}</label>
+                <input name="email" type="email" required value="${esc(u.email)}">
+              </div>
             </div>
-            <div class="tm-form-group">
-              <label>${t("email")}</label>
-              <input name="email" type="email" required value="${esc(u.email)}">
+            <div class="tm-settings-form-footer">
+              <button class="tm-btn-primary" type="submit">${t("saveChanges")}</button>
             </div>
-            <button class="tm-btn-primary" type="submit" style="align-self: flex-start; margin-top: 6px;">${t("saveChanges")}</button>
           </form>
         </section>
 
         <!-- Security & Password -->
         <section class="tm-profile-card">
           <div class="tm-profile-card-header">
-            <h2 class="tm-profile-card-title">${t("securityTitle")}</h2>
-            <p class="tm-profile-card-desc">${t("securityDesc")}</p>
+            <div class="tm-profile-card-icon">${icon("spark")}</div>
+            <div>
+              <h2 class="tm-profile-card-title">${t("securityTitle")}</h2>
+              <p class="tm-profile-card-desc">${state.user?.hasPassword === false
+                ? (state.lang === "ar"
+                  ? "سجّلت الدخول عبر Google. يمكنك تعيين كلمة مرور إذا أردت تسجيل الدخول بالبريد وكلمة المرور أيضاً."
+                  : "You signed in with Google. Set a password if you also want to sign in with email and password.")
+                : t("securityDesc")}</p>
+            </div>
           </div>
           <div id="password-message" hidden></div>
-          <form id="password-form" class="tm-form">
-            <div class="tm-form-group">
-              <label>${t("currentPassword")}</label>
-              <input name="currentPassword" type="password" required>
+          <form id="password-form" class="tm-form tm-settings-form">
+            <div class="tm-settings-fields">
+              ${state.user?.hasPassword === false ? "" : `
+              <div class="tm-form-group">
+                <label>${t("currentPassword")}</label>
+                <input name="currentPassword" type="password" required placeholder="••••••••">
+              </div>`}
+              <div class="tm-form-group">
+                <label>${t("newPassword")}</label>
+                <input name="newPassword" type="password" minlength="6" required placeholder="••••••••">
+              </div>
+              <div class="tm-form-group">
+                <label>${t("confirmNewPassword")}</label>
+                <input name="confirmPassword" type="password" minlength="6" required placeholder="••••••••">
+              </div>
             </div>
-            <div class="tm-form-group">
-              <label>${t("newPassword")}</label>
-              <input name="newPassword" type="password" minlength="6" required>
+            <div class="tm-settings-form-footer">
+              <button class="tm-btn-primary" type="submit">${state.user?.hasPassword === false
+                ? (state.lang === "ar" ? "تعيين كلمة مرور" : "Set Password")
+                : t("updatePassword")}</button>
             </div>
-            <div class="tm-form-group">
-              <label>${t("confirmNewPassword")}</label>
-              <input name="confirmPassword" type="password" minlength="6" required>
-            </div>
-            <button class="tm-btn-primary" type="submit" style="align-self: flex-start; margin-top: 6px;">${t("updatePassword")}</button>
           </form>
         </section>
       </div>
@@ -2433,10 +3307,14 @@ function settingsView(page) {
       <!-- 3. Preferences (Theme & Language) -->
       <section class="tm-profile-card">
         <div class="tm-profile-card-header">
-          <h2 class="tm-profile-card-title">${t("appearanceAndLanguage")}</h2>
+          <div class="tm-profile-card-icon">${icon("globe")}</div>
+          <div>
+            <h2 class="tm-profile-card-title">${t("appearanceAndLanguage")}</h2>
+            <p class="tm-profile-card-desc">${state.lang === "ar" ? "اختر المظهر ولغة الواجهة المفضلة لديك." : "Choose your preferred theme and interface language."}</p>
+          </div>
         </div>
-        
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;">
+
+        <div class="tm-prefs-grid">
           <div class="tm-form-group">
             <label>${t("theme")}</label>
             <div class="tm-choice-grid">
@@ -2461,9 +3339,84 @@ function settingsView(page) {
             </div>
           </div>
         </div>
+
+        <div class="tm-notify-list">
+          <div class="tm-notify-bar">
+            <div class="tm-notify-left">
+              <div class="tm-notify-icon">${icon("bell")}</div>
+              <div class="tm-notify-info">
+                <div class="tm-notify-title">${t("enableNotifications")}</div>
+                <div class="tm-notify-desc">${t("notifyDesc")}</div>
+              </div>
+            </div>
+            <div class="tm-notify-action">
+              ${(() => {
+                const perm = notificationStatus();
+                if (perm === "granted") {
+                  return `<span class="tm-badge status-completed">${t("notificationsOn")}</span>`;
+                }
+                if (perm === "denied") {
+                  return `<span class="tm-badge high">${t("notificationsBlocked")}</span>`;
+                }
+                return `<button type="button" class="tm-btn-primary" id="btn-enable-notify">${icon("bell")} <span>${t("enableNotifications")}</span></button>`;
+              })()}
+            </div>
+          </div>
+
+          <div class="tm-notify-bar">
+            <div class="tm-notify-left">
+              <div class="tm-notify-icon">${icon("clock")}</div>
+              <div class="tm-notify-info">
+                <div class="tm-notify-title">${t("emailReminders")}</div>
+                <div class="tm-notify-desc">${t("emailRemindersDesc")}</div>
+                <div id="email-rem-status" class="tm-notify-status" hidden></div>
+              </div>
+            </div>
+            <div class="tm-notify-action">
+              <label class="tm-switch" title="${t("emailReminders")}">
+                <input type="checkbox" id="email-rem-enabled" checked>
+                <span class="tm-switch-track"></span>
+                <span class="tm-switch-label">${state.lang === "ar" ? "مفعّل" : "Enabled"}</span>
+              </label>
+            </div>
+          </div>
+        </div>
       </section>
     </div>
   `;
+
+  page.querySelector("#btn-enable-notify")?.addEventListener("click", () => requestBrowserNotifications());
+
+  const remEnabledEl = page.querySelector("#email-rem-enabled");
+  const remStatusEl = page.querySelector("#email-rem-status");
+
+  const showRemStatus = (msg, isError = false) => {
+    if (!remStatusEl) return;
+    remStatusEl.hidden = false;
+    remStatusEl.style.color = isError ? "#dc2626" : "var(--tm-text-secondary)";
+    remStatusEl.textContent = msg;
+  };
+
+  api("/api/reminders/email-preferences").then(pref => {
+    if (!pref) return;
+    if (remEnabledEl) remEnabledEl.checked = !!pref.enabled;
+    if (!pref.smtpConfigured) showRemStatus(t("smtpNotConfiguredNote"));
+  }).catch(() => {});
+
+  remEnabledEl?.addEventListener("change", async () => {
+    try {
+      const updated = await api("/api/reminders/email-preferences", {
+        method: "PUT",
+        body: JSON.stringify({
+          enabled: !!remEnabledEl.checked,
+          hoursBeforeDue: 24
+        })
+      });
+      showRemStatus(updated?.smtpConfigured === false ? `${t("emailRemindersSaved")} (${t("smtpNotConfiguredNote")})` : t("emailRemindersSaved"));
+    } catch (err) {
+      showRemStatus(err?.message || "Failed to save preferences", true);
+    }
+  });
 
   // Bind Events in settingsView
   page.querySelectorAll("[data-theme-choice]").forEach(btn => {
@@ -2507,8 +3460,10 @@ function taskModal(task = {}) {
   const currentStatus = task.status || "ToDo";
   const currentCategory = task.category || "Assignment";
 
+  const hasExtras = Boolean(task.description || task.attachmentUrl || task.attachmentFileName);
+
   modal.innerHTML = `
-    <div class="tm-modal-card" style="max-width:580px;">
+    <div class="tm-modal-card tm-task-modal-card">
       <form id="task-modal-form">
         <div class="tm-modal-header">
           <div>
@@ -2516,7 +3471,7 @@ function taskModal(task = {}) {
             <div class="tm-modal-subtitle">
               ${isEdit 
                 ? (state.lang === "ar" ? "تعديل تفاصيل ومواعيد المهمة" : "Update task details, schedule, or subtasks.") 
-                : (state.lang === "ar" ? "إضافة واجب أو مهمة دراسية جديدة" : "Add an assignment, exam, or study item.")}
+                : (state.lang === "ar" ? "أضف مهمة دراسية وحدد موعدها النهائي بسهولة" : "Add an assignment, exam, or study item.")}
             </div>
           </div>
           <button type="button" class="tm-modal-close-btn" title="${t("cancel")}">✕</button>
@@ -2592,41 +3547,66 @@ function taskModal(task = {}) {
           </div>
         </div>
 
-        <!-- Deadlines: Due Date & Time -->
-        <div class="tm-modal-grid-2">
-          <div class="tm-form-group">
-            <label>${t("dueDate")}</label>
-            <input class="tm-modal-input" name="dueDate" type="date" value="${esc(task.dueDate || "")}">
+        <!-- Deadline & Schedule Box -->
+        <div class="tm-modal-section-box">
+          <div class="tm-modal-section-head">
+            <span class="tm-modal-section-title">${icon("calendar")} ${state.lang === "ar" ? "الموعد النهائي والتذكير" : "Deadline & Reminder"}</span>
+            <div class="tm-est-chips" id="task-deadline-chips">
+              <button type="button" class="tm-est-chip" data-due-offset="0">${state.lang === "ar" ? "اليوم" : "Today"}</button>
+              <button type="button" class="tm-est-chip" data-due-offset="1">${state.lang === "ar" ? "غداً" : "Tomorrow"}</button>
+              <button type="button" class="tm-est-chip" data-due-offset="3">${state.lang === "ar" ? "+3 أيام" : "+3 Days"}</button>
+              <button type="button" class="tm-est-chip" data-due-offset="7">${state.lang === "ar" ? "+أسبوع" : "+1 Week"}</button>
+            </div>
           </div>
-          <div class="tm-form-group">
-            <label>${t("dueTimeOptional")}</label>
-            <input class="tm-modal-input" name="dueTime" type="time" value="${esc(task.dueTime ? String(task.dueTime).slice(0, 5) : "")}">
+
+          <div class="tm-modal-grid-2">
+            <div class="tm-form-group">
+              <label>${t("dueDate")}</label>
+              <input class="tm-modal-input" name="dueDate" id="task-due-date-input" type="date" value="${esc(task.dueDate || "")}">
+            </div>
+            <div class="tm-form-group">
+              <label>${t("dueTimeOptional")}</label>
+              <input class="tm-modal-input" name="dueTime" id="task-due-time-input" type="time" value="${esc(task.dueTime ? String(task.dueTime).slice(0, 5) : "")}">
+            </div>
+          </div>
+
+          <div class="tm-modal-grid-2" style="margin-top:10px;">
+            <div class="tm-form-group">
+              <label>${t("startDateOptional")}</label>
+              <input class="tm-modal-input" name="startDate" type="date" value="${esc(task.startDate || "")}">
+            </div>
+            <div class="tm-form-group">
+              <label>${t("reminder")}</label>
+              <select class="tm-modal-select" name="reminderMinutesBefore">
+                <option value="">${t("noReminder")}</option>
+                <option value="15" ${task.reminderMinutesBefore === 15 ? "selected" : ""}>${t("reminder15Min")}</option>
+                <option value="30" ${task.reminderMinutesBefore === 30 ? "selected" : ""}>${t("reminder30Min")}</option>
+                <option value="60" ${task.reminderMinutesBefore === 60 ? "selected" : ""}>${t("reminder1Hour")}</option>
+                <option value="120" ${task.reminderMinutesBefore === 120 ? "selected" : ""}>${t("reminder2Hours")}</option>
+                <option value="1440" ${task.reminderMinutesBefore === 1440 ? "selected" : ""}>${t("reminder1Day")}</option>
+                <option value="2880" ${task.reminderMinutesBefore === 2880 ? "selected" : ""}>${t("reminder2Days")}</option>
+              </select>
+            </div>
           </div>
         </div>
 
-        <!-- Start Date & Reminder -->
-        <div class="tm-modal-grid-2">
-          <div class="tm-form-group">
-            <label>${t("startDateOptional")}</label>
-            <input class="tm-modal-input" name="startDate" type="date" value="${esc(task.startDate || "")}">
+        <!-- Estimated Time -->
+        <div class="tm-form-group">
+          <label>${t("estimatedTime")}</label>
+          <div class="tm-est-chips" id="task-est-chips">
+            <button type="button" class="tm-est-chip ${!task.estimatedMinutes ? "active" : ""}" data-est="">${t("noEstimate")}</button>
+            <button type="button" class="tm-est-chip ${task.estimatedMinutes === 30 ? "active" : ""}" data-est="30">${formatDurationLabel(30)}</button>
+            <button type="button" class="tm-est-chip ${task.estimatedMinutes === 60 ? "active" : ""}" data-est="60">${formatDurationLabel(60)}</button>
+            <button type="button" class="tm-est-chip ${task.estimatedMinutes === 120 ? "active" : ""}" data-est="120">${formatDurationLabel(120)}</button>
+            <button type="button" class="tm-est-chip ${task.estimatedMinutes === 180 ? "active" : ""}" data-est="180">${formatDurationLabel(180)}</button>
+            <input type="number" min="5" max="1440" step="5" class="tm-modal-input tm-est-custom" id="task-est-custom" placeholder="${state.lang === "ar" ? "دقيقة" : "min"}" value="${task.estimatedMinutes && ![30, 60, 120, 180].includes(task.estimatedMinutes) ? task.estimatedMinutes : ""}">
           </div>
-          <div class="tm-form-group">
-            <label>${t("reminder")}</label>
-            <select class="tm-modal-select" name="reminderMinutesBefore">
-              <option value="">${t("noReminder")}</option>
-              <option value="15" ${task.reminderMinutesBefore === 15 ? "selected" : ""}>${t("reminder15Min")}</option>
-              <option value="30" ${task.reminderMinutesBefore === 30 ? "selected" : ""}>${t("reminder30Min")}</option>
-              <option value="60" ${task.reminderMinutesBefore === 60 ? "selected" : ""}>${t("reminder1Hour")}</option>
-              <option value="120" ${task.reminderMinutesBefore === 120 ? "selected" : ""}>${t("reminder2Hours")}</option>
-              <option value="1440" ${task.reminderMinutesBefore === 1440 ? "selected" : ""}>${t("reminder1Day")}</option>
-              <option value="2880" ${task.reminderMinutesBefore === 2880 ? "selected" : ""}>${t("reminder2Days")}</option>
-            </select>
-          </div>
+          <input type="hidden" name="estimatedMinutes" id="task-est-val" value="${task.estimatedMinutes || ""}">
         </div>
 
         <!-- Subtasks Checklist -->
         <div class="tm-form-group">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
             <label style="margin:0;">${t("subtasks")}</label>
             <span style="font-size:0.75rem; color:var(--tm-text-muted);" id="subtasks-count-badge">
               ${isEdit ? (task.subtasks?.length || 0) : 0} ${t("tasksShort")}
@@ -2651,16 +3631,35 @@ function taskModal(task = {}) {
           </div>
         </div>
 
-        <!-- Notes & Attachment -->
-        <div class="tm-form-group">
-          <label>${t("notes")}</label>
-          <textarea class="tm-modal-textarea" name="description" rows="2" placeholder="${t("taskDescPlaceholder")}">${esc(task.description || "")}</textarea>
-        </div>
+        <!-- Collapsible Notes & Attachments -->
+        <details class="tm-modal-more" ${hasExtras ? "open" : ""}>
+          <summary>${state.lang === "ar" ? "ملاحظات ومرفقات إضافية (اختياري)" : "Notes & Attachments (Optional)"}</summary>
+          <div class="tm-modal-more-body">
+            <div class="tm-form-group">
+              <label>${t("notes")}</label>
+              <textarea class="tm-modal-textarea" name="description" rows="2" placeholder="${t("taskDescPlaceholder")}">${esc(task.description || "")}</textarea>
+            </div>
 
-        <div class="tm-form-group">
-          <label>${t("attachmentUrl")}</label>
-          <input class="tm-modal-input" name="attachmentUrl" type="url" placeholder="${t("attachmentUrlPlaceholder")}" value="${esc(task.attachmentUrl || "")}">
-        </div>
+            <div class="tm-modal-grid-2">
+              <div class="tm-form-group">
+                <label>${t("attachmentUrl")}</label>
+                <input class="tm-modal-input" name="attachmentUrl" type="url" placeholder="${t("attachmentUrlPlaceholder")}" value="${esc(task.attachmentUrl || "")}">
+              </div>
+              <div class="tm-form-group">
+                <label>${t("attachmentFile")}</label>
+                <div class="tm-file-upload-box">
+                  <input type="file" id="task-attachment-file" accept=".pdf,image/png,image/jpeg,image/webp" class="tm-file-input">
+                  ${isEdit && task.attachmentFileName ? `
+                    <div class="tm-file-current" id="task-current-file">
+                      <button type="button" class="tm-attachment-link" data-open-file-modal="${task.id}">${icon("paperclip")} <span>${esc(task.attachmentFileName)}</span></button>
+                      <button type="button" class="tm-subtask-del-btn" id="btn-remove-attachment" title="${t("removeFile")}">×</button>
+                    </div>
+                  ` : `<div class="tm-file-hint">${t("uploadPdfOrImage")}</div>`}
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
 
         <!-- Footer -->
         <div class="tm-modal-footer">
@@ -2679,6 +3678,57 @@ function taskModal(task = {}) {
 
   const form = modal.querySelector("#task-modal-form");
   bindLiveValidation(form);
+
+  // Estimated time chips
+  const estValInput = modal.querySelector("#task-est-val");
+  const estCustomInput = modal.querySelector("#task-est-custom");
+  modal.querySelectorAll("#task-est-chips .tm-est-chip").forEach(btn => {
+    btn.onclick = () => {
+      modal.querySelectorAll("#task-est-chips .tm-est-chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      estValInput.value = btn.dataset.est;
+      if (estCustomInput) estCustomInput.value = "";
+    };
+  });
+  if (estCustomInput) {
+    estCustomInput.oninput = () => {
+      modal.querySelectorAll("#task-est-chips .tm-est-chip").forEach(b => b.classList.remove("active"));
+      estValInput.value = estCustomInput.value.trim();
+    };
+  }
+
+  // Existing file attachment handlers
+  const openFileModalBtn = modal.querySelector("[data-open-file-modal]");
+  if (openFileModalBtn) {
+    openFileModalBtn.onclick = () => openTaskAttachment(task.id, task.attachmentFileName);
+  }
+  const removeFileBtn = modal.querySelector("#btn-remove-attachment");
+  if (removeFileBtn) {
+    removeFileBtn.onclick = async () => {
+      removeFileBtn.disabled = true;
+      try {
+        await api(`/api/tasks/${task.id}/attachment`, { method: "DELETE" });
+        modal.querySelector("#task-current-file")?.remove();
+        await loadData();
+      } catch (err) {
+        showToast(err.message, "error");
+        removeFileBtn.disabled = false;
+      }
+    };
+  }
+
+  // Quick deadline offset chips
+  const dueDateInput = modal.querySelector("#task-due-date-input");
+  modal.querySelectorAll("#task-deadline-chips [data-due-offset]").forEach(btn => {
+    btn.onclick = () => {
+      const offset = Number(btn.dataset.dueOffset) || 0;
+      const dt = new Date();
+      dt.setDate(dt.getDate() + offset);
+      if (dueDateInput) dueDateInput.value = dateKey(dt);
+      modal.querySelectorAll("#task-deadline-chips [data-due-offset]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    };
+  });
 
   // Priority segment selector
   modal.querySelectorAll("#task-priority-segments .tm-segment-btn").forEach(btn => {
@@ -2836,13 +3886,18 @@ function taskModal(task = {}) {
       category: values.category,
       courseId: values.courseId || null,
       attachmentUrl: values.attachmentUrl?.trim() || null,
+      estimatedMinutes: values.estimatedMinutes ? Number(values.estimatedMinutes) : null,
       reminderMinutesBefore: values.reminderMinutesBefore ? Number(values.reminderMinutesBefore) : null
     };
+
+    const fileInput = modal.querySelector("#task-attachment-file");
+    const selectedFile = fileInput?.files?.[0] || null;
 
     const submitBtn = form.querySelector("button[type='submit']");
     submitBtn.disabled = true;
 
     try {
+      let savedId = task.id;
       if (isEdit) {
         await api(`/api/tasks/${task.id}`, {
           method: "PUT",
@@ -2853,6 +3908,7 @@ function taskModal(task = {}) {
           method: "POST",
           body: JSON.stringify(payload)
         });
+        savedId = created?.id;
         if (created?.id && draftSubtasks.length > 0) {
           for (const s of draftSubtasks) {
             try {
@@ -2866,6 +3922,16 @@ function taskModal(task = {}) {
           }
         }
       }
+
+      if (savedId && selectedFile) {
+        const fd = new FormData();
+        fd.append("file", selectedFile);
+        await api(`/api/tasks/${savedId}/attachment`, {
+          method: "POST",
+          body: fd
+        });
+      }
+
       close();
       await loadData();
     } catch (err) {
@@ -3276,6 +4342,16 @@ function handleShellAction(action, el) {
     state.lang = state.lang === "ar" ? "en" : "ar";
     localStorage.setItem("taskmate.lang", state.lang);
     appView();
+  } else if (action === "toggle-reminder-sound") {
+    state.notificationSoundEnabled = !state.notificationSoundEnabled;
+    localStorage.setItem("taskmate.reminderSound", state.notificationSoundEnabled ? "on" : "off");
+    if (state.notificationSoundEnabled) playReminderChime();
+    appView();
+  } else if (action === "test-reminder-sound") {
+    state.notificationSoundEnabled = true;
+    localStorage.setItem("taskmate.reminderSound", "on");
+    playReminderChime();
+    showToast(state.lang === "ar" ? "تم تشغيل صوت تجريبي للتنبيه." : "Reminder test sound played.", "success");
   } else if (action === "new-task") {
     openNewTaskModal(el?.dataset.day || "");
   } else if (action === "open-pomodoro") {
@@ -3309,7 +4385,10 @@ function bindTaskActions(scope) {
     b.onclick = () => deleteTask(b.dataset.delete);
   });
   scope.querySelectorAll("[data-toggle]").forEach(b => {
-    b.onclick = () => toggleTask(b.dataset.toggle);
+    b.onclick = (event) => {
+      event.stopPropagation();
+      toggleTask(b.dataset.toggle);
+    };
   });
   scope.querySelectorAll("[data-pomo]").forEach(b => {
     b.onclick = () => {
@@ -3346,6 +4425,12 @@ function bindTaskActions(scope) {
       state.view = "tasks";
       appView();
       window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+  });
+  scope.querySelectorAll("[data-open-file]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      openTaskAttachment(b.dataset.openFile, b.dataset.fileName);
     };
   });
 }
@@ -3432,12 +4517,13 @@ async function changePassword(event) {
   const msgEl = document.querySelector("#password-message");
   if (msgEl) msgEl.hidden = true;
 
+  const hasPassword = state.user?.hasPassword !== false;
   const curPass = form.querySelector("input[name='currentPassword']");
   const newPass = form.querySelector("input[name='newPassword']");
   const confPass = form.querySelector("input[name='confirmPassword']");
   let hasErr = false;
 
-  if (!curPass.value) {
+  if (hasPassword && curPass && !curPass.value) {
     setFieldError(curPass, t("requiredField"));
     hasErr = true;
   }
@@ -3452,10 +4538,19 @@ async function changePassword(event) {
   if (hasErr) return;
 
   try {
-    await api("/api/auth/change-password", {
-      method: "POST",
-      body: JSON.stringify({ currentPassword: curPass.value, newPassword: newPass.value })
-    });
+    if (hasPassword) {
+      await api("/api/auth/change-password", {
+        method: "POST",
+        body: JSON.stringify({ currentPassword: curPass.value, newPassword: newPass.value })
+      });
+    } else {
+      await api("/api/auth/set-password", {
+        method: "POST",
+        body: JSON.stringify({ newPassword: newPass.value })
+      });
+      state.user.hasPassword = true;
+      appView();
+    }
     form.reset();
     localMessage("#password-message", t("passwordUpdated"), "success");
   } catch (e) {
@@ -3502,6 +4597,48 @@ function logout() {
   authView();
 }
 
+function getGoogleErrorMessage(code) {
+  switch (code) {
+    case "google_email_unverified": return t("googleEmailUnverified");
+    case "google_not_configured": return t("googleNotConfigured");
+    default: return t("googleAuthFailed");
+  }
+}
+
+async function initAuthAndLoad() {
+  const params = new URLSearchParams(window.location.search);
+  const googleCode = params.get("googleCode");
+  const authError = params.get("authError");
+  if (googleCode || authError) {
+    window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+  }
+
+  if (googleCode) {
+    try {
+      const data = await api("/api/auth/google-exchange", {
+        method: "POST",
+        body: JSON.stringify({ code: googleCode }),
+        token: null
+      });
+      sessionStorage.setItem(tokenKey, data.accessToken);
+      state.user = data.user;
+      await loadData();
+      return;
+    } catch (error) {
+      authView(false, error?.message || t("googleAuthFailed"));
+      return;
+    }
+  }
+
+  if (authError) {
+    authView(false, getGoogleErrorMessage(authError));
+    return;
+  }
+
+  await loadData();
+}
+
 // Initial bootstrap
 updateThemeAndLang();
-loadData();
+initAuthAndLoad();
+window.setInterval(refreshReminderNotifications, 60_000);

@@ -36,6 +36,7 @@ public sealed class TaskService(ITaskRepository tasks, TimeProvider timeProvider
             Status = request.Status,
             Category = request.Category,
             AttachmentUrl = NormalizeUrl(request.AttachmentUrl),
+            EstimatedMinutes = request.EstimatedMinutes,
             ReminderMinutesBefore = request.ReminderMinutesBefore,
             ReminderDateTime = request.ReminderDateTime,
             ExpectedGrade = request.ExpectedGrade,
@@ -65,6 +66,7 @@ public sealed class TaskService(ITaskRepository tasks, TimeProvider timeProvider
         task.Status = request.Status;
         task.Category = request.Category;
         task.AttachmentUrl = NormalizeUrl(request.AttachmentUrl);
+        task.EstimatedMinutes = request.EstimatedMinutes;
         task.ReminderMinutesBefore = request.ReminderMinutesBefore;
         task.ReminderDateTime = request.ReminderDateTime;
         task.ExpectedGrade = request.ExpectedGrade;
@@ -183,6 +185,40 @@ public sealed class TaskService(ITaskRepository tasks, TimeProvider timeProvider
         return ToResponse(task);
     }
 
+    public async Task<TaskResponse?> SetAttachmentFileAsync(Guid userId, Guid taskId, string fileName, string contentType, string storedName, CancellationToken cancellationToken)
+    {
+        var task = await tasks.FindByIdAsync(userId, taskId, cancellationToken);
+        if (task is null) return null;
+
+        task.AttachmentFileName = fileName;
+        task.AttachmentContentType = contentType;
+        task.AttachmentStoredName = storedName;
+        task.UpdatedAtUtc = timeProvider.GetUtcNow().UtcDateTime;
+        await tasks.SaveChangesAsync(cancellationToken);
+        return ToResponse(task);
+    }
+
+    public async Task<(string? StoredName, string? FileName, string? ContentType)?> GetAttachmentFileAsync(Guid userId, Guid taskId, CancellationToken cancellationToken)
+    {
+        var task = await tasks.FindByIdAsync(userId, taskId, cancellationToken);
+        if (task is null || string.IsNullOrWhiteSpace(task.AttachmentStoredName)) return null;
+        return (task.AttachmentStoredName, task.AttachmentFileName, task.AttachmentContentType);
+    }
+
+    public async Task<(bool Deleted, string? PreviousStoredName)> RemoveAttachmentFileAsync(Guid userId, Guid taskId, CancellationToken cancellationToken)
+    {
+        var task = await tasks.FindByIdAsync(userId, taskId, cancellationToken);
+        if (task is null) return (false, null);
+
+        var prev = task.AttachmentStoredName;
+        task.AttachmentFileName = null;
+        task.AttachmentContentType = null;
+        task.AttachmentStoredName = null;
+        task.UpdatedAtUtc = timeProvider.GetUtcNow().UtcDateTime;
+        await tasks.SaveChangesAsync(cancellationToken);
+        return (true, prev);
+    }
+
     private static string? NormalizeDescription(string? description) =>
         string.IsNullOrWhiteSpace(description) ? null : description.Trim();
 
@@ -226,6 +262,9 @@ public sealed class TaskService(ITaskRepository tasks, TimeProvider timeProvider
             task.Course?.Name,
             task.Course?.Color,
             task.AttachmentUrl,
+            task.AttachmentFileName,
+            task.AttachmentContentType,
+            task.EstimatedMinutes,
             task.ReminderMinutesBefore,
             task.ReminderDateTime,
             task.ExpectedGrade,

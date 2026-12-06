@@ -1,12 +1,14 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using TaskMate.Api.Domain;
 
 namespace TaskMate.Api.Data;
 
-public sealed class TaskMateDbContext(DbContextOptions<TaskMateDbContext> options) : DbContext(options)
+public sealed class TaskMateDbContext(DbContextOptions<TaskMateDbContext> options)
+    : IdentityDbContext<User, IdentityRole<Guid>, Guid>(options)
 {
-    public DbSet<User> Users => Set<User>();
     public DbSet<TaskItem> Tasks => Set<TaskItem>();
     public DbSet<PendingRegistration> PendingRegistrations => Set<PendingRegistration>();
     public DbSet<Course> Courses => Set<Course>();
@@ -22,13 +24,14 @@ public sealed class TaskMateDbContext(DbContextOptions<TaskMateDbContext> option
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
+
         modelBuilder.Entity<User>(entity =>
         {
-            entity.HasKey(user => user.Id);
+            entity.ToTable("Users");
             entity.Property(user => user.Name).HasMaxLength(80).IsRequired();
-            entity.Property(user => user.Email).HasMaxLength(254).IsRequired();
-            entity.Property(user => user.NormalizedEmail).HasMaxLength(254).IsRequired();
-            entity.Property(user => user.PasswordHash).HasMaxLength(256).IsRequired();
+            entity.Property(user => user.Email).HasMaxLength(256).IsRequired();
+            entity.Property(user => user.NormalizedEmail).HasMaxLength(256).IsRequired();
             entity.HasIndex(user => user.NormalizedEmail).IsUnique();
             entity.HasMany(user => user.Tasks)
                 .WithOne(task => task.User)
@@ -59,7 +62,7 @@ public sealed class TaskMateDbContext(DbContextOptions<TaskMateDbContext> option
             entity.HasMany(course => course.Tasks)
                 .WithOne(task => task.Course)
                 .HasForeignKey(task => task.CourseId)
-                .OnDelete(DeleteBehavior.SetNull);
+                .OnDelete(DeleteBehavior.NoAction);
         });
 
         modelBuilder.Entity<TaskItem>(entity =>
@@ -71,6 +74,9 @@ public sealed class TaskMateDbContext(DbContextOptions<TaskMateDbContext> option
             entity.Property(task => task.Status).HasConversion<string>().HasMaxLength(16);
             entity.Property(task => task.Category).HasConversion<string>().HasMaxLength(16);
             entity.Property(task => task.AttachmentUrl).HasMaxLength(1000);
+            entity.Property(task => task.AttachmentFileName).HasMaxLength(260);
+            entity.Property(task => task.AttachmentContentType).HasMaxLength(120);
+            entity.Property(task => task.AttachmentStoredName).HasMaxLength(120);
             entity.Property(task => task.ExpectedGrade).HasPrecision(5, 2);
             entity.Property(task => task.ActualGrade).HasPrecision(5, 2);
             entity.HasIndex(task => new { task.UserId, task.DueDate });
@@ -98,7 +104,7 @@ public sealed class TaskMateDbContext(DbContextOptions<TaskMateDbContext> option
             entity.HasOne(item => item.Course)
                 .WithMany()
                 .HasForeignKey(item => item.CourseId)
-                .OnDelete(DeleteBehavior.SetNull);
+                .OnDelete(DeleteBehavior.NoAction);
         });
 
         modelBuilder.Entity<WeeklyGoal>(entity =>

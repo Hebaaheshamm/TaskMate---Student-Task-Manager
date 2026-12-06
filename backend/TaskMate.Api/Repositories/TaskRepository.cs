@@ -125,10 +125,11 @@ public sealed class TaskRepository(TaskMateDbContext dbContext, IWeeklyGoalRepos
             .Where(t => t.UserId == userId)
             .ToListAsync(cancellationToken);
 
+        var nowLocalTime = TimeOnly.FromDateTime(DateTime.Now);
         var total = userTasks.Count;
         var completed = userTasks.Count(t => t.Status == TaskState.Completed);
         var upcoming = userTasks.Count(t => t.Status != TaskState.Completed && t.DueDate.HasValue && t.DueDate.Value >= today && t.DueDate.Value <= today.AddDays(7));
-        var overdue = userTasks.Count(t => t.Status != TaskState.Completed && t.DueDate.HasValue && t.DueDate.Value < today);
+        var overdue = userTasks.Count(t => IsTaskOverdue(t, today, nowLocalTime));
         var todayTasks = userTasks.Count(t => t.DueDate == today || t.StartDate == today);
         var thisWeekTasks = userTasks.Count(t => t.DueDate.HasValue && t.DueDate.Value >= today && t.DueDate.Value <= today.AddDays(7));
         var overallPercent = total == 0 ? 0 : Math.Round((double)completed / total * 100, 1);
@@ -251,7 +252,7 @@ public sealed class TaskRepository(TaskMateDbContext dbContext, IWeeklyGoalRepos
                 else if (t.DueDate.Value == today && t.DueTime.HasValue)
                 {
                     var dueTime = t.DueTime.Value;
-                    var currentTime = TimeOnly.FromDateTime(nowUtc);
+                    var currentTime = TimeOnly.FromDateTime(TimeZoneInfo.ConvertTimeFromUtc(nowUtc, TimeZoneInfo.Local));
                     if (currentTime > dueTime)
                     {
                         isOverdue = true;
@@ -298,5 +299,12 @@ public sealed class TaskRepository(TaskMateDbContext dbContext, IWeeklyGoalRepos
     {
         dbContext.Subtasks.Remove(subtask);
         await dbContext.SaveChangesAsync(cancellationToken);
+    }
+
+    private static bool IsTaskOverdue(TaskItem task, DateOnly today, TimeOnly nowLocalTime)
+    {
+        if (task.Status == TaskState.Completed || !task.DueDate.HasValue) return false;
+        if (task.DueDate.Value < today) return true;
+        return task.DueDate.Value == today && task.DueTime.HasValue && task.DueTime.Value < nowLocalTime;
     }
 }

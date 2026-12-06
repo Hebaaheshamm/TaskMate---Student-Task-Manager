@@ -15,4 +15,7 @@ public interface ITaskService
     Task<SubtaskResponse?> UpdateSubtaskAsync(Guid userId, Guid taskId, Guid subtaskId, UpdateSubtaskRequest request, CancellationToken cancellationToken);
     Task<bool> DeleteSubtaskAsync(Guid userId, Guid taskId, Guid subtaskId, CancellationToken cancellationToken);
     Task<TaskResponse?> LogPomodoroAsync(Guid userId, Guid taskId, int minutes, CancellationToken cancellationToken);
+    Task<TaskResponse?> SetAttachmentFileAsync(Guid userId, Guid taskId, string fileName, string contentType, string storedName, CancellationToken cancellationToken);
+    Task<(string? StoredName, string? FileName, string? ContentType)?> GetAttachmentFileAsync(Guid userId, Guid taskId, CancellationToken cancellationToken);
+    Task<(bool Deleted, string? PreviousStoredName)> RemoveAttachmentFileAsync(Guid userId, Guid taskId, CancellationToken cancellationToken);
 }

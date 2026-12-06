@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using TaskMate.Api.Contracts;
 using TaskMate.Api.Controllers;
 using TaskMate.Api.Data;
@@ -88,9 +90,32 @@ using (var db = new TaskMateDbContext(options))
 }
 
 // Dependencies
-var dbContext = new TaskMateDbContext(options);
+var services = new ServiceCollection();
+services.AddLogging();
+services.AddDataProtection();
+services.AddSingleton(TimeProvider.System);
+services.AddDbContext<TaskMateDbContext>(opt => opt.UseSqlite(connection));
+services.AddSingleton<IPasswordHasher<User>, LegacyCompatiblePasswordHasher>();
+services
+    .AddIdentityCore<User>(opt =>
+    {
+        opt.User.RequireUniqueEmail = true;
+        opt.SignIn.RequireConfirmedEmail = false;
+        opt.Password.RequiredLength = 6;
+        opt.Password.RequireDigit = false;
+        opt.Password.RequireLowercase = false;
+        opt.Password.RequireUppercase = false;
+        opt.Password.RequireNonAlphanumeric = false;
+    })
+    .AddRoles<IdentityRole<Guid>>()
+    .AddEntityFrameworkStores<TaskMateDbContext>()
+    .AddDefaultTokenProviders();
+
+using var serviceProvider = services.BuildServiceProvider();
+var dbContext = serviceProvider.GetRequiredService<TaskMateDbContext>();
+var userManager = serviceProvider.GetRequiredService<UserManager<User>>();
+var passwordHasher = serviceProvider.GetRequiredService<IPasswordHasher<User>>();
 var timeProvider = TimeProvider.System;
-var passwordHasher = new PasswordHasher();
 var jwtOptions = new JwtOptions
 {
     SigningKey = "test-secret-key-that-is-at-least-32-bytes-long!",
@@ -106,17 +131,15 @@ var taskRepo = new TaskRepository(dbContext, weeklyGoalRepo);
 var courseRepo = new CourseRepository(dbContext);
 var scheduleRepo = new WeeklyScheduleRepository(dbContext);
 var taskService = new TaskService(taskRepo, timeProvider);
-
-// Mock email sender
 var emailSender = new MockEmailSender();
-var authService = new AuthService(userRepo, pendingRepo, passwordHasher, emailSender, tokenService, timeProvider);
+var authService = new AuthService(userManager, pendingRepo, passwordHasher, emailSender, tokenService, timeProvider);
 
 try
 {
     // Test 1: User Registration & Login
     Console.WriteLine("\n--- 1. Authentication & JWT Tests ---");
     var regResult = await authService.RegisterAsync(new RegisterRequest("Student One", "student1@example.com", "Password123!"), CancellationToken.None);
-    Assert(regResult.FailureReason == null, "User registration succeeds with pending verification");
+    Assert(regResult.FailureReason == null && !string.IsNullOrEmpty(emailSender.LastCode), "User registration succeeds with pending 6-digit verification code");
 
     var pending = await pendingRepo.FindByNormalizedEmailAsync("student1@example.com".ToUpperInvariant(), CancellationToken.None);
     Assert(pending != null, "Pending registration saved in DB");
@@ -125,13 +148,45 @@ try
     Assert(verifyResult != null && !string.IsNullOrEmpty(verifyResult.AccessToken), "Email verification issues JWT access token");
 
     var user1 = await userRepo.FindByNormalizedEmailAsync("student1@example.com".ToUpperInvariant(), CancellationToken.None);
-    Assert(user1 != null, "Verified user created in Users table");
+    Assert(user1 != null, "Registered user created in Users table");
+
+    var dupResult = await authService.RegisterAsync(new RegisterRequest("Student One", "student1@example.com", "Password123!"), CancellationToken.None);
+    Assert(dupResult.FailureReason == RegistrationFailureReason.EmailTaken, "Duplicate email registration is rejected");
 
     var loginResult = await authService.LoginAsync(new LoginRequest("student1@example.com", "Password123!"), CancellationToken.None);
     Assert(loginResult.Response != null && !string.IsNullOrEmpty(loginResult.Response.AccessToken), "Valid login returns JWT token");
 
     var badLogin = await authService.LoginAsync(new LoginRequest("student1@example.com", "WrongPassword!"), CancellationToken.None);
     Assert(badLogin.Response == null, "Login rejected for invalid password");
+
+    var unverifiedGoogle = await authService.SignInWithExternalAsync(
+        new ExternalLoginRequest("Google", "google-sub-unverified", "unverified@example.com", false, "Unverified"),
+        CancellationToken.None);
+    Assert(unverifiedGoogle.Response == null && unverifiedGoogle.ErrorCode == "google_email_unverified", "Unverified Google email is rejected");
+
+    var newGoogle = await authService.SignInWithExternalAsync(
+        new ExternalLoginRequest("Google", "google-sub-new-1", "googleuser@example.com", true, "Google Student"),
+        CancellationToken.None);
+    Assert(newGoogle.Response != null && !string.IsNullOrEmpty(newGoogle.Response.AccessToken), "New Google user created and issued JWT");
+
+    var googlePasswordLogin = await authService.LoginAsync(new LoginRequest("googleuser@example.com", "AnyPassword123!"), CancellationToken.None);
+    Assert(googlePasswordLogin.Response == null && googlePasswordLogin.FailureReason == LoginFailureReason.ExternalLoginOnly, "Google-only user gets ExternalLoginOnly on password login");
+
+    var setPassOk = await authService.SetPasswordAsync(newGoogle.Response!.User.Id, new SetPasswordRequest("GooglePass123!"), CancellationToken.None);
+    Assert(setPassOk, "Google-only user can set a password");
+
+    var googleAfterSetPass = await authService.LoginAsync(new LoginRequest("googleuser@example.com", "GooglePass123!"), CancellationToken.None);
+    Assert(googleAfterSetPass.Response != null && googleAfterSetPass.Response.User.HasPassword, "Google user can now sign in with email and password");
+
+    var linkedGoogle = await authService.SignInWithExternalAsync(
+        new ExternalLoginRequest("Google", "google-sub-linked-1", "student1@example.com", true, "Student One"),
+        CancellationToken.None);
+    Assert(linkedGoogle.Response != null && linkedGoogle.Response.User.Id == user1!.Id, "Google login links to existing user by email without duplicating");
+
+    var repeatGoogle = await authService.SignInWithExternalAsync(
+        new ExternalLoginRequest("Google", "google-sub-linked-1", "student1@example.com", true, "Student One"),
+        CancellationToken.None);
+    Assert(repeatGoogle.Response != null && repeatGoogle.Response.User.Id == user1!.Id, "Linked Google login signs in existing user");
 
     // Create User 2 for Isolation tests
     var regResult2 = await authService.RegisterAsync(new RegisterRequest("Student Two", "student2@example.com", "Password123!"), CancellationToken.None);

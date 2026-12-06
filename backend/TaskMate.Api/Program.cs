@@ -1,18 +1,23 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.IdentityModel.Tokens;
 using System.Threading.RateLimiting;
 using TaskMate.Api.Data;
+using TaskMate.Api.Domain;
 using TaskMate.Api.Repositories;
 using TaskMate.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: true);
 
 var jwt = builder.Configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>()
     ?? throw new InvalidOperationException("Authentication:Jwt configuration is missing.");
@@ -27,16 +32,6 @@ if (builder.Environment.IsProduction() && jwt.SigningKey.StartsWith("local-devel
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("ConnectionStrings:DefaultConnection is missing.");
-var sqlite = new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder(connectionString);
-if (!string.IsNullOrWhiteSpace(sqlite.DataSource) && sqlite.DataSource != ":memory:")
-{
-    var databasePath = Path.IsPathRooted(sqlite.DataSource)
-        ? sqlite.DataSource
-        : Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, sqlite.DataSource));
-    Directory.CreateDirectory(Path.GetDirectoryName(databasePath)!);
-    sqlite.DataSource = databasePath;
-    connectionString = sqlite.ToString();
-}
 
 builder.Services.AddControllers().AddJsonOptions(options =>
 {
@@ -48,9 +43,24 @@ builder.Services.AddDataProtection()
     .PersistKeysToFileSystem(new DirectoryInfo(Path.Combine(builder.Environment.ContentRootPath, "App_Data", "keys")));
 builder.Services.AddDbContext<TaskMateDbContext>(options =>
 {
-    options.UseSqlite(connectionString);
+    options.UseSqlServer(connectionString, sqlServer => sqlServer.EnableRetryOnFailure());
     options.ConfigureWarnings(w => w.Ignore(RelationalEventId.PendingModelChangesWarning));
 });
+builder.Services.AddSingleton<IPasswordHasher<User>, LegacyCompatiblePasswordHasher>();
+builder.Services
+    .AddIdentityCore<User>(options =>
+    {
+        options.User.RequireUniqueEmail = true;
+        options.SignIn.RequireConfirmedEmail = false;
+        options.Password.RequiredLength = 6;
+        options.Password.RequireDigit = false;
+        options.Password.RequireLowercase = false;
+        options.Password.RequireUppercase = false;
+        options.Password.RequireNonAlphanumeric = false;
+    })
+    .AddRoles<IdentityRole<Guid>>()
+    .AddEntityFrameworkStores<TaskMateDbContext>()
+    .AddDefaultTokenProviders();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IPendingRegistrationRepository, PendingRegistrationRepository>();
 builder.Services.AddScoped<ITaskRepository, TaskRepository>();
@@ -75,8 +85,17 @@ else
 
 builder.Services.AddSingleton<ITokenService>(new JwtTokenService(jwt));
 builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddMemoryCache();
+builder.Services.AddSingleton<TaskEmailReminderService>();
+builder.Services.AddSingleton<ITaskEmailReminderService>(sp => sp.GetRequiredService<TaskEmailReminderService>());
+builder.Services.AddHostedService(sp => sp.GetRequiredService<TaskEmailReminderService>());
 
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+var authBuilder = builder.Services.AddAuthentication(options =>
+    {
+        options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+        options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+        options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
+    })
     .AddJwtBearer(options =>
     {
         options.MapInboundClaims = false;
@@ -93,7 +112,37 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             NameClaimType = "name",
             RoleClaimType = "role"
         };
+    })
+    .AddCookie(IdentityConstants.ExternalScheme, options =>
+    {
+        options.Cookie.Name = "TaskMate.External";
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SameSite = SameSiteMode.Lax;
+        options.ExpireTimeSpan = TimeSpan.FromMinutes(10);
     });
+
+var googleClientId = builder.Configuration["Authentication:Google:ClientId"];
+var googleClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
+var googleCallbackPath = builder.Configuration["Authentication:Google:CallbackPath"];
+if (!string.IsNullOrWhiteSpace(googleClientId) && !string.IsNullOrWhiteSpace(googleClientSecret))
+{
+    authBuilder.AddGoogle(GoogleDefaults.AuthenticationScheme, options =>
+    {
+        options.ClientId = googleClientId;
+        options.ClientSecret = googleClientSecret;
+        options.SignInScheme = IdentityConstants.ExternalScheme;
+        options.CallbackPath = string.IsNullOrWhiteSpace(googleCallbackPath) ? "/signin-google" : googleCallbackPath;
+        options.Scope.Add("email");
+        options.Scope.Add("profile");
+        options.ClaimActions.MapJsonKey("email_verified", "email_verified");
+        options.Events.OnRemoteFailure = context =>
+        {
+            context.Response.Redirect("/?authError=google_auth_failed");
+            context.HandleResponse();
+            return Task.CompletedTask;
+        };
+    });
+}
 builder.Services.AddAuthorization();
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
@@ -152,52 +201,10 @@ app.MapGet("/api/health", () => Results.Ok(new { status = "ok", service = "TaskM
 using (var scope = app.Services.CreateScope())
 {
     var database = scope.ServiceProvider.GetRequiredService<TaskMateDbContext>();
-    try
+    if (builder.Configuration.GetValue<bool>("Database:ApplyMigrationsOnStartup"))
     {
-        await database.Database.ExecuteSqlRawAsync("DROP TABLE IF EXISTS __EFMigrationsLock;");
+        await database.Database.MigrateAsync();
     }
-    catch
-    {
-        // ignored if database is not created yet
-    }
-    await database.Database.MigrateAsync();
-
-    // Ensure physical SQLite schema integrity for columns added in migrations
-    try
-    {
-        var conn = database.Database.GetDbConnection();
-        if (conn.State != System.Data.ConnectionState.Open)
-        {
-            await conn.OpenAsync();
-        }
-        using var cmd = conn.CreateCommand();
-        cmd.CommandText = "PRAGMA table_info(Tasks);";
-        var hasCourseId = false;
-        var hasDueTime = false;
-        using (var reader = await cmd.ExecuteReaderAsync())
-        {
-            while (await reader.ReadAsync())
-            {
-                var col = reader.GetString(1);
-                if (col.Equals("CourseId", StringComparison.OrdinalIgnoreCase)) hasCourseId = true;
-                if (col.Equals("DueTime", StringComparison.OrdinalIgnoreCase)) hasDueTime = true;
-            }
-        }
-
-        if (!hasCourseId)
-        {
-            await database.Database.ExecuteSqlRawAsync(@"
-                ALTER TABLE Tasks ADD COLUMN CourseId TEXT NULL REFERENCES Courses(Id) ON DELETE SET NULL;
-            ");
-        }
-        if (!hasDueTime)
-        {
-            await database.Database.ExecuteSqlRawAsync(@"
-                ALTER TABLE Tasks ADD COLUMN DueTime TEXT NULL;
-            ");
-        }
-    }
-    catch { /* Ignore if table not yet initialized */ }
 }
 
 await app.RunAsync();

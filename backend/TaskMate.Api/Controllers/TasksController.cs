@@ -9,7 +9,10 @@ namespace TaskMate.Api.Controllers;
 [ApiController]
 [Authorize]
 [Route("api/tasks")]
-public sealed class TasksController(ITaskService taskService) : ControllerBase
+public sealed class TasksController(
+    ITaskService taskService,
+    IWebHostEnvironment? environment = null,
+    ITaskEmailReminderService? emailReminderService = null) : ControllerBase
 {
     [HttpGet]
     [ProducesResponseType<PagedResult<TaskResponse>>(StatusCodes.Status200OK)]
@@ -83,6 +86,7 @@ public sealed class TasksController(ITaskService taskService) : ControllerBase
             return Unauthorized();
         }
         var task = await taskService.CreateTaskAsync(userId.Value, request, cancellationToken);
+        emailReminderService?.TriggerCheck();
         return CreatedAtAction(nameof(GetTask), new { taskId = task.Id }, task);
     }
 
@@ -107,6 +111,7 @@ public sealed class TasksController(ITaskService taskService) : ControllerBase
             return Unauthorized();
         }
         var task = await taskService.UpdateTaskAsync(userId.Value, taskId, request, cancellationToken);
+        if (task is not null) emailReminderService?.TriggerCheck();
         return task is null ? NotFound() : Ok(task);
     }
 
@@ -173,6 +178,111 @@ public sealed class TasksController(ITaskService taskService) : ControllerBase
         var task = await taskService.LogPomodoroAsync(userId.Value, taskId, request.Minutes, cancellationToken);
         return task is null ? NotFound() : Ok(task);
     }
+
+    // File Attachments (PDF / Images)
+    [HttpPost("{taskId:guid}/attachment")]
+    [RequestSizeLimit(10 * 1024 * 1024)]
+    [ProducesResponseType<TaskResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<TaskResponse>> UploadAttachment(Guid taskId, IFormFile? file, CancellationToken cancellationToken)
+    {
+        var userId = GetUserId();
+        if (userId is null) return Unauthorized();
+        if (file is null || file.Length == 0)
+        {
+            return BadRequest(new ProblemDetails { Title = "Please select a file to upload.", Status = StatusCodes.Status400BadRequest });
+        }
+        if (file.Length > 10 * 1024 * 1024)
+        {
+            return BadRequest(new ProblemDetails { Title = "File size must be 10 MB or smaller.", Status = StatusCodes.Status400BadRequest });
+        }
+
+        var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
+        var allowed = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { ".pdf", ".png", ".jpg", ".jpeg", ".webp" };
+        if (!allowed.Contains(ext))
+        {
+            return BadRequest(new ProblemDetails { Title = "Only PDF, PNG, JPG, or WEBP files are supported.", Status = StatusCodes.Status400BadRequest });
+        }
+
+        var uploadsDir = GetUploadsDirectory();
+        Directory.CreateDirectory(uploadsDir);
+
+        var existing = await taskService.GetAttachmentFileAsync(userId.Value, taskId, cancellationToken);
+        var storedName = $"{taskId:N}_{Guid.NewGuid():N}{ext}";
+        var fullPath = Path.Combine(uploadsDir, storedName);
+
+        await using (var stream = new FileStream(fullPath, FileMode.Create))
+        {
+            await file.CopyToAsync(stream, cancellationToken);
+        }
+
+        var contentType = ext switch
+        {
+            ".pdf" => "application/pdf",
+            ".png" => "image/png",
+            ".webp" => "image/webp",
+            _ => "image/jpeg"
+        };
+
+        var safeFileName = Path.GetFileName(file.FileName);
+        if (safeFileName.Length > 200) safeFileName = safeFileName[^200..];
+
+        var updated = await taskService.SetAttachmentFileAsync(userId.Value, taskId, safeFileName, contentType, storedName, cancellationToken);
+        if (updated is null)
+        {
+            if (System.IO.File.Exists(fullPath)) System.IO.File.Delete(fullPath);
+            return NotFound();
+        }
+
+        if (!string.IsNullOrWhiteSpace(existing?.StoredName))
+        {
+            var oldPath = Path.Combine(uploadsDir, existing.Value.StoredName);
+            if (System.IO.File.Exists(oldPath)) System.IO.File.Delete(oldPath);
+        }
+
+        return Ok(updated);
+    }
+
+    [HttpGet("{taskId:guid}/attachment")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> DownloadAttachment(Guid taskId, CancellationToken cancellationToken)
+    {
+        var userId = GetUserId();
+        if (userId is null) return Unauthorized();
+
+        var info = await taskService.GetAttachmentFileAsync(userId.Value, taskId, cancellationToken);
+        if (info is null || string.IsNullOrWhiteSpace(info.Value.StoredName)) return NotFound();
+
+        var fullPath = Path.Combine(GetUploadsDirectory(), info.Value.StoredName);
+        if (!System.IO.File.Exists(fullPath)) return NotFound();
+
+        return PhysicalFile(fullPath, info.Value.ContentType ?? "application/octet-stream", info.Value.FileName ?? "attachment");
+    }
+
+    [HttpDelete("{taskId:guid}/attachment")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> DeleteAttachment(Guid taskId, CancellationToken cancellationToken)
+    {
+        var userId = GetUserId();
+        if (userId is null) return Unauthorized();
+
+        var (deleted, previousStoredName) = await taskService.RemoveAttachmentFileAsync(userId.Value, taskId, cancellationToken);
+        if (!deleted) return NotFound();
+
+        if (!string.IsNullOrWhiteSpace(previousStoredName))
+        {
+            var fullPath = Path.Combine(GetUploadsDirectory(), previousStoredName);
+            if (System.IO.File.Exists(fullPath)) System.IO.File.Delete(fullPath);
+        }
+
+        return NoContent();
+    }
+
+    private string GetUploadsDirectory() =>
+        Path.Combine(environment?.ContentRootPath ?? AppContext.BaseDirectory, "App_Data", "uploads");
 
     private Guid? GetUserId() =>
         Guid.TryParse(User.FindFirst("sub")?.Value, out var parsedId) ? parsedId : null;

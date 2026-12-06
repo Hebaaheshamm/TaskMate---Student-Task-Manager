@@ -20,7 +20,7 @@ public sealed record RegistrationPendingResponse(string Message, string Email);
 public sealed record ResendVerificationRequest(
     [param: Required, EmailAddress, StringLength(254)] string Email);
 
-public sealed record UserSummary(Guid Id, string Name, string Email);
+public sealed record UserSummary(Guid Id, string Name, string Email, bool HasPassword = true);
 
 public sealed record UpdateProfileRequest(
     [param: Required, StringLength(80, MinimumLength = 2)] string Name,
@@ -29,6 +29,12 @@ public sealed record UpdateProfileRequest(
 public sealed record ChangePasswordRequest(
     [param: Required, StringLength(128, MinimumLength = 1)] string CurrentPassword,
     [param: Required, StringLength(128, MinimumLength = 6)] string NewPassword);
+
+public sealed record SetPasswordRequest(
+    [param: Required, StringLength(128, MinimumLength = 6)] string NewPassword);
+
+public sealed record GoogleExchangeRequest(
+    [param: Required, StringLength(256, MinimumLength = 16)] string Code);
 
 public sealed record AuthResponse(
     string AccessToken,

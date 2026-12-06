@@ -34,4 +34,14 @@ public sealed class DevelopmentEmailSender(ILogger<DevelopmentEmailSender> logge
 
         return Task.CompletedTask;
     }
+
+    public Task SendTaskReminderEmailAsync(string recipientEmail, string recipientName, IReadOnlyList<TaskReminderEmailItem> items, CancellationToken cancellationToken)
+    {
+        logger.LogWarning("DEV MODE — Task reminder email for {Email} ({Count} tasks): {Titles}",
+            recipientEmail,
+            items.Count,
+            string.Join(", ", items.Select(i => $"{i.Title} [{i.TimeRemainingLabel}]")));
+
+        return Task.CompletedTask;
+    }
 }

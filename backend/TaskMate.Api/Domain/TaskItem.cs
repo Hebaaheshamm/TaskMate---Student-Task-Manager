@@ -16,6 +16,10 @@ public sealed class TaskItem
     public TaskState Status { get; set; } = TaskState.ToDo;
     public TaskCategory Category { get; set; } = TaskCategory.Assignment;
     public string? AttachmentUrl { get; set; }
+    public string? AttachmentFileName { get; set; }
+    public string? AttachmentContentType { get; set; }
+    public string? AttachmentStoredName { get; set; }
+    public int? EstimatedMinutes { get; set; }
     public int? ReminderMinutesBefore { get; set; }
     public DateTime? ReminderDateTime { get; set; }
     public decimal? ExpectedGrade { get; set; }

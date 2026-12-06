@@ -85,6 +85,14 @@ public sealed class CourseRepository(TaskMateDbContext dbContext) : ICourseRepos
 
     public async Task DeleteAsync(Course course, CancellationToken cancellationToken)
     {
+        await dbContext.Tasks
+            .Where(task => task.CourseId == course.Id)
+            .ExecuteUpdateAsync(setters => setters
+                .SetProperty(task => task.CourseId, (Guid?)null), cancellationToken);
+        await dbContext.WeeklySchedules
+            .Where(item => item.CourseId == course.Id)
+            .ExecuteUpdateAsync(setters => setters
+                .SetProperty(item => item.CourseId, (Guid?)null), cancellationToken);
         dbContext.Courses.Remove(course);
         await dbContext.SaveChangesAsync(cancellationToken);
     }
