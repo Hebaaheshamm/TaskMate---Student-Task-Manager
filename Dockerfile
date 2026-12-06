@@ -20,7 +20,7 @@ RUN dotnet publish backend/TaskMate.Api/TaskMate.Api.csproj \
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
 COPY --from=build /out .
-RUN mkdir -p /app/data && chown -R $APP_UID:$APP_UID /app/data
+RUN mkdir -p /app/App_Data && chown -R $APP_UID:$APP_UID /app/App_Data
 USER $APP_UID
 
 ENV ASPNETCORE_HTTP_PORTS=8080

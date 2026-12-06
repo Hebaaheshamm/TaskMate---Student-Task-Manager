@@ -9,7 +9,10 @@ namespace TaskMate.Api.Controllers;
 [ApiController]
 [Authorize]
 [Route("api/schedule")]
-public sealed class WeeklyScheduleController(IWeeklyScheduleRepository scheduleRepository, TimeProvider timeProvider) : ControllerBase
+public sealed class WeeklyScheduleController(
+    IWeeklyScheduleRepository scheduleRepository,
+    TimeProvider timeProvider,
+    ICourseRepository? courseRepository = null) : ControllerBase
 {
     [HttpGet]
     [ProducesResponseType<IReadOnlyList<WeeklyScheduleResponse>>(StatusCodes.Status200OK)]
@@ -33,6 +36,17 @@ public sealed class WeeklyScheduleController(IWeeklyScheduleRepository scheduleR
             {
                 Title = "Invalid schedule time.",
                 Detail = "Start time must be before end time.",
+                Status = StatusCodes.Status400BadRequest
+            });
+        }
+
+        if (request.CourseId is { } courseId && courseRepository is not null &&
+            await courseRepository.FindByIdAsync(userId.Value, courseId, cancellationToken) is null)
+        {
+            return BadRequest(new ProblemDetails
+            {
+                Title = "Invalid course.",
+                Detail = "The selected course was not found.",
                 Status = StatusCodes.Status400BadRequest
             });
         }
@@ -79,6 +93,17 @@ public sealed class WeeklyScheduleController(IWeeklyScheduleRepository scheduleR
             {
                 Title = "Invalid schedule time.",
                 Detail = "Start time must be before end time.",
+                Status = StatusCodes.Status400BadRequest
+            });
+        }
+
+        if (request.CourseId is { } courseId && courseRepository is not null &&
+            await courseRepository.FindByIdAsync(userId.Value, courseId, cancellationToken) is null)
+        {
+            return BadRequest(new ProblemDetails
+            {
+                Title = "Invalid course.",
+                Detail = "The selected course was not found.",
                 Status = StatusCodes.Status400BadRequest
             });
         }

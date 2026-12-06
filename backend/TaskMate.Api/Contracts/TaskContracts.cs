@@ -16,8 +16,8 @@ public sealed record CreateTaskRequest(
     [param: StringLength(1000)] string? AttachmentUrl = null,
     int? ReminderMinutesBefore = null,
     DateTime? ReminderDateTime = null,
-    decimal? ExpectedGrade = null,
-    decimal? ActualGrade = null,
+    [param: Range(0, 100)] decimal? ExpectedGrade = null,
+    [param: Range(0, 100)] decimal? ActualGrade = null,
     [param: Range(5, 1440)] int? EstimatedMinutes = null);
 
 public sealed record UpdateTaskRequest(
@@ -33,8 +33,8 @@ public sealed record UpdateTaskRequest(
     [param: StringLength(1000)] string? AttachmentUrl = null,
     int? ReminderMinutesBefore = null,
     DateTime? ReminderDateTime = null,
-    decimal? ExpectedGrade = null,
-    decimal? ActualGrade = null,
+    [param: Range(0, 100)] decimal? ExpectedGrade = null,
+    [param: Range(0, 100)] decimal? ActualGrade = null,
     [param: Range(5, 1440)] int? EstimatedMinutes = null);
 
 public sealed record TaskQuery(

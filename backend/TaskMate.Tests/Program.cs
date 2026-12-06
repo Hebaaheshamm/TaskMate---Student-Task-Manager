@@ -209,7 +209,7 @@ try
 
     // Test 3: Tasks with Course, Dates & Subtasks
     Console.WriteLine("\n--- 3. Tasks & Date Validation Tests ---");
-    var tasksController = new TasksController(taskService);
+    var tasksController = new TasksController(taskService, courseRepository: courseRepo);
     SetUserContext(tasksController, user1.Id);
 
     // Invalid date range (StartDate > DueDate)
@@ -280,6 +280,15 @@ try
     var user2Courses = GetValue(await courseController.GetCourses(CancellationToken.None));
     Assert(user2Courses.Count == 0, "User 2 does not see User 1's courses in course list");
 
+    var user2LinkCourseTask = await tasksController.CreateTask(new CreateTaskRequest("Steal Course", CourseId: courseId), CancellationToken.None);
+    Assert(user2LinkCourseTask.Result is BadRequestObjectResult, "User 2 cannot link User 1's course to a new task (400 Bad Request)");
+
+    var scheduleController = new WeeklyScheduleController(scheduleRepo, timeProvider, courseRepo);
+    SetUserContext(scheduleController, user2.Id);
+    var user2LinkCourseSchedule = await scheduleController.CreateItem(new CreateWeeklyScheduleRequest(
+        "Steal Sched", DayOfWeek.Monday, new TimeOnly(9, 0), new TimeOnly(10, 0), CourseId: courseId), CancellationToken.None);
+    Assert(user2LinkCourseSchedule.Result is BadRequestObjectResult, "User 2 cannot link User 1's course to a schedule item (400 Bad Request)");
+
     // Test 6: Pomodoro Sessions Logging
     Console.WriteLine("\n--- 6. Pomodoro Timer Tests ---");
     SetUserContext(tasksController, user1.Id);
@@ -288,7 +297,6 @@ try
 
     // Test 7: Weekly Schedule & Goals
     Console.WriteLine("\n--- 7. Weekly Schedule & Goals Tests ---");
-    var scheduleController = new WeeklyScheduleController(scheduleRepo, timeProvider);
     SetUserContext(scheduleController, user1.Id);
 
     var scheduleItem = GetValue(await scheduleController.CreateItem(new CreateWeeklyScheduleRequest(
@@ -353,4 +361,6 @@ sealed class MockEmailSender : IEmailSender
         LastCode = verificationCode;
         return Task.CompletedTask;
     }
+    public Task SendTaskReminderEmailAsync(string recipientEmail, string recipientName, IReadOnlyList<TaskReminderEmailItem> items, CancellationToken cancellationToken) =>
+        Task.CompletedTask;
 }

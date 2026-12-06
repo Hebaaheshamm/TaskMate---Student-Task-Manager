@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TaskMate.Api.Contracts;
 using TaskMate.Api.Domain;
+using TaskMate.Api.Repositories;
 using TaskMate.Api.Services;
 
 namespace TaskMate.Api.Controllers;
@@ -12,7 +13,8 @@ namespace TaskMate.Api.Controllers;
 public sealed class TasksController(
     ITaskService taskService,
     IWebHostEnvironment? environment = null,
-    ITaskEmailReminderService? emailReminderService = null) : ControllerBase
+    ITaskEmailReminderService? emailReminderService = null,
+    ICourseRepository? courseRepository = null) : ControllerBase
 {
     [HttpGet]
     [ProducesResponseType<PagedResult<TaskResponse>>(StatusCodes.Status200OK)]
@@ -85,6 +87,11 @@ public sealed class TasksController(
         {
             return Unauthorized();
         }
+        if (request.CourseId is { } courseId && courseRepository is not null &&
+            await courseRepository.FindByIdAsync(userId.Value, courseId, cancellationToken) is null)
+        {
+            return InvalidCourse();
+        }
         var task = await taskService.CreateTaskAsync(userId.Value, request, cancellationToken);
         emailReminderService?.TriggerCheck();
         return CreatedAtAction(nameof(GetTask), new { taskId = task.Id }, task);
@@ -109,6 +116,11 @@ public sealed class TasksController(
         if (userId is null)
         {
             return Unauthorized();
+        }
+        if (request.CourseId is { } courseId && courseRepository is not null &&
+            await courseRepository.FindByIdAsync(userId.Value, courseId, cancellationToken) is null)
+        {
+            return InvalidCourse();
         }
         var task = await taskService.UpdateTaskAsync(userId.Value, taskId, request, cancellationToken);
         if (task is not null) emailReminderService?.TriggerCheck();
@@ -310,6 +322,14 @@ public sealed class TasksController(
         {
             Title = "Invalid attachment URL.",
             Detail = "Attachment URL must be a valid HTTP or HTTPS link.",
+            Status = StatusCodes.Status400BadRequest
+        });
+
+    private BadRequestObjectResult InvalidCourse() =>
+        BadRequest(new ProblemDetails
+        {
+            Title = "Invalid course.",
+            Detail = "The selected course was not found.",
             Status = StatusCodes.Status400BadRequest
         });
 }

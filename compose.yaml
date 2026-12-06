@@ -16,7 +16,7 @@ services:
       Email__FromAddress: ${TASKMATE_SMTP_FROM:?Set TASKMATE_SMTP_FROM}
       AllowedHosts: ${TASKMATE_ALLOWED_HOSTS:-*}
     volumes:
-      - taskmate-data:/app/data
+      - taskmate-data:/app/App_Data
 
 volumes:
   taskmate-data:
