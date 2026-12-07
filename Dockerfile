@@ -1,8 +1,8 @@
 FROM node:24-alpine AS frontend-build
-WORKDIR /src/Frontend
-COPY Frontend/package.json ./
+WORKDIR /src/frontend
+COPY frontend/package.json ./
 RUN npm install
-COPY Frontend/ ./
+COPY frontend/ ./
 RUN npm run build
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build

@@ -22,6 +22,8 @@ It uses an **ASP.NET Core 10 Web API**, **EF Core 10**, **SQL Server (LocalDB / 
 - Node.js 24 or later for the Vite frontend.
 - Docker Engine with Docker Compose v2 (optional, for container deployment).
 
+For exact package versions and one-shot setup commands, see [`docs/SETUP.md`](docs/SETUP.md).
+
 ## Run locally
 
 From two terminals in the repository root:
@@ -34,14 +36,14 @@ dotnet run --project backend/TaskMate.Api/TaskMate.Api.csproj
 Then start the frontend development server:
 
 ```powershell
-npm install --prefix Frontend
-npm run dev --prefix Frontend
+npm install --prefix frontend
+npm run dev --prefix frontend
 ```
 
 Open **http://localhost:5173** (the Vite server forwards `/api` requests to the API), or build the frontend into `backend/TaskMate.Api/wwwroot` and open the API URL directly:
 
 ```powershell
-npm run build --prefix Frontend
+npm run build --prefix frontend
 ```
 
 The development JWT signing key in `appsettings.json` is for local use only. Production startup refuses to use it. Set a unique key of at least 32 bytes before starting in Production:
@@ -132,18 +134,28 @@ When `Email:Host` and `Email:FromAddress` are unset, TaskMate uses `DevelopmentE
 
 ```text
 TaskMate/
-├── backend/TaskMate.Api/
-│   ├── Contracts/            # Request, response, and query DTOs
-│   ├── Controllers/          # Auth, tasks, courses, schedule, goals, dashboard, reminders
-│   ├── Data/                 # EF Core DbContext, design-time factory, migrations
-│   ├── Domain/               # User, TaskItem, Subtask, Course, WeeklyScheduleItem, WeeklyGoal
-│   ├── Repositories/         # SQL Server data access repositories
-│   ├── Services/             # Auth, JWT, task logic, SMTP & background email reminder service
-│   ├── appsettings.json
-│   └── TaskMate.Api.csproj
-├── Frontend/                 # Vanilla JavaScript + Vite browser UI
+├── backend/
+│   ├── TaskMate.Api/
+│   │   ├── Contracts/        # Request, response, and query DTOs
+│   │   ├── Controllers/      # Auth, tasks, courses, schedule, goals, dashboard, reminders
+│   │   ├── Data/             # EF Core DbContext, design-time factory, migrations
+│   │   ├── Domain/           # User, TaskItem, Subtask, Course, WeeklyScheduleItem, WeeklyGoal
+│   │   ├── Repositories/     # SQL Server data access repositories
+│   │   ├── Services/         # Auth, JWT, task logic, SMTP & background email reminder service
+│   │   ├── appsettings.json
+│   │   └── TaskMate.Api.csproj
+│   └── TaskMate.Tests/       # Backend integration & API tests
+├── frontend/                 # Vanilla JavaScript + Vite browser UI
+│   ├── src/
+│   │   ├── styles/           # Theme and feature stylesheets (theme.css, features.css)
+│   │   └── main.js           # Application logic & views
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
 ├── database/                 # SQL setup scripts
-├── scripts/                  # Local run helpers
+├── docs/                     # Setup & dependency documentation (SETUP.md)
+├── scripts/                  # Local run & import helpers
+├── tools/                    # Utility tools (SqliteToSqlServerImporter)
 ├── Dockerfile
 ├── compose.yaml
 ├── TaskMate.slnx
